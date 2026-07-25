@@ -71,7 +71,7 @@ const generateMockRoles = (orgId: string): Role[] => {
   })
 }
 
-let mockRolesCache: Record<string, Role[]> = {}
+const mockRolesCache: Record<string, Role[]> = {}
 
 export const rbacService = {
   getPermissions: async (): Promise<Permission[]> => {
@@ -89,7 +89,7 @@ export const rbacService = {
         params: { search: params?.search || undefined },
       }
     )
-    let rawRoles: Role[] = axiosResponse.data || []
+    const rawRoles: Role[] = axiosResponse.data || []
 
     let roles = rawRoles.map((r: any) => {
       let users: RoleUser[] = []

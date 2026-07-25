@@ -1,6 +1,6 @@
 "use client"
 
-import { useProject } from "@/app/(authenticated)/[workspaceSlug]/projects/[projectId]/layout"
+import { useProject } from "@/app/(authenticated)/projects/[projectId]/layout"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import {
@@ -53,8 +53,11 @@ export function WorkloadView() {
     const weekEnd = endOfWeek(currentDate, { weekStartsOn: 1 })
     const weekInterval = { start: weekStart, end: weekEnd }
 
-    const memberMap = new Map(
-      selectedProject.members.map((m) => [
+    const memberMap = new Map<
+      string,
+      { member: any; totalHours: number; tasks: Task[] }
+    >(
+      (selectedProject.members as any[]).map((m: any) => [
         m.user?.id || m.userId,
         {
           member: m,

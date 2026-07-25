@@ -3,25 +3,22 @@
 import { footerNavLinks, getNavGroups } from "@/components/layout/app-shared"
 import { LatestChange } from "@/components/layout/latest-change"
 import { NavGroup } from "@/components/layout/nav-group"
-import { WorkspaceSwitcher } from "@/components/layout/workspace-switcher"
 import { Logo, LogoIcon } from "@/components/shared/logo"
 import {
   Sidebar,
   SidebarContent,
   SidebarFooter,
-  SidebarGroup,
   SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar"
-import { cn } from "@/lib/utils"
+import { cn, getMainDomainUrl } from "@/lib/utils"
 import { AnimatePresence, motion } from "motion/react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
-import { useWorkspaceContext } from "@/components/providers/workspace-provider"
 import { usePermissions } from "@/hooks/use-permissions"
 import { useQuery } from "@tanstack/react-query"
 import { axiosInstance } from "@/lib/axios"
@@ -29,8 +26,6 @@ import { axiosInstance } from "@/lib/axios"
 export function AppSidebar() {
   const pathname = usePathname()
   const { state } = useSidebar()
-  const { workspaces, activeWorkspace } = useWorkspaceContext()
-  const workspaceSlug = activeWorkspace?.slug || ""
   const { hasPermission } = usePermissions()
   const isOwnerOrAdmin = hasPermission("member:read")
   const canReadProjects = hasPermission("project:read")
@@ -40,27 +35,23 @@ export function AppSidebar() {
   const canReadTasks = hasPermission("task:read")
   const canReadPortfolio = hasPermission("portfolio:read")
   const canReadOkrs = hasPermission("goal-okrs:read")
-  const canReadWorkspaces = hasPermission("workspace:read")
+  const canReadWorkspaces = false
   const canReadAuditLogs = hasPermission("audit-log:read")
 
   const { data: projects = [] } = useQuery<any[]>({
-    queryKey: ["projects", activeWorkspace?.id],
+    queryKey: ["projects"],
     queryFn: async () => {
-      if (!activeWorkspace) return []
-      const response = await axiosInstance.get(
-        `/workspaces/${activeWorkspace.id}/projects`
-      )
-      return response.data.data
+      const response = await axiosInstance.get("/projects")
+      return response.data.data || []
     },
-    enabled: !!activeWorkspace && canReadProjects,
+    enabled: canReadProjects,
   })
 
-  const hasNoWorkspaces = workspaces && workspaces.length === 0
   const isCollapsed = state === "collapsed"
 
   const navGroups = getNavGroups(
-    workspaceSlug,
-    !!hasNoWorkspaces,
+    "",
+    false,
     {
       canReadProjects,
       isOwnerOrAdmin,
@@ -73,7 +64,7 @@ export function AppSidebar() {
       canReadWorkspaces,
       canReadAuditLogs,
     },
-    activeWorkspace?.kpiEnabled,
+    true,
     projects
   )
 
@@ -113,11 +104,6 @@ export function AppSidebar() {
         </div>
       </SidebarHeader>
       <SidebarContent>
-        {!hasNoWorkspaces && (
-          <SidebarGroup className="pb-0">
-            <WorkspaceSwitcher />
-          </SidebarGroup>
-        )}
         {navGroups.map((group, index) => (
           <NavGroup key={`sidebar-group-${index}`} {...group} />
         ))}
@@ -125,19 +111,50 @@ export function AppSidebar() {
       <SidebarFooter className="gap-0 p-0">
         <LatestChange />
         <SidebarMenu className="border-t border-border/50 p-2">
-          {footerNavLinks.map((item) => (
-            <SidebarMenuItem key={item.title}>
-              <SidebarMenuButton
-                isActive={!!(item.path && pathname.startsWith(item.path))}
-                size="sm"
-                tooltip={item.title}
-                render={<Link href={item.path || "#"} />}
-              >
-                {item.icon}
-                <span>{item.title}</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          ))}
+          {footerNavLinks.map((item) => {
+            const isGoToAdmin = item.title === "Go To Admin"
+            const hostname =
+              typeof window !== "undefined" ? window.location.hostname : ""
+            const rawSubdomain = hostname.split(".")[0] || ""
+            const orgSlug = rawSubdomain
+              .replace(/-pm$/, "")
+              .replace(/-hrms$/, "")
+              .replace(/-hiring$/, "")
+
+            const adminUrl = getMainDomainUrl(
+              orgSlug ? `/admin/orgs/${orgSlug}/members` : "/admin"
+            )
+
+            const handleAdminClick = (
+              e: React.MouseEvent<HTMLAnchorElement>
+            ) => {
+              if (e.ctrlKey || e.metaKey || e.button === 1) {
+                return
+              }
+              e.preventDefault()
+              window.location.href = adminUrl
+            }
+
+            return (
+              <SidebarMenuItem key={item.title}>
+                <SidebarMenuButton
+                  isActive={!!(item.path && pathname.startsWith(item.path))}
+                  size="sm"
+                  tooltip={item.title}
+                  render={
+                    isGoToAdmin ? (
+                      <a href={adminUrl} onClick={handleAdminClick} />
+                    ) : (
+                      <Link href={item.path || "#"} />
+                    )
+                  }
+                >
+                  {item.icon}
+                  <span>{item.title}</span>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            )
+          })}
         </SidebarMenu>
         <div className="px-4 pt-4 pb-2 transition-opacity group-data-[collapsible=icon]:pointer-events-none group-data-[collapsible=icon]:opacity-0">
           <p className="text-2xs text-nowrap text-muted-foreground">

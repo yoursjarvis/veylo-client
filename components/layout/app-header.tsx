@@ -12,22 +12,18 @@ import { usePathname } from "next/navigation"
 
 import { CommandCenter } from "@/components/layout/command-center"
 import { NotificationCenter } from "@/components/layout/notification-center"
-import { useWorkspaceContext } from "@/components/providers/workspace-provider"
 import { usePermissions } from "@/hooks/use-permissions"
 import { useState } from "react"
 
 export function AppHeader() {
   const pathname = usePathname()
-  const { activeWorkspace, workspaces } = useWorkspaceContext()
   const { hasPermission } = usePermissions()
 
-  const workspaceSlug = activeWorkspace?.slug || ""
-  const hasNoWorkspaces = workspaces && workspaces.length === 0
   const isOwnerOrAdmin = hasPermission("member:read")
   const canReadProjects = hasPermission("project:read")
   const canReadRoles = hasPermission("role:read")
 
-  const navLinks = getNavLinks(workspaceSlug, !!hasNoWorkspaces, {
+  const navLinks = getNavLinks("", false, {
     canReadProjects,
     isOwnerOrAdmin,
     canReadRoles,

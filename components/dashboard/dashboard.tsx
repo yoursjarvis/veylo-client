@@ -42,23 +42,14 @@ import {
   EmptyTitle,
 } from "@/components/ui/empty"
 
-import { useWorkspaceContext } from "../providers/workspace-provider"
-
 export function Dashboard() {
-  const { activeWorkspace } = useWorkspaceContext()
-  const workspaceId = activeWorkspace?.id
-
-  // 1. Fetch all projects in this workspace
+  // 1. Fetch all projects in this organization
   const { data: projects = [], isLoading: isProjectsLoading } = useQuery({
-    queryKey: ["projects", workspaceId],
+    queryKey: ["projects"],
     queryFn: async () => {
-      if (!workspaceId) return []
-      const response = await axiosInstance.get(
-        `/workspaces/${workspaceId}/projects`
-      )
-      return response.data.data as Project[]
+      const response = await axiosInstance.get("/projects")
+      return (response.data.data || []) as Project[]
     },
-    enabled: !!workspaceId,
   })
 
   // 2. Fetch tasks for all projects in parallel

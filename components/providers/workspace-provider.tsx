@@ -32,9 +32,14 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
 export function useWorkspaceContext() {
   const context = useContext(WorkspaceContext)
   if (context === undefined) {
-    throw new Error(
-      "useWorkspaceContext must be used within a WorkspaceProvider"
-    )
+    return {
+      workspaces: [],
+      activeWorkspace: { id: "default", name: "Default", slug: "default" } as any,
+      setActiveWorkspace: () => {},
+      isLoading: false,
+      isCreateModalOpen: false,
+      setIsCreateModalOpen: () => {},
+    }
   }
   return context
 }

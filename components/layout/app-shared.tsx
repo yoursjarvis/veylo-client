@@ -95,14 +95,19 @@ export const getNavGroups = (
   },
   kpiEnabled?: boolean,
   projects: any[] = []
-): SidebarNavGroup[] =>
-  [
+): SidebarNavGroup[] => {
+  const getPath = (route: string) =>
+    workspaceSlug && workspaceSlug !== "default"
+      ? `/${workspaceSlug}${route}`
+      : route
+
+  return [
     {
       label: "Your Work",
       items: [
         {
           title: "Dashboard",
-          path: `/${workspaceSlug}/dashboard`,
+          path: getPath("/dashboard"),
           icon: (
             <HugeiconsIcon
               icon={DashboardSquare01Icon}
@@ -114,7 +119,7 @@ export const getNavGroups = (
         },
         {
           title: "My Tasks",
-          path: `/${workspaceSlug}/tasks`,
+          path: getPath("/tasks"),
           icon: (
             <HugeiconsIcon
               icon={CheckmarkSquare02Icon}
@@ -126,7 +131,7 @@ export const getNavGroups = (
         },
         {
           title: "Timesheets",
-          path: `/${workspaceSlug}/timesheets`,
+          path: getPath("/timesheets"),
           icon: (
             <HugeiconsIcon
               icon={Clock01Icon}
@@ -138,7 +143,7 @@ export const getNavGroups = (
         },
         {
           title: "Projects",
-          path: `/${workspaceSlug}/projects`,
+          path: getPath("/projects"),
           icon: (
             <HugeiconsIcon
               icon={Briefcase02Icon}
@@ -150,14 +155,14 @@ export const getNavGroups = (
           subItems: permissions.canReadProjects
             ? projects.map((p) => ({
                 title: p.title,
-                path: `/${workspaceSlug}/projects/${p.id}`,
+                path: getPath(`/projects/${p.id}`),
                 icon: renderSidebarProjectIcon(p.icon),
               }))
             : undefined,
         },
         {
           title: "Goals & OKRs",
-          path: `/${workspaceSlug}/okrs`,
+          path: getPath("/okrs"),
           icon: (
             <HugeiconsIcon
               icon={Target02Icon}
@@ -169,7 +174,7 @@ export const getNavGroups = (
         },
         {
           title: "Portfolio",
-          path: `/${workspaceSlug}/portfolio`,
+          path: getPath("/portfolio"),
           icon: (
             <HugeiconsIcon
               icon={ChartBarLineIcon}
@@ -194,7 +199,7 @@ export const getNavGroups = (
       items: [
         {
           title: "KPIs",
-          path: `/${workspaceSlug}/kpi`,
+          path: getPath("/kpi"),
           icon: (
             <HugeiconsIcon
               icon={Award01Icon}
@@ -216,18 +221,6 @@ export const getNavGroups = (
           ),
           isActive: false,
         },
-        {
-          title: "Audit Logs",
-          path: `/${workspaceSlug}/audit-logs`,
-          icon: (
-            <HugeiconsIcon
-              icon={FileDatabaseIcon}
-              strokeWidth={2}
-              className="h-4 w-4"
-            />
-          ),
-          isActive: false,
-        },
       ].filter((item) => {
         if (item.title === "KPIs") {
           return (
@@ -236,77 +229,26 @@ export const getNavGroups = (
           )
         }
         if (item.title === "Gamification & KPIs") return !!kpiEnabled
-        if (item.title === "Audit Logs") return permissions.canReadAuditLogs
         if (item.title === "Manage Projects")
           return permissions.isOwnerOrAdmin || permissions.canReadProjects
         return true
       }),
     },
-    {
-      label: "Administration",
-      items: [
-        {
-          title: "Members",
-          path: "/members",
-          icon: (
-            <HugeiconsIcon
-              icon={UserMultipleIcon}
-              strokeWidth={2}
-              className="h-4 w-4"
-            />
-          ),
-          isActive: false,
-        },
-        {
-          title: "Workspaces",
-          path: "/workspaces",
-          icon: (
-            <HugeiconsIcon
-              icon={Briefcase02Icon}
-              strokeWidth={2}
-              className="h-4 w-4"
-            />
-          ),
-          isActive: false,
-        },
-        {
-          title: "Roles & Permissions",
-          path: "/roles",
-          icon: (
-            <HugeiconsIcon
-              icon={SecurityLockIcon}
-              strokeWidth={2}
-              className="h-4 w-4"
-            />
-          ),
-          isActive: false,
-        },
-        {
-          title: "Organization Logs",
-          path: "/audit-logs",
-          icon: (
-            <HugeiconsIcon
-              icon={Database01Icon}
-              strokeWidth={2}
-              className="h-4 w-4"
-            />
-          ),
-          isActive: false,
-        },
-      ].filter((item) => {
-        if (item.title === "Members") return permissions.isOwnerOrAdmin
-        if (item.title === "Organization Logs")
-          return permissions.canReadAuditLogs
-        if (item.title === "Workspaces") return permissions.canReadWorkspaces
-        if (item.title === "Roles & Permissions")
-          return permissions.canReadRoles
-        if (item.title === "Gamification & KPIs") return !!kpiEnabled
-        return true
-      }),
-    },
   ].filter((group) => group.items.length > 0)
+}
 
 export const footerNavLinks: SidebarNavItem[] = [
+  {
+    title: "Go To Admin",
+    path: "/admin",
+    icon: (
+      <HugeiconsIcon
+        icon={SecurityLockIcon}
+        strokeWidth={2}
+        className="h-4 w-4"
+      />
+    ),
+  },
   {
     title: "Help Center",
     path: "/help",

@@ -144,24 +144,35 @@ export function useDateTimeInitializer() {
 
 // Simple React helper hook to get current formatting preferences
 export function useDateTimePreferences() {
-  const [prefs, setPrefs] = useState<DateTimePreference>(DEFAULT_PREFERENCES)
-
-  const loadPrefs = () => {
-    try {
-      const stored = localStorage.getItem(STORAGE_KEY)
-      if (stored) {
-        setPrefs(JSON.parse(stored))
+  const [prefs, setPrefs] = useState<DateTimePreference>(() => {
+    if (typeof window !== "undefined") {
+      try {
+        const stored = localStorage.getItem(STORAGE_KEY)
+        if (stored) {
+          return JSON.parse(stored)
+        }
+      } catch {
+        // Ignore
       }
-    } catch {
-      // Ignore
     }
-  }
+    return DEFAULT_PREFERENCES
+  })
 
   useEffect(() => {
-    loadPrefs()
-    window.addEventListener("datetime-preferences-updated", loadPrefs)
+    const handleUpdate = () => {
+      try {
+        const stored = localStorage.getItem(STORAGE_KEY)
+        if (stored) {
+          setPrefs(JSON.parse(stored))
+        }
+      } catch {
+        // Ignore
+      }
+    }
+
+    window.addEventListener("datetime-preferences-updated", handleUpdate)
     return () => {
-      window.removeEventListener("datetime-preferences-updated", loadPrefs)
+      window.removeEventListener("datetime-preferences-updated", handleUpdate)
     }
   }, [])
 

@@ -13,8 +13,8 @@ export const axiosInstance = axios.create({
 })
 
 // Helper to keep frontend cache in sync even on failed requests
-const syncPermissionsVersion = (headers: any) => {
-  const permissionsVersion = headers?.["x-permissions-version"]
+const syncPermissionsVersion = (headers?: Record<string, unknown> | null) => {
+  const permissionsVersion = headers?.["x-permissions-version"] as string | undefined
   if (permissionsVersion && typeof window !== "undefined") {
     const currentVersion = localStorage.getItem("permissions_version")
     if (currentVersion !== permissionsVersion) {

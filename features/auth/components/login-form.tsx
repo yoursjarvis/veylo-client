@@ -83,9 +83,11 @@ export function LoginForm({ callbackUrl, error }: LoginFormProps) {
     }
   }
 
-  const [lastMethod] = useState<string | null>(() =>
-    authClient.getLastUsedLoginMethod()
-  )
+  const [lastMethod, setLastMethod] = useState<string | null>(null)
+
+  useEffect(() => {
+    setLastMethod(authClient.getLastUsedLoginMethod())
+  }, [])
 
   return (
     <div className="w-full max-w-sm animate-in space-y-8">

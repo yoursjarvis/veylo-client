@@ -339,23 +339,8 @@ export default function ProjectLayout({
     )
   }
 
-  if (!activeWorkspace) {
-    return (
-      <div className="flex h-[calc(100vh-4rem)] w-full flex-col items-center justify-center p-4">
-        <HugeiconsIcon
-          icon={AlertDiamondIcon}
-          className="mb-4 h-12 w-12 animate-bounce text-muted-foreground"
-        />
-        <h2 className="text-xl font-semibold">No Workspace Selected</h2>
-        <p className="mt-2 max-w-md text-center text-muted-foreground">
-          Please select or create a workspace to view projects.
-        </p>
-      </div>
-    )
-  }
-
   // Navigation Setup
-  const basePath = `/${workspaceSlug}/projects/${projectId}`
+  const basePath = `/projects/${projectId}`
   const isSoftware = selectedProject?.teamMode === "software"
   const isGeneral = selectedProject?.teamMode === "general"
   const isHybrid =
@@ -481,7 +466,7 @@ export default function ProjectLayout({
               {/* Breadcrumb section */}
               <div className="mb-3 flex items-center gap-1.5 text-sm text-muted-foreground">
                 <Link
-                  href={`/${workspaceSlug}/projects`}
+                  href="/projects"
                   className={cn(
                     buttonVariants({ variant: "outline", size: "icon" })
                   )}
@@ -490,7 +475,7 @@ export default function ProjectLayout({
                   <HugeiconsIcon icon={ArrowLeft01Icon} className="size-3.5" />
                 </Link>
                 <Link
-                  href={`/${workspaceSlug}/projects`}
+                  href="/projects"
                   className="font-medium text-muted-foreground transition-colors hover:text-foreground"
                 >
                   Projects

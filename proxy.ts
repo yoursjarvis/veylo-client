@@ -1,106 +1,140 @@
-import { NextResponse } from "next/server"
 import type { NextRequest } from "next/server"
+import { NextResponse } from "next/server"
 
 // Public routes that don't require authentication
 const publicRoutes = [
   "/login",
+  "/signup",
   "/sign-up",
   "/forgot-password",
   "/reset-password",
   "/verify-email",
   "/accept-invite",
+  "/no-access",
 ]
 
-// Main domains that shouldn't be treated as subdomains
+// Main domains that shouldn't be treated as tenant module subdomains
 const MAIN_DOMAINS = new Set([
   "localhost",
+  "127.0.0.1",
   "veylo.local",
+  "veylo.test",
   "veylo.com",
   "www.veylo.com",
+  "app.veylo.com",
+  "app.veylo.test",
+  "app.veylo.local",
+  "app.localhost",
 ])
 
 export async function proxy(request: NextRequest) {
+  const url = request.nextUrl.clone()
   const { pathname } = request.nextUrl
   const host = request.headers.get("host") || ""
   const hostname = host.split(":")[0]
 
-  // 1. Determine if we are on a tenant subdomain
-  const isMainDomain = MAIN_DOMAINS.has(hostname)
-  let subdomain = ""
-  if (!isMainDomain) {
-    const parts = hostname.split(".")
-
-    // For localhost, we expect at least 2 parts (sub.localhost)
-    // For other domains, we expect at least 3 parts (sub.domain.com)
-    if (hostname === "localhost") {
-      subdomain = "" // Main domain
-    } else if (parts.length >= 2 && parts[parts.length - 1] === "localhost") {
-      subdomain = parts[0]
-    } else if (parts.length >= 3) {
-      subdomain = parts[0]
-    }
-  }
-
-  const sessionCookie =
-    request.cookies.get("better-auth.session_token") ||
-    request.cookies.get("__Secure-better-auth.session_token")
-  const isAuthenticated = !!sessionCookie
+  // Check session cookie
+  const sessionToken =
+    request.cookies.get("veylo_session")?.value ||
+    request.cookies.get("better-auth.session_token")?.value ||
+    request.cookies.get("__Secure-better-auth.session_token")?.value
+  const isAuthenticated = !!sessionToken
 
   const isAuthRoute = publicRoutes.some((route) => pathname.startsWith(route))
+  const isMainDomain =
+    MAIN_DOMAINS.has(hostname) ||
+    hostname.startsWith("app.") ||
+    (!hostname.endsWith(".veylo.com") &&
+      !hostname.endsWith(".localhost") &&
+      !hostname.endsWith(".veylo.local") &&
+      !hostname.endsWith(".veylo.test"))
 
-  // 2. Handle routing for Subdomains (Tenant Context)
-  if (subdomain) {
-    // If logged in and on an auth route or root, redirect to dashboard
-    if (isAuthenticated && (isAuthRoute || pathname === "/")) {
-      return NextResponse.redirect(new URL("/dashboard", request.url))
+  // 1. Session Expiry / Unauthenticated check on subdomains
+  if (!isMainDomain && !isAuthenticated && !isAuthRoute) {
+    const currentUrl = encodeURIComponent(request.url)
+    const port = host.includes(":") ? `:${host.split(":")[1]}` : ""
+    const parts = hostname.split(".")
+    let mainHost = host
+
+    if (parts.length > 2) {
+      const parentDomain = parts.slice(1).join(".")
+      mainHost = parentDomain.startsWith("app.") ? `${parentDomain}${port}` : `app.${parentDomain}${port}`
+    } else if (parts.length === 2 && parts[1] === "localhost") {
+      mainHost = `app.localhost${port}`
+    } else if (parts.length === 2 && (parts[1] === "test" || parts[1] === "local")) {
+      mainHost = `app.veylo.${parts[1]}${port}`
     }
 
-    // If not logged in and on a protected route (including root), redirect to login
-    if (!isAuthenticated && !isAuthRoute && pathname !== "/unauthorized") {
-      const loginUrl = new URL("/login", request.url)
-      // Only set callbackUrl if not on root to keep login URL clean
-      if (pathname !== "/") {
-        loginUrl.searchParams.set("callbackUrl", request.url)
-      }
-      return NextResponse.redirect(loginUrl)
-    }
-
-    // Pass the subdomain to the application via a header so components can use it
-    const response = NextResponse.next()
-    response.headers.set("x-tenant-slug", subdomain)
-    return response
+    const loginUrl = new URL(
+      `${request.nextUrl.protocol}//${mainHost}/login?redirectTo=${currentUrl}`
+    )
+    return NextResponse.redirect(loginUrl)
   }
 
-  // 3. Handle routing for Main Domain
-  if (isAuthenticated) {
-    // If logged in on main domain, redirect / or auth routes to /dashboard
-    // The AuthenticatedLayout will then handle redirecting to the proper subdomain
-    if (isAuthRoute || pathname === "/") {
-      return NextResponse.redirect(new URL("/dashboard", request.url))
-    }
+  // 2. MAIN DOMAIN ROUTING (veylo.com)
+  if (isMainDomain) {
+    return NextResponse.next()
+  }
+
+  // 3. SUBDOMAIN ROUTING (e.g. staryu-pm.veylo.com, staryu-hrms.veylo.com)
+  const parts = hostname.split(".")
+  const rawSubdomain = parts[0]
+
+  let orgSlug: string | null = null
+  let targetModule: "pm" | "hrms" | "hiring" | null = null
+
+  if (rawSubdomain.endsWith("-pm")) {
+    orgSlug = rawSubdomain.replace("-pm", "")
+    targetModule = "pm"
+  } else if (rawSubdomain.endsWith("-hrms")) {
+    orgSlug = rawSubdomain.replace("-hrms", "")
+    targetModule = "hrms"
+  } else if (rawSubdomain.endsWith("-hiring")) {
+    orgSlug = rawSubdomain.replace("-hiring", "")
+    targetModule = "hiring"
   } else {
-    // If not logged in on main domain, redirect / or protected routes to login
-    if (!isAuthRoute && pathname !== "/unauthorized") {
-      const loginUrl = new URL("/login", request.url)
-      if (pathname !== "/") {
-        loginUrl.searchParams.set("callbackUrl", pathname)
-      }
-      return NextResponse.redirect(loginUrl)
+    orgSlug = rawSubdomain
+  }
+
+  // Intercept access to /admin on subdomains -> Redirect to org admin console on app.veylo.com
+  if (pathname.startsWith("/admin") && orgSlug) {
+    const port = host.includes(":") ? `:${host.split(":")[1]}` : ""
+    let mainHost = host
+    if (parts.length > 2) {
+      const parentDomain = parts.slice(1).join(".")
+      mainHost = parentDomain.startsWith("app.") ? `${parentDomain}${port}` : `app.${parentDomain}${port}`
+    } else if (parts.length === 2 && parts[1] === "localhost") {
+      mainHost = `app.localhost${port}`
+    } else if (parts.length === 2 && (parts[1] === "test" || parts[1] === "local")) {
+      mainHost = `app.veylo.${parts[1]}${port}`
+    }
+
+    const targetPath =
+      pathname === "/admin" || pathname === "/admin/"
+        ? `/admin/orgs/${orgSlug}/members`
+        : pathname
+    const adminRedirect = new URL(
+      `${url.protocol}//${mainHost}${targetPath}`,
+      request.url
+    )
+    return NextResponse.redirect(adminRedirect)
+  }
+
+  // Internal rewrite to target module workspace for module root
+  if (targetModule && !isAuthRoute) {
+    if (pathname === "/") {
+      url.pathname = `/_modules/${targetModule}`
+      const response = NextResponse.rewrite(url)
+      if (orgSlug) response.headers.set("x-tenant-slug", orgSlug)
+      return response
     }
   }
 
-  return NextResponse.next()
+  const response = NextResponse.next()
+  if (orgSlug) response.headers.set("x-tenant-slug", orgSlug)
+  return response
 }
 
 export const config = {
-  matcher: [
-    /*
-     * Match all request paths except for the ones starting with:
-     * - api (API routes)
-     * - _next/static (static files)
-     * - _next/image (image optimization files)
-     * - favicon.ico (favicon file)
-     */
-    "/((?!api|_next/static|_next/image|favicon.ico).*)",
-  ],
+  matcher: ["/((?!api|_next/static|_next/image|favicon.ico).*)"],
 }
