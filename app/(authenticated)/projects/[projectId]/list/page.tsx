@@ -75,7 +75,6 @@ export default function ListPage() {
     labels,
     milestones,
     sprints,
-    workspaceSlug,
   } = useProject()
 
   const [activeFilters, setActiveFilters] = useState<Filter[]>([])
@@ -390,7 +389,7 @@ export default function ListPage() {
         {/* Right Side: View Switcher (List active, Kanban, Calendar) */}
         <div className="flex shrink-0 items-center gap-1 self-end rounded-md bg-muted p-0.5 sm:self-auto">
           <Link
-            href={`/${workspaceSlug}/projects/${projectId}/list`}
+            href={`/projects/${projectId}/list`}
             className={cn(
               buttonVariants({ variant: "ghost", size: "icon" }),
               "h-7 w-7 bg-card p-0 text-foreground shadow-sm hover:text-foreground"
@@ -400,7 +399,7 @@ export default function ListPage() {
             <List className="h-4 w-4" />
           </Link>
           <Link
-            href={`/${workspaceSlug}/projects/${projectId}/board`}
+            href={`/projects/${projectId}/board`}
             className={cn(
               buttonVariants({ variant: "ghost", size: "icon" }),
               "h-7 w-7 p-0 text-muted-foreground hover:text-foreground"
@@ -410,7 +409,7 @@ export default function ListPage() {
             <Kanban className="h-4 w-4" />
           </Link>
           <Link
-            href={`/${workspaceSlug}/projects/${projectId}/calendar`}
+            href={`/projects/${projectId}/calendar`}
             className={cn(
               buttonVariants({ variant: "ghost", size: "icon" }),
               "h-7 w-7 p-0 text-muted-foreground hover:text-foreground"

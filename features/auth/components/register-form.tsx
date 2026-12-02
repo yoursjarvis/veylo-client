@@ -84,12 +84,19 @@ export function RegisterForm({ callbackUrl, invitationId }: RegisterFormProps) {
 
   const handleSocialLogin = async (provider: "google" | "github") => {
     try {
-      await authClient.signIn.social({
+      const res = await authClient.signIn.social({
         provider,
         callbackURL: callbackUrl
           ? `${window.location.origin}${callbackUrl}`
           : `${window.location.origin}/org-setup`,
       })
+      if (res?.error) {
+        toast.error(res.error.message || "Social login failed")
+        return
+      }
+      if (res?.data?.url) {
+        window.location.href = res.data.url
+      }
     } catch {
       toast.error("Social login failed")
     }

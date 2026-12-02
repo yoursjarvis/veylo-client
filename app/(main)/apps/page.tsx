@@ -10,7 +10,7 @@ export default function AppLauncherHubPage() {
         <div className="p-6 rounded-xl border border-slate-800 bg-slate-800/50 hover:bg-slate-800 transition">
           <h2 className="text-xl font-semibold mb-2">Project Management</h2>
           <p className="text-sm text-slate-400 mb-4">Manage projects, sprints, tasks, and team roadmaps.</p>
-          <a href="https://staryu-pm.veylo.com" className="inline-block text-indigo-400 font-medium hover:underline">
+          <a href="https://staryu.pm.veylo.com" className="inline-block text-indigo-400 font-medium hover:underline">
             Launch PM &rarr;
           </a>
         </div>
@@ -18,7 +18,7 @@ export default function AppLauncherHubPage() {
         <div className="p-6 rounded-xl border border-slate-800 bg-slate-800/50 hover:bg-slate-800 transition">
           <h2 className="text-xl font-semibold mb-2">HRMS Workspace</h2>
           <p className="text-sm text-slate-400 mb-4">Employee directory, leave approvals, and organization charts.</p>
-          <a href="https://staryu-hrms.veylo.com" className="inline-block text-indigo-400 font-medium hover:underline">
+          <a href="https://staryu.hrms.veylo.com" className="inline-block text-indigo-400 font-medium hover:underline">
             Launch HRMS &rarr;
           </a>
         </div>
@@ -26,7 +26,7 @@ export default function AppLauncherHubPage() {
         <div className="p-6 rounded-xl border border-slate-800 bg-slate-800/50 hover:bg-slate-800 transition">
           <h2 className="text-xl font-semibold mb-2">Hiring Management</h2>
           <p className="text-sm text-slate-400 mb-4">Job postings, candidate tracking pipeline, and interviews.</p>
-          <a href="https://staryu-hiring.veylo.com" className="inline-block text-indigo-400 font-medium hover:underline">
+          <a href="https://staryu.hiring.veylo.com" className="inline-block text-indigo-400 font-medium hover:underline">
             Launch Hiring &rarr;
           </a>
         </div>

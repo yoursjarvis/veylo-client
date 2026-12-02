@@ -48,13 +48,19 @@ export function getMainDomainUrl(pathname: string): string {
   const port = host.includes(":") ? `:${host.split(":")[1]}` : ""
   let baseDomain = host
 
-  if (parts.length > 2) {
-    const parentDomain = parts.slice(1).join(".")
-    baseDomain = parentDomain.startsWith("app.") ? `${parentDomain}${port}` : `app.${parentDomain}${port}`
-  } else if (parts.length === 2 && parts[1] === "localhost") {
+  if (hostname.endsWith(".localhost") || hostname === "localhost" || hostname === "127.0.0.1") {
     baseDomain = `app.localhost${port}`
-  } else if (parts.length === 2 && (parts[1] === "test" || parts[1] === "local")) {
-    baseDomain = `app.veylo.${parts[1]}${port}`
+  } else if (hostname.endsWith(".veylo.local") || hostname === "veylo.local") {
+    baseDomain = `app.veylo.local${port}`
+  } else if (hostname.endsWith(".veylo.test") || hostname === "veylo.test") {
+    baseDomain = `app.veylo.test${port}`
+  } else if (hostname.endsWith(".veylo.com") || hostname === "veylo.com") {
+    baseDomain = `app.veylo.com${port}`
+  } else if (parts.length > 2) {
+    const parentDomain = parts.slice(-2).join(".")
+    baseDomain = `app.${parentDomain}${port}`
+  } else {
+    baseDomain = `app.${hostname}${port}`
   }
 
   return `${protocol}//${baseDomain}${pathname}`

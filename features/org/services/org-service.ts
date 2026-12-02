@@ -2,6 +2,17 @@ import { authClient } from "@/lib/auth-client"
 import { axiosInstance } from "@/lib/axios"
 
 export const orgService = {
+  getUserOrganizations: async () => {
+    const { data } = await axiosInstance.get("/org/my-orgs")
+    return data.data as Array<{
+      id: string
+      name: string
+      slug: string
+      logo: string | null
+      ownerId: string
+    }>
+  },
+
   // Use public endpoint for initial invitation view
   getInvitation: async (id: string) => {
     const { data } = await axiosInstance.get(`/org/invitations/${id}/public`)
@@ -80,20 +91,27 @@ export const orgService = {
     search,
     role,
     status,
+    orgSlug,
   }: {
     pageParam?: string
     search?: string
     role?: string
     status?: string
+    orgSlug?: string
   }) => {
-    const { data } = await axiosInstance.get("/org/members", {
+    const url = orgSlug ? `/org/${orgSlug}/members` : "/org/members"
+    const { data } = await axiosInstance.get(url, {
       params: { cursor: pageParam, search, role, status },
+      headers: orgSlug ? { "x-tenant-slug": orgSlug } : undefined,
     })
     return data.data
   },
 
-  getPendingInvitations: async () => {
-    const { data } = await axiosInstance.get("/org/invitations")
+  getPendingInvitations: async (orgSlug?: string) => {
+    const url = orgSlug ? `/org/${orgSlug}/invitations` : "/org/invitations"
+    const { data } = await axiosInstance.get(url, {
+      headers: orgSlug ? { "x-tenant-slug": orgSlug } : undefined,
+    })
     return data.data
   },
 

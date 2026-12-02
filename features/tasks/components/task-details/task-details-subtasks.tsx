@@ -29,7 +29,7 @@ import {
 } from "@hugeicons/core-free-icons"
 import { Task, ProjectMember, TaskStatus } from "@/types/models"
 import { format } from "date-fns"
-import { useWorkspaceContext } from "@/components/providers/workspace-provider"
+import { authClient } from "@/lib/auth-client"
 import {
   useProjectChecklistTemplates,
   useApplyChecklistTemplate,
@@ -60,9 +60,10 @@ export function TaskDetailsSubtasks({
   onNavigateToSubtask,
   onAddSubtask,
 }: TaskDetailsSubtasksProps) {
-  const { activeWorkspace } = useWorkspaceContext()
+  const { data: session } = authClient.useSession()
+  const organizationId = session?.session?.activeOrganizationId
   const { data: templates = [] } = useProjectChecklistTemplates(
-    activeWorkspace?.id || null
+    organizationId || null
   )
   const applyTemplateMutation = useApplyChecklistTemplate(taskId)
   const [newSubtaskTitle, setNewSubtaskTitle] = useState("")

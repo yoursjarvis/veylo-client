@@ -68,7 +68,7 @@ export default function AdminOrgLayout({
         baseDomain = "localhost"
       }
 
-      setPmUrl(`${protocol}//${orgSlug}-pm.${baseDomain}${port}/dashboard`)
+      setPmUrl(`${protocol}//${orgSlug}.pm.${baseDomain}${port}/dashboard`)
     }
   }, [orgSlug])
 

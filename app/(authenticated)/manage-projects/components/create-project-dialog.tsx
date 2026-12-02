@@ -1,4 +1,4 @@
-/* eslint-disable react-hooks/set-state-in-effect */
+import { authClient } from "@/lib/auth-client"
 import { axiosInstance } from "@/lib/axios"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { Loader2 } from "lucide-react"
@@ -23,17 +23,15 @@ import { ProjectTemplate } from "../types"
 interface CreateProjectDialogProps {
   open: boolean
   onOpenChange: (open: boolean) => void
-  workspaces: Array<{ id: string; name: string; slug: string }>
-  activeWorkspace: { id: string; name: string; slug: string } | null
 }
 
 export function CreateProjectDialog({
   open,
   onOpenChange,
-  workspaces,
-  activeWorkspace,
 }: CreateProjectDialogProps) {
   const queryClient = useQueryClient()
+  const { data: session } = authClient.useSession()
+  const organizationId = session?.session?.activeOrganizationId
 
   // Form states
   const [title, setTitle] = useState("")
@@ -41,18 +39,9 @@ export function CreateProjectDialog({
   const [description, setDescription] = useState("")
   const [icon, setIcon] = useState<string | File | null>(null)
   const [selectedTemplate, setSelectedTemplate] = useState("general-project")
-  const [selectedWorkspaceId, setSelectedWorkspaceId] = useState<string | null>(
-    null
-  )
 
-  // Initialize selected workspace to the active one on open
   useEffect(() => {
     if (open) {
-      if (activeWorkspace) {
-        setSelectedWorkspaceId(activeWorkspace.id)
-      } else {
-        setSelectedWorkspaceId(null)
-      }
       // Reset form states
       setTitle("")
       setProjectKey("")
@@ -60,7 +49,7 @@ export function CreateProjectDialog({
       setIcon(null)
       setSelectedTemplate("general-project")
     }
-  }, [open, activeWorkspace])
+  }, [open])
 
   // Fetch templates for project creation
   const { data: templates } = useQuery<ProjectTemplate[]>({
@@ -72,12 +61,7 @@ export function CreateProjectDialog({
     enabled: open,
   })
 
-  const workspaceOptions = useMemo(() => {
-    return (workspaces || []).map((w) => ({
-      value: w.id,
-      label: w.name,
-    }))
-  }, [workspaces])
+
 
   const handleProjectKeyChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const val = e.target.value.replace(/[^a-zA-Z]/g, "").toUpperCase()
@@ -108,11 +92,11 @@ export function CreateProjectDialog({
       description?: string
       icon?: string | File | null
       template: string
-      workspaceId: string
+      organizationId: string
     }) => {
       const isFile = payload.icon instanceof File
       const res = await axiosInstance.post(
-        `/workspaces/${payload.workspaceId}/projects`,
+        `/organizations/${payload.organizationId}/projects`,
         {
           title: payload.title,
           projectKey: payload.projectKey,
@@ -145,14 +129,14 @@ export function CreateProjectDialog({
   })
 
   const handleCreate = () => {
-    if (!selectedWorkspaceId) return
+    if (!organizationId) return
     createProjectMutation.mutate({
       title,
       projectKey,
       description,
       icon: icon || "icon:FolderOpenIcon:#4f46e5",
       template: selectedTemplate,
-      workspaceId: selectedWorkspaceId,
+      organizationId,
     })
   }
 
@@ -168,23 +152,6 @@ export function CreateProjectDialog({
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-4 py-4">
-          {/* Workspace selector */}
-          <div className="grid gap-1.5">
-            <label className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-              Target Workspace <span className="text-destructive">*</span>
-            </label>
-            <SearchableSelect
-              value={selectedWorkspaceId}
-              onValueChange={(val) => {
-                setSelectedWorkspaceId(val)
-              }}
-              options={workspaceOptions}
-              placeholder="Select target workspace..."
-              searchPlaceholder="Search workspaces..."
-              emptyText="No workspaces found"
-              triggerClassName="h-9 text-xs"
-            />
-          </div>
 
           {/* Title Field */}
           <div className="grid gap-1.5">
@@ -297,7 +264,7 @@ export function CreateProjectDialog({
             disabled={
               !title.trim() ||
               projectKey.trim().length < 2 ||
-              !selectedWorkspaceId ||
+              !organizationId ||
               createProjectMutation.isPending
             }
             onClick={handleCreate}

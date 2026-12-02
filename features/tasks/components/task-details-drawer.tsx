@@ -1,6 +1,6 @@
 "use client"
 
-import { useWorkspaceContext } from "@/components/providers/workspace-provider"
+
 import { ScrollArea } from "@/components/ui/scroll-area"
 import {
   Sheet,
@@ -54,7 +54,7 @@ export function TaskDetailsDrawer({
 }: TaskDetailsDrawerProps) {
   const { data: task, isLoading } = useTaskDetails(taskId)
   const { data: customFieldDefinitions } = useProjectCustomFields(projectId)
-  const { activeWorkspace } = useWorkspaceContext()
+
   const { data: currentUser } = useCurrentUser()
   const router = useRouter()
   const pathname = usePathname()
@@ -174,7 +174,6 @@ export function TaskDetailsDrawer({
                   onTitleBlur={() =>
                     manager.handlers.handleTitleBlur(task!.title || "")
                   }
-                  workspaceSlug={activeWorkspace?.slug || ""}
                   onToggleCompletion={handleToggleCompletion}
                 />
                 <TaskDetailsMainContent

@@ -78,15 +78,6 @@ export function NotificationCenter() {
     [markReadMutation, workspaceSlug, router]
   )
 
-  React.useEffect(() => {
-    if (
-      typeof window !== "undefined" &&
-      "Notification" in window &&
-      Notification.permission === "default"
-    ) {
-      Notification.requestPermission()
-    }
-  }, [])
 
   React.useEffect(() => {
     if (!notifications || notifications.length === 0) return

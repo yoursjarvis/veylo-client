@@ -4,7 +4,7 @@ import {
   CommandItem,
   CommandPalette,
 } from "@/components/motion/command-palette"
-import { useWorkspaceContext } from "@/components/providers/workspace-provider"
+import { authClient } from "@/lib/auth-client"
 import { usePermissions } from "@/hooks/use-permissions"
 import { axiosInstance } from "@/lib/axios"
 import { useQuery } from "@tanstack/react-query"
@@ -37,15 +37,14 @@ export interface SearchProject {
   id: string
   title: string
   projectKey: string
-  workspace?: { slug: string }
+  project?: { id: string }
 }
 
 export interface SearchTask {
   id: string
   title: string
   taskKey: string
-  project?: { id: string; workspace?: { slug: string } }
-  workspace?: { slug: string }
+  project?: { id: string }
 }
 
 export function CommandCenter({
@@ -56,7 +55,8 @@ export function CommandCenter({
   onOpenChange?: (o: boolean) => void
 }) {
   const router = useRouter()
-  const { activeWorkspace } = useWorkspaceContext()
+  const { data: session } = authClient.useSession()
+  const organizationId = session?.session?.activeOrganizationId
   const { hasPermission } = usePermissions()
   const [internalOpen, setInternalOpen] = useState(false)
 
@@ -105,7 +105,7 @@ export function CommandCenter({
   }, [isControlled])
 
   const { data: searchResults, isLoading } = useQuery({
-    queryKey: ["global-search", activeWorkspace?.slug, debouncedQuery],
+    queryKey: ["global-search", organizationId, debouncedQuery],
     queryFn: async () => {
       if (!debouncedQuery) return { workspaces: [], projects: [], tasks: [] }
       const res = await axiosInstance.get(
@@ -116,7 +116,7 @@ export function CommandCenter({
     enabled: !!debouncedQuery && isOpen,
   })
 
-  const canCreateTask = hasPermission("task:create") && !!activeWorkspace
+  const canCreateTask = hasPermission("task:create") && !!organizationId
   const canCreateProject = hasPermission("project:create")
   const canCreateWorkspace = hasPermission("workspace:create")
   const canReadProjects = hasPermission("project:read")
@@ -124,7 +124,7 @@ export function CommandCenter({
   const canReadOkrs = hasPermission("goal-okrs:read")
   const canReadTimesheets = hasPermission("timesheet:read")
   const canReadPortfolio = hasPermission("portfolio:read")
-  const canReadWorkspaces = hasPermission("workspace:read")
+
 
   const items = useMemo(() => {
     // Wrap original onSelect to save history
@@ -167,33 +167,22 @@ export function CommandCenter({
           group: "Actions",
           icon: Briefcase,
           onSelect: wrapOnSelect("Create Project", () => {
-            if (activeWorkspace) {
-              router.push(`/${activeWorkspace.slug}/projects`)
+            if (organizationId) {
+              router.push(`/projects`)
             }
           }),
         })
       }
 
-      if (canCreateWorkspace) {
-        defaultActions.push({
-          id: "create-workspace",
-          label: "Create Workspace",
-          group: "Actions",
-          icon: Plus,
-          onSelect: wrapOnSelect("Create Workspace", () => {
-            router.push(`/org-setup`)
-          }),
-        })
-      }
 
-      if (activeWorkspace) {
+      if (organizationId) {
         defaultActions.push({
           id: "nav-dashboard",
           label: "Go to Dashboard",
           group: "Navigation",
           icon: Home,
           onSelect: wrapOnSelect("Dashboard", () =>
-            router.push(`/${activeWorkspace.slug}/dashboard`)
+            router.push(`/kpi`)
           ),
         })
         if (canReadProjects) {
@@ -203,7 +192,7 @@ export function CommandCenter({
             group: "Navigation",
             icon: Briefcase,
             onSelect: wrapOnSelect("Projects", () =>
-              router.push(`/${activeWorkspace.slug}/projects`)
+              router.push(`/projects`)
             ),
           })
         }
@@ -214,7 +203,7 @@ export function CommandCenter({
             group: "Navigation",
             icon: CheckSquare,
             onSelect: wrapOnSelect("My Tasks", () =>
-              router.push(`/${activeWorkspace.slug}/tasks`)
+              router.push(`/tasks`)
             ),
           })
         }
@@ -225,7 +214,7 @@ export function CommandCenter({
             group: "Navigation",
             icon: Target,
             onSelect: wrapOnSelect("Goals & OKRs", () =>
-              router.push(`/${activeWorkspace.slug}/okrs`)
+              router.push(`/okrs`)
             ),
           })
         }
@@ -236,7 +225,7 @@ export function CommandCenter({
             group: "Navigation",
             icon: Clock,
             onSelect: wrapOnSelect("Timesheets", () =>
-              router.push(`/${activeWorkspace.slug}/timesheets`)
+              router.push(`/timesheets`)
             ),
           })
         }
@@ -247,7 +236,7 @@ export function CommandCenter({
             group: "Navigation",
             icon: Activity,
             onSelect: wrapOnSelect("Portfolio", () =>
-              router.push(`/${activeWorkspace.slug}/portfolio`)
+              router.push(`/portfolio`)
             ),
           })
         }
@@ -280,17 +269,7 @@ export function CommandCenter({
 
     const results: CommandItem[] = []
 
-    if (canReadWorkspaces && searchResults?.workspaces) {
-      searchResults.workspaces.forEach((w: SearchWorkspace) => {
-        results.push({
-          id: `workspace-${w.id}`,
-          label: w.name,
-          group: "Workspaces",
-          icon: Folder,
-          onSelect: wrapOnSelect(w.name, () => router.push(`/${w.slug}`)),
-        })
-      })
-    }
+
 
     if (canReadProjects && searchResults?.projects) {
       searchResults.projects.forEach((p: SearchProject) => {
@@ -301,8 +280,7 @@ export function CommandCenter({
           icon: Briefcase,
           hint: p.projectKey,
           onSelect: wrapOnSelect(p.title, () => {
-            const wsSlug = p.workspace?.slug || activeWorkspace?.slug
-            router.push(`/${wsSlug}/projects/${p.id}`)
+            router.push(`/projects/${p.id}`)
           }),
         })
       })
@@ -317,8 +295,7 @@ export function CommandCenter({
           icon: CheckSquare,
           hint: t.taskKey,
           onSelect: wrapOnSelect(t.title, () => {
-            const wsSlug = t.project?.workspace?.slug || activeWorkspace?.slug
-            router.push(`/${wsSlug}/tasks/${t.id}`)
+            router.push(`/tasks/${t.id}`)
           }),
         })
       })
@@ -332,14 +309,7 @@ export function CommandCenter({
     history,
     canCreateTask,
     canCreateProject,
-    canCreateWorkspace,
-    canReadProjects,
-    canReadTasks,
-    canReadOkrs,
-    canReadTimesheets,
-    canReadPortfolio,
-    canReadWorkspaces,
-    activeWorkspace,
+    organizationId,
     router,
     setTheme,
   ])

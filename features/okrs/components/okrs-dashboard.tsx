@@ -1,6 +1,6 @@
 "use client"
 
-import { useWorkspaceContext } from "@/components/providers/workspace-provider"
+import { authClient } from "@/lib/auth-client"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
@@ -41,7 +41,7 @@ import {
   useForceDeleteObjective,
   useRestoreObjective,
   useUpdateObjective,
-  useWorkspaceObjectives,
+  useOrganizationObjectives,
 } from "../hooks/use-okrs"
 
 import { IconStack } from "@/components/reui/icon-stack"
@@ -77,18 +77,19 @@ const objectiveSchema = z.object({
 })
 
 export function OkrsDashboard() {
-  const { activeWorkspace } = useWorkspaceContext()
+  const { data: session } = authClient.useSession()
+  const organizationId = session?.session?.activeOrganizationId
 
   const { data: projects = [] } = useQuery<Project[]>({
-    queryKey: ["projects", activeWorkspace?.id],
+    queryKey: ["projects", organizationId],
     queryFn: async () => {
-      if (!activeWorkspace) return []
+      if (!organizationId) return []
       const response = await axiosInstance.get(
-        `/workspaces/${activeWorkspace.id}/projects`
+        `/organizations/${organizationId}/projects`
       )
       return response.data.data
     },
-    enabled: !!activeWorkspace,
+    enabled: !!organizationId,
   })
 
   const { hasPermission } = usePermissions()
@@ -100,13 +101,12 @@ export function OkrsDashboard() {
 
   const [withTrashed, setWithTrashed] = useState(false)
 
-  const workspaceId = activeWorkspace?.id ?? ""
-  const { data: okrs = [] } = useWorkspaceObjectives(workspaceId, withTrashed)
-  const createObjectiveMutation = useCreateObjective(workspaceId)
-  const updateObjectiveMutation = useUpdateObjective(workspaceId)
-  const deleteObjectiveMutation = useDeleteObjective(workspaceId)
-  const restoreObjectiveMutation = useRestoreObjective(workspaceId)
-  const forceDeleteObjectiveMutation = useForceDeleteObjective(workspaceId)
+  const { data: okrs = [] } = useOrganizationObjectives(organizationId ?? "", withTrashed)
+  const createObjectiveMutation = useCreateObjective(organizationId ?? "")
+  const updateObjectiveMutation = useUpdateObjective(organizationId ?? "")
+  const deleteObjectiveMutation = useDeleteObjective(organizationId ?? "")
+  const restoreObjectiveMutation = useRestoreObjective(organizationId ?? "")
+  const forceDeleteObjectiveMutation = useForceDeleteObjective(organizationId ?? "")
 
   const [userExpandedObj, setUserExpandedObj] = useState<string | null>(null)
   const [isDialogOpen, setIsDialogOpen] = useState(false)

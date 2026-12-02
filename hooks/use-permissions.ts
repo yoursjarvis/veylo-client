@@ -1,24 +1,24 @@
-import { useWorkspaceContext } from "@/components/providers/workspace-provider"
 import { authClient } from "@/lib/auth-client"
 import { axiosInstance } from "@/lib/axios"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { useParams } from "next/navigation"
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
 
 interface PermissionContext {
   organizationId?: string
-  workspaceId?: string
   projectId?: string
   taskId?: string
 }
 
 export function usePermissions(context?: PermissionContext) {
   const { data: session } = authClient.useSession()
-  const { activeWorkspace } = useWorkspaceContext()
   const params = useParams()
   const queryClient = useQueryClient()
 
+  const [mounted, setMounted] = useState(false)
+
   useEffect(() => {
+    setMounted(true)
     const handleVersionChange = () => {
       queryClient.invalidateQueries({ queryKey: ["permissions"] })
     }
@@ -33,7 +33,6 @@ export function usePermissions(context?: PermissionContext) {
   // Auto-resolve context if not provided
   const resolvedContext = context || {
     organizationId: session?.session?.activeOrganizationId || undefined,
-    workspaceId: activeWorkspace?.id || undefined,
     projectId: (params?.projectId as string) || undefined,
     taskId: (params?.taskId as string) || undefined,
   }
@@ -45,9 +44,7 @@ export function usePermissions(context?: PermissionContext) {
     if (typeof window !== "undefined") {
       version = localStorage.getItem("permissions_version") || "0"
     }
-    return `permissions_v${version}_${resolvedContext.organizationId || "none"}_${
-      resolvedContext.workspaceId || "none"
-    }_${resolvedContext.projectId || "none"}_${resolvedContext.taskId || "none"}`
+    return `permissions_v${version}_${resolvedContext.organizationId || "none"}_${resolvedContext.projectId || "none"}_${resolvedContext.taskId || "none"}`
   }
 
   const { data: permissions, isLoading } = useQuery({
@@ -56,8 +53,6 @@ export function usePermissions(context?: PermissionContext) {
       const searchParams = new URLSearchParams()
       if (resolvedContext.organizationId)
         searchParams.append("organizationId", resolvedContext.organizationId)
-      if (resolvedContext.workspaceId)
-        searchParams.append("workspaceId", resolvedContext.workspaceId)
       if (resolvedContext.projectId)
         searchParams.append("projectId", resolvedContext.projectId)
       if (resolvedContext.taskId)
@@ -92,6 +87,7 @@ export function usePermissions(context?: PermissionContext) {
   })
 
   const hasPermission = (permission: string) => {
+    if (!mounted) return false
     if (!permissions) return false
     if (permissions.includes("*")) return true
     return permissions.includes(permission)

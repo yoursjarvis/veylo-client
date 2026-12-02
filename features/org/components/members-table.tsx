@@ -65,6 +65,7 @@ import {
   getCoreRowModel,
 } from "@tanstack/react-table"
 import * as TanStackVirtual from "@tanstack/react-virtual"
+import { useParams } from "next/navigation"
 import { useQueryState } from "nuqs"
 import { useEffect, useMemo, useRef, useState } from "react"
 import { toast } from "sonner"
@@ -134,6 +135,9 @@ export function MembersTable() {
     member: null,
   })
 
+  const params = useParams()
+  const orgSlug = (params?.orgSlug as string) || undefined
+  const { data: session } = authClient.useSession()
   const { data: activeOrganization } = authClient.useActiveOrganization()
 
   const {
@@ -143,17 +147,43 @@ export function MembersTable() {
     isFetchingNextPage,
     isLoading,
     refetch,
-  } = useMembers({ search, role, status })
+  } = useMembers({ search, role, status, orgSlug })
 
   const banMutation = useBanMember()
   const unbanMutation = useUnbanMember()
   const revokeMutation = useRevokeSessions()
   const impersonateMutation = useImpersonateUser()
 
-  const flatData = useMemo(
-    () => data?.pages.flatMap((page) => page.members) || [],
-    [data]
-  )
+  const flatData = useMemo(() => {
+    const list = [...(data?.pages.flatMap((page) => page.members) || [])]
+
+    // If the org owner / session user is missing from list, include them
+    if (
+      session?.user &&
+      !list.some(
+        (m) =>
+          m.userId === session.user.id ||
+          m.user?.id === session.user.id ||
+          m.id === session.user.id
+      )
+    ) {
+      list.unshift({
+        id: `owner-${session.user.id}`,
+        userId: session.user.id,
+        role: "Owner",
+        user: {
+          id: session.user.id,
+          name: session.user.name || "Owner",
+          email: session.user.email || "",
+          image: session.user.image || null,
+          banned: false,
+          roleAssignments: [],
+        },
+      } as unknown as Member)
+    }
+
+    return list
+  }, [data, session?.user])
 
   const columns = useMemo(
     () => [
@@ -161,19 +191,39 @@ export function MembersTable() {
         header: "User",
         size: 350,
         cell: (info) => {
-          const user = info.getValue()
+          const member = info.row.original
+          const user = info.getValue() ||
+            member.user || {
+              id: member.id,
+              name: (member as unknown as { name?: string }).name || "Member",
+              email: (member as unknown as { email?: string }).email || "",
+              image: (member as unknown as { image?: string }).image || null,
+            }
+          const userName =
+            user.name ||
+            (member as unknown as { name?: string }).name ||
+            "Member"
+          const userEmail =
+            user.email || (member as unknown as { email?: string }).email || ""
+          const userImage =
+            user.image ||
+            (member as unknown as { image?: string }).image ||
+            (member as unknown as { avatar?: string }).avatar ||
+            ""
+          const userInitials = (userName.slice(0, 2) || "ME").toUpperCase()
+
           return (
             <div className="flex items-center gap-3">
               <Avatar className="h-8 w-8">
-                <AvatarImage src={user.image || ""} />
-                <AvatarFallback>{user.name?.charAt(0)}</AvatarFallback>
+                <AvatarImage src={userImage} />
+                <AvatarFallback>{userInitials}</AvatarFallback>
               </Avatar>
               <div className="flex flex-col">
                 <span className="text-sm font-semibold text-foreground">
-                  {user.name}
+                  {userName}
                 </span>
                 <span className="text-xs text-muted-foreground">
-                  {user.email}
+                  {userEmail}
                 </span>
               </div>
             </div>
@@ -185,7 +235,17 @@ export function MembersTable() {
         size: 400,
         cell: (info) => {
           const member = info.row.original
-          const roles = member.user.roleAssignments || []
+          const user =
+            member.user ||
+            (member as unknown as {
+              user?: {
+                id?: string
+                name?: string
+                roleAssignments?: Array<{ role: { name: string } }>
+              }
+            })
+          const roles = user?.roleAssignments || []
+          const memberRole = member.role || "Member"
 
           return (
             <div className="flex items-center gap-3">
@@ -196,8 +256,8 @@ export function MembersTable() {
                 onClick={() => {
                   setAssignmentModal({
                     isOpen: true,
-                    userId: member.user.id,
-                    userName: member.user.name || "User",
+                    userId: user?.id || member.id,
+                    userName: user?.name || "User",
                   })
                 }}
               >
@@ -207,7 +267,7 @@ export function MembersTable() {
                 />
                 Manage Roles
               </Button>
-              {roles.length > 0 && (
+              {roles.length > 0 ? (
                 <div className="flex flex-wrap gap-1">
                   {roles.slice(0, 2).map((assignment, index) => (
                     <Badge key={index} variant="default" className="capitalize">
@@ -218,6 +278,10 @@ export function MembersTable() {
                     <Badge variant="default">+{roles.length - 2} more</Badge>
                   )}
                 </div>
+              ) : (
+                <Badge variant="secondary" className="capitalize">
+                  {memberRole.replace(/_/g, " ")}
+                </Badge>
               )}
             </div>
           )
@@ -710,7 +774,9 @@ function PendingInvitationsList({
   canInviteMembers: boolean
   onInviteClick: () => void
 }) {
-  const { data: invitations, isLoading } = usePendingInvitations()
+  const params = useParams()
+  const orgSlug = (params?.orgSlug as string) || undefined
+  const { data: invitations, isLoading } = usePendingInvitations(orgSlug)
   const revokeMutation = useRevokeInvitation()
   const resendMutation = useResendInvitation()
 

@@ -21,8 +21,16 @@ export function useCurrentUser() {
 }
 
 export function useLogin() {
+  const queryClient = useQueryClient()
+
   return useMutation({
     mutationFn: authService.login,
+    onSuccess: () => {
+      if (typeof window !== "undefined") {
+        localStorage.removeItem("permissions_version")
+      }
+      queryClient.clear()
+    },
   })
 }
 
@@ -38,7 +46,10 @@ export function useLogout() {
   return useMutation({
     mutationFn: authService.logout,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: authKeys.all })
+      if (typeof window !== "undefined") {
+        localStorage.removeItem("permissions_version")
+      }
+      queryClient.clear()
     },
   })
 }

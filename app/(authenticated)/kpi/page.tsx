@@ -50,7 +50,7 @@ import {
 } from "@tanstack/react-table"
 
 import { usePermissions } from "@/hooks/use-permissions"
-import { useWorkspaces } from "@/hooks/use-workspaces"
+import { authClient } from "@/lib/auth-client"
 import { cn } from "@/lib/utils"
 import {
   Award01Icon,
@@ -74,8 +74,8 @@ const LEADERBOARD_ROW_HEIGHT = 72
 const TRANSACTION_ROW_HEIGHT = 88
 
 export default function KpiPage() {
-  const { activeWorkspace } = useWorkspaces()
-  const workspaceId = activeWorkspace?.id ?? ""
+  const { data: session } = authClient.useSession()
+  const organizationId = session?.session?.activeOrganizationId ?? ""
 
   const [activeTab, setActiveTab] = useState<"leaderboard" | "transactions">(
     "leaderboard"
@@ -135,16 +135,16 @@ export default function KpiPage() {
   }, [canViewAdminKpi, canViewMemberKpi, viewMode])
 
   const { data: statsData, isLoading: isStatsLoading } =
-    useKpiUserStats(workspaceId)
+    useKpiUserStats(organizationId)
 
   const isAdminOrOwner = viewMode === "admin"
 
   const { data: accessibleProjects = [], isLoading: isProjectsLoading } =
-    useKpiAccessibleProjects(workspaceId)
+    useKpiAccessibleProjects(organizationId)
 
   // Only admins get all projects — conditionally fetched
   const { data: allProjects = [], isLoading: isAllProjectsLoading } =
-    useKpiAllProjects(workspaceId, isAdminOrOwner)
+    useKpiAllProjects(organizationId, isAdminOrOwner)
 
   // Use appropriate project list based on role
   const projectList = isAdminOrOwner ? allProjects : accessibleProjects
@@ -179,7 +179,7 @@ export default function KpiPage() {
   )
 
   const { data: leaderboardData, isLoading: isLeaderboardLoading } =
-    useKpiLeaderboard(workspaceId, leaderboardFilters)
+    useKpiLeaderboard(organizationId, leaderboardFilters)
 
   const {
     data: transactionPages,
@@ -187,7 +187,7 @@ export default function KpiPage() {
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
-  } = useKpiTransactionsInfinite(workspaceId, transactionFilters)
+  } = useKpiTransactionsInfinite(organizationId, transactionFilters)
 
   // ---------------------------------------------------------------------------
   // Derived data
@@ -523,7 +523,7 @@ export default function KpiPage() {
   // ---------------------------------------------------------------------------
   // Early returns
   // ---------------------------------------------------------------------------
-  if (!activeWorkspace || isPermissionsLoading) {
+  if (!organizationId || isPermissionsLoading) {
     return (
       <div className="flex h-[80vh] items-center justify-center">
         <Spinner className="size-8" />
@@ -542,23 +542,6 @@ export default function KpiPage() {
         </h2>
         <p className="mt-2 max-w-sm text-sm text-muted-foreground">
           You do not have permission to view KPIs in this workspace.
-        </p>
-      </div>
-    )
-  }
-
-  if (!activeWorkspace.kpiEnabled) {
-    return (
-      <div className="flex h-[80vh] flex-col items-center justify-center px-4 text-center">
-        <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-amber-500/10 text-amber-500">
-          <HugeiconsIcon icon={Award01Icon} size={32} />
-        </div>
-        <h2 className="text-xl font-bold tracking-tight text-foreground">
-          KPI Points Disabled
-        </h2>
-        <p className="mt-2 max-w-sm text-sm text-muted-foreground">
-          Gamification &amp; KPI Points are currently disabled for this
-          workspace. You can enable them in your workspace settings.
         </p>
       </div>
     )
@@ -594,7 +577,7 @@ export default function KpiPage() {
               </h1>
               <p className="text-sm text-muted-foreground">
                 Monitor all team members&apos; performance, leaderboards, and
-                point transactions across the workspace.
+                point transactions across the organization.
               </p>
             </>
           ) : (
@@ -731,7 +714,7 @@ export default function KpiPage() {
                   </div>
                   <div className="mt-4 flex items-center gap-1 text-xs text-muted-foreground">
                     <span className="inline-block h-2 w-2 rounded-full bg-indigo-500" />
-                    With KPI activity in workspace
+                    With KPI activity in organization
                   </div>
                 </>
               )}

@@ -5,8 +5,10 @@ import { AppShell } from "@/components/layout/app-shell"
 import { FullPageLoader } from "@/components/layout/loading"
 import { useEffect, useState } from "react"
 import { authClient } from "@/lib/auth-client"
+import { orgService } from "@/features/org/services/org-service"
 import { useDateTimeInitializer } from "@/lib/datetime-formatter"
 import { usePathname } from "next/navigation"
+import { useQueryClient } from "@tanstack/react-query"
 
 function getMainDomainUrl(pathname: string) {
   const protocol = window.location.protocol
@@ -29,13 +31,20 @@ function getMainDomainUrl(pathname: string) {
   const port = host.includes(":") ? `:${host.split(":")[1]}` : ""
   let baseDomain = host
 
-  if (parts.length > 2) {
-    baseDomain = parts.slice(-2).join(".") + port
-  } else if (parts.length === 2 && parts[1] === "localhost") {
+  // Derive the base domain by matching known TLDs
+  if (hostname.endsWith(".localhost") || hostname === "localhost" || hostname === "127.0.0.1") {
     baseDomain = `localhost${port}`
+  } else if (hostname.endsWith(".veylo.local") || hostname === "veylo.local") {
+    baseDomain = `veylo.local${port}`
+  } else if (hostname.endsWith(".veylo.test") || hostname === "veylo.test") {
+    baseDomain = `veylo.test${port}`
+  } else if (hostname.endsWith(".veylo.com") || hostname === "veylo.com") {
+    baseDomain = `veylo.com${port}`
+  } else if (parts.length > 2) {
+    baseDomain = parts.slice(-2).join(".") + port
   }
 
-  return `${protocol}//${baseDomain}${pathname}`
+  return `${protocol}//app.${baseDomain}${pathname}`
 }
 
 function getSubdomainUrl(
@@ -48,6 +57,8 @@ function getSubdomainUrl(
   const hostname = window.location.hostname
   const port = host.includes(":") ? `:${host.split(":")[1]}` : ""
 
+  const MODULE_SUBDOMAINS = new Set(["pm", "hrms", "hiring"])
+
   const isMainDomain =
     hostname === "localhost" ||
     hostname === "127.0.0.1" ||
@@ -56,28 +67,34 @@ function getSubdomainUrl(
     hostname === "veylo.com" ||
     hostname === "www.veylo.com"
 
+  // Derive the base domain
   let baseDomain = hostname
   if (!isMainDomain) {
-    const parts = hostname.split(".")
-    if (parts.length > 2) {
-      baseDomain = parts.slice(-2).join(".")
-    } else if (parts.length === 2 && parts[1] === "localhost") {
+    if (hostname.endsWith(".localhost") || hostname === "localhost") {
       baseDomain = "localhost"
+    } else if (hostname.endsWith(".veylo.local")) {
+      baseDomain = "veylo.local"
+    } else if (hostname.endsWith(".veylo.test")) {
+      baseDomain = "veylo.test"
+    } else if (hostname.endsWith(".veylo.com")) {
+      baseDomain = "veylo.com"
+    } else {
+      const parts = hostname.split(".")
+      if (parts.length > 2) {
+        baseDomain = parts.slice(-2).join(".")
+      }
     }
   }
 
-  const rawSubdomain = hostname.split(".")[0]
-  let currentSuffix = moduleSuffix
-  if (rawSubdomain.endsWith("-pm")) currentSuffix = "pm"
-  else if (rawSubdomain.endsWith("-hrms")) currentSuffix = "hrms"
-  else if (rawSubdomain.endsWith("-hiring")) currentSuffix = "hiring"
+  // Detect current module from multi-level subdomain (e.g. staryu.pm.veylo.com)
+  const parts = hostname.split(".")
+  let currentModule = moduleSuffix
+  if (parts.length >= 3 && MODULE_SUBDOMAINS.has(parts[1])) {
+    currentModule = parts[1]
+  }
 
-  const targetSubdomain =
-    slug.endsWith("-pm") || slug.endsWith("-hrms") || slug.endsWith("-hiring")
-      ? slug
-      : `${slug}-${currentSuffix}`
-
-  return `${protocol}//${targetSubdomain}.${baseDomain}${port}${pathname}`
+  // Build multi-level subdomain URL: slug.module.baseDomain
+  return `${protocol}//${slug}.${currentModule}.${baseDomain}${port}${pathname}`
 }
 
 export default function AuthenticatedLayout({
@@ -88,22 +105,39 @@ export default function AuthenticatedLayout({
   const { data: auth, isLoading } = useCurrentUser()
   const [orgCheckComplete, setOrgCheckComplete] = useState(false)
   const pathname = usePathname()
+  const queryClient = useQueryClient()
   useDateTimeInitializer()
 
+  const [checkedKey, setCheckedKey] = useState("")
+
   useEffect(() => {
+    if (isLoading) return
+
+    // Auth protection: If not logged in, redirect to login page
+    if (!auth || !auth.user) {
+      window.location.href = getMainDomainUrl("/login")
+      return
+    }
+
+    const hostname = window.location.hostname
+    const currentPath = window.location.pathname
+    const currentKey = `${hostname}:${currentPath}:${auth.user.id}`
+
+    if (checkedKey === currentKey && orgCheckComplete) {
+      return
+    }
+
     async function checkOrganization() {
-      if (isLoading) return
-
-      // Auth protection: If not logged in, redirect to login page
-      if (!auth || !auth.user) {
-        window.location.href = getMainDomainUrl("/login")
-        return
-      }
-
       try {
-        const { data: orgs } = await authClient.organization.list()
-        const hostname = window.location.hostname
-        const currentPath = window.location.pathname
+        let orgs: Array<{ id: string; name: string; slug?: string | null; logo?: string | null; ownerId?: string | null }> = []
+        try {
+          orgs = await orgService.getUserOrganizations()
+        } catch (e) {
+          console.error("Failed to fetch user orgs via API, falling back to authClient", e)
+          const res = await authClient.organization.list()
+          if (res.data) orgs = res.data as typeof orgs
+        }
+
         const isMainDomain =
           hostname === "localhost" ||
           hostname === "127.0.0.1" ||
@@ -113,7 +147,7 @@ export default function AuthenticatedLayout({
           hostname === "veylo.com" ||
           hostname === "www.veylo.com"
 
-        const hasOrgs = orgs && orgs.length > 0
+        const hasOrgs = Array.isArray(orgs) && orgs.length > 0
 
         if (isMainDomain) {
           if (
@@ -122,6 +156,8 @@ export default function AuthenticatedLayout({
             currentPath.startsWith("/no-access")
           ) {
             // Main domain routes must stay on main domain
+            setCheckedKey(currentKey)
+            setOrgCheckComplete(true)
             return
           }
 
@@ -155,12 +191,10 @@ export default function AuthenticatedLayout({
             }
           }
         } else {
-          // We are on a subdomain (e.g. staryu.veylo.com)
-          const rawSubdomain = hostname.split(".")[0]
-          const subdomain = rawSubdomain
-            .replace(/-pm$/, "")
-            .replace(/-hrms$/, "")
-            .replace(/-hiring$/, "")
+          // We are on a subdomain (e.g. staryu.pm.veylo.com)
+          const parts = hostname.split(".")
+          // In multi-level format, orgSlug is always parts[0]
+          const subdomain = parts[0]
 
           const currentOrg = orgs?.find((org) => org.slug === subdomain)
 
@@ -174,30 +208,36 @@ export default function AuthenticatedLayout({
           if (currentPath === "/org-setup") {
             // Existing org owner should not see org-setup
             window.location.href = getSubdomainUrl(
-              currentOrg.slug,
+              currentOrg.slug || "",
               "/dashboard"
             )
             return
           }
 
           // Active organization check
-          const { data: activeOrg } =
-            await authClient.organization.getFullOrganization()
-          if (!activeOrg || activeOrg.id !== currentOrg.id) {
-            await authClient.organization.setActive({
-              organizationId: currentOrg.id,
-            })
+          try {
+            const { data: activeOrg } =
+              await authClient.organization.getFullOrganization()
+            if (!activeOrg || activeOrg.id !== currentOrg.id) {
+              await authClient.organization.setActive({
+                organizationId: currentOrg.id,
+              })
+              await queryClient.invalidateQueries({ queryKey: ["permissions"] })
+            }
+          } catch (e) {
+            console.error("Failed active org check", e)
           }
         }
       } catch (error) {
         console.error("Failed to check organizations", error)
       } finally {
+        setCheckedKey(currentKey)
         setOrgCheckComplete(true)
       }
     }
 
     checkOrganization()
-  }, [auth, isLoading])
+  }, [auth?.user?.id, checkedKey, isLoading, orgCheckComplete, queryClient])
 
   const isOrgSetupPage = pathname === "/org-setup"
 

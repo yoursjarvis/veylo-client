@@ -1,6 +1,6 @@
 "use client"
 
-import { useWorkspaceContext } from "@/components/providers/workspace-provider"
+import { authClient } from "@/lib/auth-client"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Card } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -257,7 +257,8 @@ function MyTasksTaskDrawer({
 }
 
 export default function MyTasksPage() {
-  const { activeWorkspace } = useWorkspaceContext()
+  const { data: session } = authClient.useSession()
+  const organizationId = session?.session?.activeOrganizationId
   const { data: auth } = useCurrentUser()
   const userId = auth?.user?.id
   const queryClient = useQueryClient()
@@ -265,18 +266,16 @@ export default function MyTasksPage() {
   const [activeTaskId, setActiveTaskId] = useState<string | null>(null)
   const [activeProjectId, setActiveProjectId] = useState<string | null>(null)
 
-  // 1. Fetch projects
-  const workspaceId = activeWorkspace?.id
   const { data: projects = [], isLoading: isProjectsLoading } = useQuery({
-    queryKey: ["projects", workspaceId],
+    queryKey: ["projects", organizationId],
     queryFn: async () => {
-      if (!workspaceId) return []
+      if (!organizationId) return []
       const response = await axiosInstance.get(
-        `/workspaces/${workspaceId}/projects`
+        `/organizations/${organizationId}/projects`
       )
       return response.data.data as Project[]
     },
-    enabled: !!workspaceId,
+    enabled: !!organizationId,
   })
 
   // 2. Fetch tasks for all projects in parallel
@@ -403,7 +402,7 @@ export default function MyTasksPage() {
           My Tasks
         </h1>
         <p className="mt-1 text-muted-foreground">
-          Showing all tasks assigned to you across {activeWorkspace?.name}.
+          Showing all tasks assigned to you across the organization.
         </p>
       </div>
 

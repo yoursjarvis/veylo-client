@@ -1,9 +1,9 @@
 /* eslint-disable react-hooks/set-state-in-effect */
 "use client"
 
-import { useWorkspaceContext } from "@/components/providers/workspace-provider"
 import { usePermissions } from "@/hooks/use-permissions"
 import { axiosInstance } from "@/lib/axios"
+import { authClient } from "@/lib/auth-client"
 import {
   keepPreviousData,
   useInfiniteQuery,
@@ -86,11 +86,8 @@ export default function ManageProjectsPage() {
   const router = useRouter()
   const searchParams = useSearchParams()
   const queryClient = useQueryClient()
-  const {
-    workspaces,
-    activeWorkspace,
-    isLoading: isWorkspaceLoading,
-  } = useWorkspaceContext()
+  const { data: session, isPending: isSessionLoading } = authClient.useSession()
+  const organizationId = session?.session?.activeOrganizationId
 
   // Selection states for bulk action
   const [selectedProjectIds, setSelectedProjectIds] = useState<string[]>([])
@@ -218,21 +215,15 @@ export default function ManageProjectsPage() {
   } = useInfiniteQuery({
     queryKey: [
       "manage-all-projects-infinite",
-      workspaces?.map((w) => w.id),
-      activeWorkspace?.id,
-      isOwnerOrAdmin,
+      organizationId,
       debouncedSearchQuery,
       activeFilters,
       sortBy,
       sortOrder,
     ],
     queryFn: async ({ pageParam = 1 }) => {
-      if (!workspaces || workspaces.length === 0)
+      if (!organizationId)
         return { data: [], nextCursor: undefined }
-
-      // Determine workspaces to query
-      const targetWorkspaces =
-        !isOwnerOrAdmin && activeWorkspace ? [activeWorkspace] : workspaces
 
       // Parse filters to match server-side query params
       const serverParams: Record<
@@ -266,17 +257,6 @@ export default function ManageProjectsPage() {
         serverParams.status = statusFilter.values.join(",")
       }
 
-      // Workspace filter overrides targetWorkspaces if provided in activeFilters
-      const workspaceFilter = activeFilters.find(
-        (f) => f.field === "workspaceId"
-      )
-      let finalWorkspaces = targetWorkspaces
-      if (workspaceFilter && workspaceFilter.values.length > 0) {
-        finalWorkspaces = targetWorkspaces.filter((w) =>
-          workspaceFilter.values.includes(w.id)
-        )
-      }
-
       // Member filter
       const memberFilter = activeFilters.find((f) => f.field === "memberId")
       if (memberFilter && memberFilter.values.length > 0) {
@@ -295,39 +275,26 @@ export default function ManageProjectsPage() {
         if (isValidDateStr(end)) serverParams.endDate = end as string
       }
 
-      // Fetch projects from workspaces in parallel
-      const promises = finalWorkspaces.map(async (w) => {
-        try {
-          const res = await axiosInstance.get(`/workspaces/${w.id}/projects`, {
-            params: serverParams,
-          })
-          const projectsList = res.data.data || []
-          return projectsList.map((p: Project) => ({
-            ...p,
-            workspaceName: w.name,
-            workspaceSlug: w.slug,
-          }))
-        } catch {
-          return []
+      try {
+        const res = await axiosInstance.get(`/organizations/${organizationId}/projects`, {
+          params: serverParams,
+        })
+        const projectsList = res.data.data || []
+        
+        const hasMore = projectsList.length >= 15
+
+        return {
+          data: projectsList,
+          nextCursor: hasMore ? pageParam + 1 : undefined,
         }
-      })
-
-      const results = await Promise.all(promises)
-      const flatProjects = results.flat()
-
-      // If we got fewer projects than request limit times workspaces count, there's no next page
-      const hasMore = flatProjects.length >= 15 * finalWorkspaces.length
-
-      return {
-        data: flatProjects,
-        nextCursor: hasMore ? pageParam + 1 : undefined,
+      } catch {
+        return { data: [], nextCursor: undefined }
       }
     },
     getNextPageParam: (lastPage) => lastPage.nextCursor,
     initialPageParam: 1,
     enabled:
-      !!workspaces &&
-      workspaces.length > 0 &&
+      !!organizationId &&
       (canReadProjects || isOwnerOrAdmin),
     placeholderData: keepPreviousData,
   })
@@ -342,7 +309,7 @@ export default function ManageProjectsPage() {
     queryKey: ["org-members-all"],
     queryFn: async () => {
       const res = await axiosInstance.get("/org/members?limit=100")
-      return res.data.data || []
+      return res.data.data?.members || res.data.data || []
     },
     enabled: isOwnerOrAdmin || canReadProjects,
   })
@@ -415,15 +382,7 @@ export default function ManageProjectsPage() {
           label: s.label,
         })),
       },
-      {
-        key: "workspaceId",
-        label: "Workspace",
-        type: "multiselect",
-        options: (workspaces || []).map((w) => ({
-          value: w.id,
-          label: w.name,
-        })),
-      },
+
       {
         key: "memberId",
         label: "Added Member",
@@ -544,7 +503,7 @@ export default function ManageProjectsPage() {
         },
       },
     ]
-  }, [workspaces, orgMembers])
+  }, [orgMembers])
 
   const handleEditClick = (project: Project) => {
     setSelectedProject(project)
@@ -572,7 +531,7 @@ export default function ManageProjectsPage() {
     )
   }, [orgMembers, bulkMemberSearch])
 
-  if (isWorkspaceLoading || isProjectsLoading) {
+  if (isSessionLoading || isProjectsLoading) {
     return (
       <div className="min-h-[calc(100vh-4rem)] p-6">
         <div className="max-w-9xl mx-auto space-y-6">
@@ -686,8 +645,6 @@ export default function ManageProjectsPage() {
         <CreateProjectDialog
           open={isCreateOpen}
           onOpenChange={setIsCreateOpen}
-          workspaces={workspaces || []}
-          activeWorkspace={activeWorkspace}
         />
 
         {/* Edit Project Dialog */}

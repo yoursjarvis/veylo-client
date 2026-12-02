@@ -24,8 +24,7 @@ interface TaskDetailsHeaderProps {
   isCompleted: boolean
   onTitleChange: (value: string) => void
   onTitleBlur: () => void
-  workspaceSlug: string
-  activeWorkspaceSlug?: string // for different slug contexts
+
   onToggleCompletion: () => void
 }
 
@@ -34,7 +33,7 @@ export function TaskDetailsHeader({
   isCompleted,
   onTitleChange,
   onTitleBlur,
-  workspaceSlug,
+
   onToggleCompletion,
 }: TaskDetailsHeaderProps) {
   const copyTaskUrl = async () => {
@@ -88,7 +87,7 @@ export function TaskDetailsHeader({
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onClick={() => {
-                    window.open(`/${workspaceSlug}/tasks/${task.id}`, "_blank")
+                    window.open(`/tasks/${task.id}`, "_blank")
                   }}
                   className="text-xs"
                 >

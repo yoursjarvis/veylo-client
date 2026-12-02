@@ -25,7 +25,7 @@ import { parseAsBoolean, parseAsString, useQueryState } from "nuqs"
 import React, { useState } from "react"
 import { toast } from "sonner"
 
-import { useWorkspaceContext } from "@/components/providers/workspace-provider"
+import { authClient } from "@/lib/auth-client"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -134,7 +134,8 @@ interface PortfolioDashboardProps {
 export function PortfolioDashboard({
   portfolioId,
 }: PortfolioDashboardProps = {}) {
-  const { activeWorkspace } = useWorkspaceContext()
+  const { data: session } = authClient.useSession()
+  const organizationId = session?.session?.activeOrganizationId
   const { hasPermission } = usePermissions()
   const router = useRouter()
   const params = useParams()
@@ -207,7 +208,7 @@ export function PortfolioDashboard({
 
   // Fetch workspace portfolios
   const { data: portfolios = [], isLoading: portfoliosLoading } =
-    useWorkspacePortfolios(activeWorkspace?.id || "", {
+    useWorkspacePortfolios(organizationId || "", {
       withTrashed: showTrashed,
       onlyTrashed: showTrashed,
     })
@@ -223,39 +224,39 @@ export function PortfolioDashboard({
 
   // Fetch workspace members for project assignment
   const { data: members = [] } = useQuery<WorkspaceMember[]>({
-    queryKey: ["workspace-members", activeWorkspace?.id],
+    queryKey: ["workspace-members", organizationId],
     queryFn: async () => {
-      if (!activeWorkspace?.id) return []
+      if (!organizationId) return []
       const res = await axiosInstance.get(
-        `/workspaces/${activeWorkspace.id}/members`
+        `/organizations/${organizationId}/members`
       )
       return res.data.data
     },
-    enabled: !!activeWorkspace?.id,
+    enabled: !!organizationId,
   })
 
   // Fetch workspace projects for portfolios link
   const { data: workspaceProjects = [] } = useQuery<ProjectItem[]>({
-    queryKey: ["projects", activeWorkspace?.id],
+    queryKey: ["projects", organizationId],
     queryFn: async () => {
-      if (!activeWorkspace?.id) return []
+      if (!organizationId) return []
       const res = await axiosInstance.get(
-        `/workspaces/${activeWorkspace.id}/projects`
+        `/organizations/${organizationId}/projects`
       )
       return res.data.data
     },
-    enabled: !!activeWorkspace?.id,
+    enabled: !!organizationId,
   })
 
   // Mutations
-  const createPortfolioMutation = useCreatePortfolio(activeWorkspace?.id || "")
-  const updatePortfolioMutation = useUpdatePortfolio(activeWorkspace?.id || "")
-  const deletePortfolioMutation = useDeletePortfolio(activeWorkspace?.id || "")
+  const createPortfolioMutation = useCreatePortfolio(organizationId || "")
+  const updatePortfolioMutation = useUpdatePortfolio(organizationId || "")
+  const deletePortfolioMutation = useDeletePortfolio(organizationId || "")
   const restorePortfolioMutation = useRestorePortfolio(
-    activeWorkspace?.id || ""
+    organizationId || ""
   )
   const forceDeletePortfolioMutation = useForceDeletePortfolio(
-    activeWorkspace?.id || ""
+    organizationId || ""
   )
 
   // React Form for creating portfolio

@@ -1,6 +1,6 @@
 "use client"
 import React, { useState } from "react"
-import { useWorkspaceContext } from "@/components/providers/workspace-provider"
+import { authClient } from "@/lib/auth-client"
 import {
   AlertDiamondIcon,
   Clock01Icon,
@@ -13,7 +13,8 @@ import { toast } from "sonner"
 import { cn } from "@/lib/utils"
 
 export default function TimesheetsPage() {
-  const { activeWorkspace, isLoading } = useWorkspaceContext()
+  const { data: session, isPending: isLoading } = authClient.useSession()
+  const activeOrganizationId = session?.session?.activeOrganizationId
   const [isSubmitting, setIsSubmitting] = useState(false)
 
   // Mock data for weekly timesheet
@@ -49,7 +50,7 @@ export default function TimesheetsPage() {
     )
   }
 
-  if (!activeWorkspace) {
+  if (!activeOrganizationId) {
     return (
       <div className="flex h-[calc(100vh-4rem)] w-full flex-col items-center justify-center bg-background p-6">
         <HugeiconsIcon
@@ -57,10 +58,10 @@ export default function TimesheetsPage() {
           className="mb-4 h-12 w-12 text-muted-foreground"
         />
         <h2 className="text-xl font-bold tracking-tight text-foreground">
-          No Workspace Selected
+          No Organization Selected
         </h2>
         <p className="mt-1.5 max-w-sm text-center text-sm text-muted-foreground">
-          Please select or create a workspace to view timesheets.
+          Please select or create an organization to view timesheets.
         </p>
       </div>
     )

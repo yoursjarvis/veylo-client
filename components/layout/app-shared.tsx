@@ -1,4 +1,9 @@
 import {
+  getPresetIconEntry,
+  parseIconValue,
+} from "@/components/shared/icon-picker"
+import { getThumbUrl } from "@/lib/utils"
+import {
   Award01Icon,
   BookOpen01Icon,
   Briefcase02Icon,
@@ -6,18 +11,13 @@ import {
   CheckmarkSquare02Icon,
   Clock01Icon,
   DashboardSquare01Icon,
-  Database01Icon,
-  FileDatabaseIcon,
   HelpCircleIcon,
   SecurityLockIcon,
   Target02Icon,
-  UserMultipleIcon,
 } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
-import type { ReactNode } from "react"
 import Image from "next/image"
-import { getThumbUrl } from "@/lib/utils"
-import { parseIconValue, getPresetIconEntry } from "@/components/shared/icon-picker"
+import type { ReactNode } from "react"
 
 export type SidebarNavItem = {
   title: string
@@ -56,7 +56,9 @@ export function renderSidebarProjectIcon(icon?: string | null) {
   }
 
   if (parsed.type === "image") {
-    const imageUrl = parsed.url.startsWith("blob:") ? parsed.url : getThumbUrl(parsed.url) || parsed.url
+    const imageUrl = parsed.url.startsWith("blob:")
+      ? parsed.url
+      : getThumbUrl(parsed.url) || parsed.url
     return (
       <div className={`${baseClasses} relative overflow-hidden bg-background`}>
         <Image
@@ -73,7 +75,10 @@ export function renderSidebarProjectIcon(icon?: string | null) {
   // Fallback
   return (
     <span className={`${baseClasses} bg-secondary/50`}>
-      <HugeiconsIcon icon={Briefcase02Icon} className="h-4 w-4 text-muted-foreground" />
+      <HugeiconsIcon
+        icon={Briefcase02Icon}
+        className="h-4 w-4 text-muted-foreground"
+      />
     </span>
   )
 }

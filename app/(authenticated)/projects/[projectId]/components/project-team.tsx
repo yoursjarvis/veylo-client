@@ -27,13 +27,11 @@ interface ProjectMember {
 
 interface ProjectTeamProps {
   members: ProjectMember[]
-  workspaceSlug: string
   projectId: string
 }
 
 export function ProjectTeam({
   members,
-  workspaceSlug,
   projectId,
 }: ProjectTeamProps) {
   return (
@@ -51,7 +49,7 @@ export function ProjectTeam({
             Key stakeholders and contributors responsible for project outcomes.
           </CardDescription>
         </div>
-        <Link href={`/${workspaceSlug}/projects/${projectId}/settings/members`}>
+        <Link href={`/projects/${projectId}/settings/members`}>
           <Button variant="outline-default" size="sm">
             <HugeiconsIcon icon={AddTeam02Icon} className="mr-1 h-3.5 w-3.5" />{" "}
             Manage Members

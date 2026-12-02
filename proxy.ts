@@ -13,6 +13,9 @@ const publicRoutes = [
   "/no-access",
 ]
 
+// Module subdomains that form the second level (e.g. pm.veylo.com)
+const MODULE_SUBDOMAINS = new Set(["pm", "hrms", "hiring"])
+
 // Main domains that shouldn't be treated as tenant module subdomains
 const MAIN_DOMAINS = new Set([
   "localhost",
@@ -25,6 +28,19 @@ const MAIN_DOMAINS = new Set([
   "app.veylo.test",
   "app.veylo.local",
   "app.localhost",
+  // Module-level domains without an org prefix are not tenant subdomains
+  "pm.veylo.com",
+  "pm.veylo.local",
+  "pm.veylo.test",
+  "pm.localhost",
+  "hrms.veylo.com",
+  "hrms.veylo.local",
+  "hrms.veylo.test",
+  "hrms.localhost",
+  "hiring.veylo.com",
+  "hiring.veylo.local",
+  "hiring.veylo.test",
+  "hiring.localhost",
 ])
 
 export async function proxy(request: NextRequest) {
@@ -49,20 +65,49 @@ export async function proxy(request: NextRequest) {
       !hostname.endsWith(".veylo.local") &&
       !hostname.endsWith(".veylo.test"))
 
-  // 1. Session Expiry / Unauthenticated check on subdomains
-  if (!isMainDomain && !isAuthenticated && !isAuthRoute) {
+  // 1. Redirect auth routes on subdomains to main domain (e.g. staryu.pm.veylo.com/login -> app.veylo.com/login)
+  if (!isMainDomain && isAuthRoute) {
+    const port = host.includes(":") ? `:${host.split(":")[1]}` : ""
+    const parts = hostname.split(".")
+    let mainHost = host
+
+    if (hostname.endsWith(".localhost")) {
+      mainHost = `app.localhost${port}`
+    } else if (hostname.endsWith(".veylo.local")) {
+      mainHost = `app.veylo.local${port}`
+    } else if (hostname.endsWith(".veylo.test")) {
+      mainHost = `app.veylo.test${port}`
+    } else if (hostname.endsWith(".veylo.com")) {
+      mainHost = `app.veylo.com${port}`
+    } else if (parts.length > 2) {
+      const parentDomain = parts.slice(1).join(".")
+      mainHost = parentDomain.startsWith("app.") ? `${parentDomain}${port}` : `app.${parentDomain}${port}`
+    }
+
+    const targetUrl = new URL(
+      `${request.nextUrl.protocol}//${mainHost}${pathname}${request.nextUrl.search}`
+    )
+    return NextResponse.redirect(targetUrl)
+  }
+
+  // 2. Session Expiry / Unauthenticated check on subdomains
+  if (!isMainDomain && !isAuthenticated) {
     const currentUrl = encodeURIComponent(request.url)
     const port = host.includes(":") ? `:${host.split(":")[1]}` : ""
     const parts = hostname.split(".")
     let mainHost = host
 
-    if (parts.length > 2) {
+    if (hostname.endsWith(".localhost")) {
+      mainHost = `app.localhost${port}`
+    } else if (hostname.endsWith(".veylo.local")) {
+      mainHost = `app.veylo.local${port}`
+    } else if (hostname.endsWith(".veylo.test")) {
+      mainHost = `app.veylo.test${port}`
+    } else if (hostname.endsWith(".veylo.com")) {
+      mainHost = `app.veylo.com${port}`
+    } else if (parts.length > 2) {
       const parentDomain = parts.slice(1).join(".")
       mainHost = parentDomain.startsWith("app.") ? `${parentDomain}${port}` : `app.${parentDomain}${port}`
-    } else if (parts.length === 2 && parts[1] === "localhost") {
-      mainHost = `app.localhost${port}`
-    } else if (parts.length === 2 && (parts[1] === "test" || parts[1] === "local")) {
-      mainHost = `app.veylo.${parts[1]}${port}`
     }
 
     const loginUrl = new URL(
@@ -71,42 +116,85 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(loginUrl)
   }
 
-  // 2. MAIN DOMAIN ROUTING (veylo.com)
+  // 3. MAIN DOMAIN ROUTING (veylo.com)
   if (isMainDomain) {
     return NextResponse.next()
   }
 
-  // 3. SUBDOMAIN ROUTING (e.g. staryu-pm.veylo.com, staryu-hrms.veylo.com)
+  // 4. SUBDOMAIN ROUTING (e.g. staryu.pm.veylo.com, staryu.hrms.veylo.com)
   const parts = hostname.split(".")
-  const rawSubdomain = parts[0]
 
   let orgSlug: string | null = null
   let targetModule: "pm" | "hrms" | "hiring" | null = null
 
-  if (rawSubdomain.endsWith("-pm")) {
-    orgSlug = rawSubdomain.replace("-pm", "")
-    targetModule = "pm"
-  } else if (rawSubdomain.endsWith("-hrms")) {
-    orgSlug = rawSubdomain.replace("-hrms", "")
-    targetModule = "hrms"
-  } else if (rawSubdomain.endsWith("-hiring")) {
-    orgSlug = rawSubdomain.replace("-hiring", "")
-    targetModule = "hiring"
+  // Multi-level subdomain detection:
+  //   staryu.pm.veylo.com  -> parts = ["staryu", "pm", "veylo", "com"]
+  //   staryu.pm.localhost   -> parts = ["staryu", "pm", "localhost"]
+  //   staryu.veylo.com      -> parts = ["staryu", "veylo", "com"] (no module)
+  //   staryu.localhost       -> parts = ["staryu", "localhost"] (no module)
+  //
+  // We check if parts[1] is a known module subdomain to determine the format.
+  if (parts.length >= 3 && MODULE_SUBDOMAINS.has(parts[1])) {
+    // Format: orgSlug.module.baseDomain (e.g. staryu.pm.veylo.com or staryu.pm.localhost)
+    orgSlug = parts[0]
+    targetModule = parts[1] as "pm" | "hrms" | "hiring"
   } else {
-    orgSlug = rawSubdomain
+    // No module level — just org subdomain (e.g. staryu.veylo.com)
+    orgSlug = parts[0]
+  }
+
+  // Check if org slug is valid
+  if (orgSlug) {
+    const envApiUrl = process.env.NEXT_PUBLIC_API_URL || "https://veylo.com:4000/api/v1"
+    const devFallback = process.env.NODE_ENV === "development" ? "http://localhost:4000/api/v1" : envApiUrl
+    const backendBase = process.env.INTERNAL_API_URL || devFallback
+    const apiUrl = `${backendBase.replace(/\/$/, "")}/org/public/validate-slug/${encodeURIComponent(orgSlug)}`
+
+    try {
+      // NOTE: Next.js edge uses un-patched node fetch, so we might need agent for local https
+      const res = await fetch(apiUrl, { cache: "no-store" })
+      if (res.ok) {
+        const data = (await res.json()) as { valid?: boolean }
+        if (data && data.valid === false) {
+          // Invalid org slug: redirect to main domain login
+          let redirectTargetHost = "app.veylo.com"
+          if (hostname.endsWith("localhost")) {
+            redirectTargetHost = "app.localhost"
+          } else if (hostname.endsWith("veylo.local")) {
+            redirectTargetHost = "app.veylo.local"
+          } else if (hostname.endsWith("veylo.test")) {
+            redirectTargetHost = "app.veylo.test"
+          } else if (hostname.endsWith("veylo.com")) {
+            redirectTargetHost = "app.veylo.com"
+          }
+
+          const port = host.includes(":") ? `:${host.split(":")[1]}` : ""
+          const redirectUrl = new URL(`${request.nextUrl.protocol}//${redirectTargetHost}${port}/login`)
+
+          return NextResponse.redirect(redirectUrl)
+        }
+      }
+    } catch (error) {
+      console.error("Proxy organization validation failed:", error)
+    }
   }
 
   // Intercept access to /admin on subdomains -> Redirect to org admin console on app.veylo.com
   if (pathname.startsWith("/admin") && orgSlug) {
     const port = host.includes(":") ? `:${host.split(":")[1]}` : ""
     let mainHost = host
-    if (parts.length > 2) {
+
+    if (hostname.endsWith(".localhost")) {
+      mainHost = `app.localhost${port}`
+    } else if (hostname.endsWith(".veylo.local")) {
+      mainHost = `app.veylo.local${port}`
+    } else if (hostname.endsWith(".veylo.test")) {
+      mainHost = `app.veylo.test${port}`
+    } else if (hostname.endsWith(".veylo.com")) {
+      mainHost = `app.veylo.com${port}`
+    } else if (parts.length > 2) {
       const parentDomain = parts.slice(1).join(".")
       mainHost = parentDomain.startsWith("app.") ? `${parentDomain}${port}` : `app.${parentDomain}${port}`
-    } else if (parts.length === 2 && parts[1] === "localhost") {
-      mainHost = `app.localhost${port}`
-    } else if (parts.length === 2 && (parts[1] === "test" || parts[1] === "local")) {
-      mainHost = `app.veylo.${parts[1]}${port}`
     }
 
     const targetPath =

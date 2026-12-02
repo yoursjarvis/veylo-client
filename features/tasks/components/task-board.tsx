@@ -13,7 +13,7 @@ import {
 
 import { Badge } from "@/components/reui/badge"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { useWorkspaces } from "@/hooks/use-workspaces"
+
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
@@ -260,7 +260,6 @@ function TaskCard({
   projectLabels?: Label[]
   projectMembers?: ProjectMember[]
 }) {
-  const { activeWorkspace } = useWorkspaces()
   const [isEditing, setIsEditing] = useState(false)
   const [editedTitle, setEditedTitle] = useState(task.title)
   const [isSubtasksExpanded, setIsSubtasksExpanded] = useState(false)
@@ -653,8 +652,7 @@ function TaskCard({
               </div>
             )}
 
-            {activeWorkspace?.kpiEnabled &&
-              task.estimatedPoints !== undefined &&
+            {task.estimatedPoints !== undefined &&
               task.estimatedPoints > 0 && (
                 <div
                   className="flex items-center gap-1 rounded bg-amber-500/10 px-1.5 py-0.5 text-xs font-bold text-amber-500"
@@ -905,7 +903,7 @@ export function TaskBoard({
   projectLabels = [],
   projectMembers = [],
 }: TaskBoardProps) {
-  const { activeWorkspace } = useWorkspaces()
+
   const [prevTasks, setPrevTasks] = useState<Task[]>(initialTasks)
   const [boardTasks, setBoardTasks] = useState<Task[]>(() =>
     [...initialTasks].sort((a, b) => (a.position || 0) - (b.position || 0))

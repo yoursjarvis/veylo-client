@@ -66,7 +66,7 @@ export function LoginForm({ callbackUrl, error }: LoginFormProps) {
 
   const handleSocialLogin = async (provider: "google" | "github") => {
     try {
-      await authClient.signIn.social(
+      const res = await authClient.signIn.social(
         {
           provider,
           callbackURL: callbackUrl || `${window.location.origin}/org-setup`,
@@ -77,6 +77,13 @@ export function LoginForm({ callbackUrl, error }: LoginFormProps) {
           },
         }
       )
+      if (res?.error) {
+        toast.error(res.error.message || "Social login failed")
+        return
+      }
+      if (res?.data?.url) {
+        window.location.href = res.data.url
+      }
     } catch (error: unknown) {
       const err = error as { message?: string }
       toast.error(err?.message || "Social login failed")

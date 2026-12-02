@@ -11,7 +11,7 @@ import {
   TaskStatus,
 } from "@/types/models"
 
-import { useWorkspaceContext } from "@/components/providers/workspace-provider"
+
 import { usePermissions } from "@/hooks/use-permissions"
 import { axiosInstance } from "@/lib/axios"
 import { cn } from "@/lib/utils"
@@ -72,7 +72,7 @@ interface TemplateConfig {
 }
 
 interface ProjectContextType {
-  workspaceSlug: string
+
   projectId: string
   selectedProject: (Project & { members?: ProjectMember[] }) | null
   statuses: TaskStatus[] | undefined
@@ -103,16 +103,13 @@ export default function ProjectLayout({
 }: {
   children: React.ReactNode
 }) {
-  const { workspaceSlug, projectId } = useParams<{
-    workspaceSlug: string
+  const { projectId } = useParams<{
     projectId: string
   }>()
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
   const queryClient = useQueryClient()
-  const { activeWorkspace, isLoading: isWorkspaceLoading } =
-    useWorkspaceContext()
   const [isCreateTaskOpen, setIsCreateTaskOpen] = useState(false)
   const [activeTaskId, setActiveTaskId] = useState<string | null>(null)
 
@@ -231,7 +228,7 @@ export default function ProjectLayout({
       id: "member",
       label: "Invite a team member",
       completed: hasMembers,
-      href: `/${workspaceSlug}/projects/${projectId}/settings/members`,
+      href: `/projects/${projectId}/settings/members`,
       action: null,
     },
     ...(isScrum
@@ -240,7 +237,7 @@ export default function ProjectLayout({
             id: "sprint",
             label: "Start your first sprint",
             completed: hasActiveSprint,
-            href: `/${workspaceSlug}/projects/${projectId}/backlog`,
+            href: `/projects/${projectId}/backlog`,
             action: null,
           },
         ]
@@ -312,7 +309,7 @@ export default function ProjectLayout({
     },
     onSuccess: () => {
       queryClient.invalidateQueries({
-        queryKey: ["projects", activeWorkspace?.id],
+        queryKey: ["projects"],
       })
       queryClient.invalidateQueries({ queryKey: ["project", projectId] })
       toast.success("Project icon updated")
@@ -325,7 +322,7 @@ export default function ProjectLayout({
   })
 
 
-  if (isWorkspaceLoading || isProjectDetailLoading) {
+  if (isProjectDetailLoading) {
     return (
       <div className="flex w-full flex-col space-y-4 p-6">
         <Skeleton className="h-12 w-62.5" />
@@ -435,7 +432,6 @@ export default function ProjectLayout({
   return (
     <ProjectContext.Provider
       value={{
-        workspaceSlug,
         projectId,
         selectedProject: selectedProject ?? null,
         statuses,

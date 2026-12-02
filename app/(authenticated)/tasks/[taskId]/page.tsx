@@ -39,7 +39,7 @@ import { useTaskDetailsManager } from "@/features/tasks/hooks/use-task-details-m
 export default function TaskDetailPage() {
   const params = useParams()
   const router = useRouter()
-  const workspaceSlug = params.workspaceSlug as string
+
   const taskId = params.taskId as string
 
   const { data: currentUser } = useCurrentUser()
@@ -145,7 +145,7 @@ export default function TaskDetailPage() {
         <p className="text-sm text-muted-foreground">
           The task you are looking for does not exist or has been deleted.
         </p>
-        <Button onClick={() => router.push(`/${workspaceSlug}/dashboard`)}>
+        <Button onClick={() => router.push(`/dashboard`)}>
           Go to Dashboard
         </Button>
       </div>
@@ -162,7 +162,7 @@ export default function TaskDetailPage() {
               size="icon"
               className="h-8 w-8"
               onClick={() =>
-                router.push(`/${workspaceSlug}/projects/${projectId}`)
+                router.push(`/projects/${projectId}`)
               }
               title="Back to project"
             >
@@ -219,7 +219,7 @@ export default function TaskDetailPage() {
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onClick={() =>
-                    router.push(`/${workspaceSlug}/projects/${projectId}`)
+                    router.push(`/projects/${projectId}`)
                   }
                   className="text-xs"
                 >
@@ -245,7 +245,6 @@ export default function TaskDetailPage() {
               onTitleBlur={() =>
                 manager.handlers.handleTitleBlur(task.title || "")
               }
-              workspaceSlug={workspaceSlug}
               onToggleCompletion={handleToggleCompletion}
             />
 
@@ -264,7 +263,7 @@ export default function TaskDetailPage() {
                 manager.mutations.deleteSubtaskMutation.mutate(id)
               }
               onNavigateToSubtask={(id) =>
-                router.push(`/${workspaceSlug}/tasks/${id}`)
+                router.push(`/tasks/${id}`)
               }
               onAddSubtask={(title) =>
                 manager.mutations.createSubtaskMutation.mutate({

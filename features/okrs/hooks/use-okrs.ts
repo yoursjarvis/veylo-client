@@ -52,15 +52,15 @@ type DbObjective = {
   } | null
 }
 
-export function useWorkspaceObjectives(
-  workspaceId: string,
+export function useOrganizationObjectives(
+  organizationId: string,
   withTrashed = false
 ) {
   return useQuery<Objective[]>({
-    queryKey: ["objectives", workspaceId, withTrashed],
+    queryKey: ["objectives", organizationId, withTrashed],
     queryFn: async () => {
       const response = await axiosInstance.get(
-        `/workspaces/${workspaceId}/objectives`,
+        `/organizations/${organizationId}/objectives`,
         {
           params: { withTrashed },
         }
@@ -99,11 +99,11 @@ export function useWorkspaceObjectives(
         }
       })
     },
-    enabled: !!workspaceId,
+    enabled: !!organizationId,
   })
 }
 
-export function useCreateObjective(workspaceId: string) {
+export function useCreateObjective(organizationId: string) {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: async (data: {
@@ -118,7 +118,7 @@ export function useCreateObjective(workspaceId: string) {
       return response.data.data
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["objectives", workspaceId] })
+      queryClient.invalidateQueries({ queryKey: ["objectives", organizationId] })
       toast.success("Objective created successfully")
     },
     onError: (err: { response?: { data?: { message?: string } } }) => {
@@ -127,7 +127,7 @@ export function useCreateObjective(workspaceId: string) {
   })
 }
 
-export function useUpdateObjective(workspaceId: string) {
+export function useUpdateObjective(organizationId: string) {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: async ({
@@ -148,7 +148,7 @@ export function useUpdateObjective(workspaceId: string) {
       return response.data.data
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["objectives", workspaceId] })
+      queryClient.invalidateQueries({ queryKey: ["objectives", organizationId] })
       toast.success("Objective updated successfully")
     },
     onError: (err: { response?: { data?: { message?: string } } }) => {
@@ -157,7 +157,7 @@ export function useUpdateObjective(workspaceId: string) {
   })
 }
 
-export function useDeleteObjective(workspaceId: string) {
+export function useDeleteObjective(organizationId: string) {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: async (id: string) => {
@@ -165,7 +165,7 @@ export function useDeleteObjective(workspaceId: string) {
       return response.data.data
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["objectives", workspaceId] })
+      queryClient.invalidateQueries({ queryKey: ["objectives", organizationId] })
       toast.success("Objective deleted successfully")
     },
     onError: (err: { response?: { data?: { message?: string } } }) => {
@@ -174,7 +174,7 @@ export function useDeleteObjective(workspaceId: string) {
   })
 }
 
-export function useRestoreObjective(workspaceId: string) {
+export function useRestoreObjective(organizationId: string) {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: async (id: string) => {
@@ -182,7 +182,7 @@ export function useRestoreObjective(workspaceId: string) {
       return response.data.data
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["objectives", workspaceId] })
+      queryClient.invalidateQueries({ queryKey: ["objectives", organizationId] })
       toast.success("Objective restored successfully")
     },
     onError: (err: { response?: { data?: { message?: string } } }) => {
@@ -191,7 +191,7 @@ export function useRestoreObjective(workspaceId: string) {
   })
 }
 
-export function useForceDeleteObjective(workspaceId: string) {
+export function useForceDeleteObjective(organizationId: string) {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: async (id: string) => {
@@ -199,7 +199,7 @@ export function useForceDeleteObjective(workspaceId: string) {
       return response.data.data
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["objectives", workspaceId] })
+      queryClient.invalidateQueries({ queryKey: ["objectives", organizationId] })
       toast.success("Objective permanently deleted")
     },
     onError: (err: { response?: { data?: { message?: string } } }) => {

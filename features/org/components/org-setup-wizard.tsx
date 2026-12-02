@@ -68,7 +68,7 @@ export function OrgSetupWizard() {
           domain = parts.slice(-2).join(".")
         }
 
-        window.location.href = `${protocol}//${value.slug}-pm.${domain}${port}/dashboard`
+        window.location.href = `${protocol}//${value.slug}.pm.${domain}${port}/dashboard`
       } catch (error: unknown) {
         if (error && typeof error === "object" && "response" in error) {
           const axiosError = error as {

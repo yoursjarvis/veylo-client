@@ -9,7 +9,7 @@ import { ProjectTeam } from "./components/project-team"
 import { useProject } from "./layout"
 
 export default function ProjectOverviewPage() {
-  const { projectId, workspaceSlug, selectedProject } = useProject()
+  const { projectId, selectedProject } = useProject()
 
   if (!projectId || !selectedProject) {
     return (
@@ -40,7 +40,6 @@ export default function ProjectOverviewPage() {
               image: m.user?.image || null,
             },
           }))}
-          workspaceSlug={workspaceSlug || ""}
           projectId={projectId}
         />
 

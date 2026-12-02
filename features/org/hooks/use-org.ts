@@ -16,6 +16,7 @@ export function useMembers(filters: {
   search?: string
   role?: string
   status?: string
+  orgSlug?: string
 }) {
   return useInfiniteQuery({
     queryKey: orgKeys.members(filters),
@@ -78,10 +79,10 @@ export function useInviteMember() {
   })
 }
 
-export function usePendingInvitations() {
+export function usePendingInvitations(orgSlug?: string) {
   return useQuery({
-    queryKey: orgKeys.invitations(),
-    queryFn: () => orgService.getPendingInvitations(),
+    queryKey: [...orgKeys.invitations(), orgSlug],
+    queryFn: () => orgService.getPendingInvitations(orgSlug),
   })
 }
 

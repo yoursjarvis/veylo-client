@@ -20,10 +20,18 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 
 import { usePermissions } from "@/hooks/use-permissions"
-import { useQuery } from "@tanstack/react-query"
 import { axiosInstance } from "@/lib/axios"
+import { useQuery } from "@tanstack/react-query"
+
+import { useEffect, useState } from "react"
 
 export function AppSidebar() {
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
   const pathname = usePathname()
   const { state } = useSidebar()
   const { hasPermission } = usePermissions()
@@ -114,12 +122,12 @@ export function AppSidebar() {
           {footerNavLinks.map((item) => {
             const isGoToAdmin = item.title === "Go To Admin"
             const hostname =
-              typeof window !== "undefined" ? window.location.hostname : ""
-            const rawSubdomain = hostname.split(".")[0] || ""
-            const orgSlug = rawSubdomain
-              .replace(/-pm$/, "")
-              .replace(/-hrms$/, "")
-              .replace(/-hiring$/, "")
+              mounted && typeof window !== "undefined"
+                ? window.location.hostname
+                : ""
+            // In multi-level subdomain format (staryu.pm.veylo.com),
+            // the org slug is always the first part
+            const orgSlug = hostname.split(".")[0] || ""
 
             const adminUrl = getMainDomainUrl(
               orgSlug ? `/admin/orgs/${orgSlug}/members` : "/admin"

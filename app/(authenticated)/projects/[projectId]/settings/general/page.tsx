@@ -1,6 +1,6 @@
 "use client"
 
-import { useWorkspaceContext } from "@/components/providers/workspace-provider"
+
 import { IconPicker } from "@/components/shared/icon-picker"
 import { Button } from "@/components/ui/button"
 import {
@@ -33,8 +33,7 @@ const projectSettingsSchema = z.object({
 })
 
 export default function GeneralSettingsPage() {
-  const { projectId, workspaceSlug, selectedProject } = useProject()
-  const { activeWorkspace } = useWorkspaceContext()
+  const { projectId, selectedProject } = useProject()
   const { hasPermission } = usePermissions()
 
   const canUpdate = hasPermission("project:update")
@@ -107,7 +106,7 @@ export default function GeneralSettingsPage() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({
-        queryKey: ["projects", activeWorkspace?.id],
+        queryKey: ["projects"],
       })
       queryClient.invalidateQueries({ queryKey: ["project", projectId] })
       toast.success("Project details updated")
@@ -123,10 +122,10 @@ export default function GeneralSettingsPage() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({
-        queryKey: ["projects", activeWorkspace?.id],
+        queryKey: ["projects"],
       })
       toast.success("Project deleted successfully")
-      router.push(`/${workspaceSlug}/projects`)
+      router.push(`/projects`)
     },
     onError: (err: { response?: { data?: { message?: string } } }) => {
       toast.error(err.response?.data?.message || "Failed to delete project")

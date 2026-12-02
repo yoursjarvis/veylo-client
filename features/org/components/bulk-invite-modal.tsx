@@ -1,20 +1,20 @@
 "use client"
 
-import { useState } from "react"
+import { Button } from "@/components/ui/button"
 import {
   Dialog,
   DialogContent,
-  DialogHeader,
-  DialogTitle,
   DialogDescription,
   DialogFooter,
+  DialogHeader,
+  DialogTitle,
 } from "@/components/ui/dialog"
-import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
-import { useBulkInvite } from "../hooks/use-org"
-import { toast } from "sonner"
-import { HugeiconsIcon } from "@hugeicons/react"
 import { CloudUploadIcon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@hugeicons/react"
+import { useState } from "react"
+import { toast } from "sonner"
+import { useBulkInvite } from "../hooks/use-org"
 
 export function BulkInviteModal({
   open,

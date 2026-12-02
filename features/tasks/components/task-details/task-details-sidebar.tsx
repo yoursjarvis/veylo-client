@@ -49,7 +49,7 @@ import {
 } from "@/features/tasks/hooks/use-tasks"
 import { priorityList, renderPriorityIcon } from "@/lib/priority"
 import { SearchableSelect } from "@/components/ui/searchable-select"
-import { useWorkspaces } from "@/hooks/use-workspaces"
+
 import { usePermissions } from "@/hooks/use-permissions"
 
 interface TaskDetailsSidebarProps {
@@ -84,7 +84,6 @@ export function TaskDetailsSidebar({
   const { data: workLogs = [] } = useTaskWorkLogs(task.id)
   const createWorkLogMutation = useCreateWorkLog(task.id)
   const deleteWorkLogMutation = useDeleteWorkLog(task.id)
-  const { activeWorkspace } = useWorkspaces()
 
   const { hasPermission } = usePermissions()
   const canCreateTimesheet = hasPermission("timesheet:create")
@@ -492,7 +491,7 @@ export function TaskDetailsSidebar({
             </div>
           </div>
 
-          {activeWorkspace?.kpiEnabled && (
+          {true && (
             <>
               <div className="space-y-1.5 border-b border-border/50 pb-3">
                 <span className="text-2xs tracking-wider text-muted-foreground uppercase">

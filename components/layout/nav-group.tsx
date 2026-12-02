@@ -30,18 +30,27 @@ function NavGroupItem({
   item: SidebarNavItem
   pathname: string
 }) {
-  const isActive = !!(
-    (item.path && pathname.startsWith(item.path)) ||
-    item.subItems?.some(
-      (sub: SidebarNavItem) => sub.path && pathname.startsWith(sub.path)
-    )
-  )
-  const [isOpen, setIsOpen] = useState<boolean>(isActive)
+  const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- Syncing collapse state with active route
-    setIsOpen(isActive)
-  }, [isActive])
+    setMounted(true)
+  }, [])
+
+  const currentPathname = mounted ? pathname : ""
+
+  const isActive = !!(
+    (item.path && currentPathname.startsWith(item.path)) ||
+    item.subItems?.some(
+      (sub: SidebarNavItem) => sub.path && currentPathname.startsWith(sub.path)
+    )
+  )
+  const [isOpen, setIsOpen] = useState<boolean>(false)
+
+  useEffect(() => {
+    if (mounted) {
+      setIsOpen(isActive)
+    }
+  }, [isActive, mounted])
 
   return (
     <Collapsible

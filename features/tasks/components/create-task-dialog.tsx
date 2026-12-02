@@ -35,7 +35,6 @@ import Link from "next/link"
 import { useParams } from "next/navigation"
 import React, { useEffect, useState } from "react"
 import { useCreateTask, useProjectCustomFields } from "../hooks/use-tasks"
-import { useWorkspaces } from "@/hooks/use-workspaces"
 
 interface CreateTaskDialogProps {
   open: boolean
@@ -65,11 +64,9 @@ export function CreateTaskDialog({
   projectLabels = [],
 }: CreateTaskDialogProps) {
   const params = useParams()
-  const workspaceSlug = params?.workspaceSlug as string
   const createTaskMutation = useCreateTask(projectId)
   const { data: customFieldDefinitions } = useProjectCustomFields(projectId)
   const queryClient = useQueryClient()
-  const { activeWorkspace } = useWorkspaces()
 
   // Form states
   const [title, setTitle] = useState("")
@@ -450,7 +447,7 @@ export function CreateTaskDialog({
 
                 {/* Due Date & Estimate */}
                 <div
-                  className={`grid grid-cols-1 gap-4 ${activeWorkspace?.kpiEnabled ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}
+                  className={`grid grid-cols-1 gap-4 sm:grid-cols-3`}
                 >
                   <div className="space-y-2">
                     <Label className="text-xs font-medium text-foreground">
@@ -504,7 +501,7 @@ export function CreateTaskDialog({
                     />
                   </div>
 
-                  {activeWorkspace?.kpiEnabled && (
+                  {true && (
                     <div className="space-y-2">
                       <Label className="text-xs font-medium text-foreground">
                         KPI Points
@@ -648,7 +645,7 @@ export function CreateTaskDialog({
                   <p className="text-2xs text-muted-foreground italic">
                     No labels created.{" "}
                     <Link
-                      href={`/${workspaceSlug}/projects/${projectId}/settings/labels`}
+                      href={`/projects/${projectId}/settings/labels`}
                       className="font-medium text-primary hover:underline"
                       onClick={() => onOpenChange(false)}
                     >
