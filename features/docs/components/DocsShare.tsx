@@ -1,5 +1,6 @@
 "use client"
 
+import { Send, Trash2, UserPlus } from "lucide-react"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import {
@@ -24,12 +25,6 @@ import {
 } from "@/components/ui/select"
 import { usePermissions } from "@/hooks/use-permissions"
 import { axiosInstance } from "@/lib/axios"
-import {
-  Delete02FreeIcons,
-  SentIcon,
-  UserAdd01Icon,
-} from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 import { useQuery } from "@tanstack/react-query"
 import { useState } from "react"
 import { useDocs } from "../hooks/useDocs"
@@ -141,7 +136,7 @@ export function DocsShare({ projectId, docId, docTitle }: DocsShareProps) {
                   variant="ghost"
                   className="h-9 w-9 rounded-lg text-muted-foreground hover:text-foreground"
                 >
-                  <HugeiconsIcon icon={SentIcon} size={26} strokeWidth={2} />
+                  <Send size={26} strokeWidth={2} />
                 </Button>
               }
             />
@@ -213,8 +208,7 @@ export function DocsShare({ projectId, docId, docTitle }: DocsShareProps) {
                   size="sm"
                   className="px-3"
                 >
-                  <HugeiconsIcon
-                    icon={UserAdd01Icon}
+                  <UserPlus
                     className="mr-1"
                     size={16}
                   />{" "}
@@ -280,7 +274,7 @@ export function DocsShare({ projectId, docId, docTitle }: DocsShareProps) {
                           onClick={() => handleRemoveCollaborator(perm.userId)}
                           className="h-7 w-7 text-destructive hover:bg-destructive/10"
                         >
-                          <HugeiconsIcon icon={Delete02FreeIcons} size={16} />
+                          <Trash2 size={16} />
                         </Button>
                       </div>
                     </div>

@@ -1,6 +1,19 @@
 "use client"
 
 import {
+  ArrowUpCircle,
+  Calendar,
+  CheckSquare,
+  ChevronDown,
+  ChevronRight,
+  ChevronUp,
+  Copy,
+  Equal,
+  Trash2,
+  User,
+  X,
+} from "lucide-react"
+import {
   ActionBar,
   ActionBarClose,
   ActionBarGroup,
@@ -31,21 +44,6 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip"
 import { cn } from "@/lib/utils"
-import {
-  ArrowDown01Icon,
-  ArrowUp01Icon,
-  CalendarIcon,
-  Cancel01Icon,
-  CheckmarkSquare03Icon,
-  ChevronDownIcon,
-  ChevronRightIcon,
-  CircleArrowUp01Icon,
-  Copy01Icon,
-  Delete01Icon,
-  EqualSignIcon,
-  UserIcon,
-} from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 import { useVirtualizer } from "@tanstack/react-virtual"
 import {
   addDays,
@@ -872,15 +870,11 @@ export function GanttChart({
                         }}
                         className="cursor-pointer rounded p-0.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                       >
-                        <HugeiconsIcon
-                          icon={
-                            rowItem.isExpanded
-                              ? ChevronDownIcon
-                              : ChevronRightIcon
-                          }
-                          className="h-4 w-4"
-                          strokeWidth={2.5}
-                        />
+                        {rowItem.isExpanded ? (
+                          <ChevronDown className="h-4 w-4" strokeWidth={2.5} />
+                        ) : (
+                          <ChevronRight className="h-4 w-4" strokeWidth={2.5} />
+                        )}
                       </button>
                     ) : null}
                   </div>
@@ -893,24 +887,19 @@ export function GanttChart({
                           const style = getPriorityStyle(
                             rowItem.groupValue || ""
                           )
+                          const PriorityIcon = style.icon
                           return (
-                            <HugeiconsIcon
-                              icon={style.icon}
+                            <PriorityIcon
                               className={cn("h-5 w-5", style.className)}
                             />
                           )
                         })()
+                      ) : rowItem.groupType === "assignee" ? (
+                        <User className="h-4 w-4 text-primary/80" />
+                      ) : rowItem.groupType === "sprint" ? (
+                        <Calendar className="h-4 w-4 text-primary/80" />
                       ) : (
-                        <HugeiconsIcon
-                          icon={
-                            rowItem.groupType === "assignee"
-                              ? UserIcon
-                              : rowItem.groupType === "sprint"
-                                ? CalendarIcon
-                                : CheckmarkSquare03Icon
-                          }
-                          className="h-4 w-4 text-primary/80"
-                        />
+                        <CheckSquare className="h-4 w-4 text-primary/80" />
                       )
                     ) : (
                       <Checkbox
@@ -936,9 +925,9 @@ export function GanttChart({
                       rowItem.task?.priority &&
                       (() => {
                         const style = getPriorityStyle(rowItem.task.priority)
+                        const TaskPriorityIcon = style.icon
                         return (
-                          <HugeiconsIcon
-                            icon={style.icon}
+                          <TaskPriorityIcon
                             className={cn(
                               style.className,
                               "h-3.5 w-3.5 shrink-0"
@@ -1178,7 +1167,7 @@ export function GanttChart({
             <ActionBarClose>
               <Tooltip>
                 <TooltipTrigger
-                  render={<HugeiconsIcon icon={Cancel01Icon} strokeWidth={2} />}
+                  render={<X strokeWidth={2} />}
                 >
                   <TooltipContent>Delete Selections</TooltipContent>
                 </TooltipTrigger>
@@ -1190,14 +1179,14 @@ export function GanttChart({
             variant={"outline-success"}
             onSelect={() => onDuplicateTasks(selectedTaskIds)}
           >
-            <HugeiconsIcon icon={Copy01Icon} className="h-4 w-4" />
+            <Copy className="h-4 w-4" />
             Duplicate
           </ActionBarItem>
           <ActionBarItem
             variant="destructive"
             onSelect={() => setIsDeleteDialogOpen(true)}
           >
-            <HugeiconsIcon icon={Delete01Icon} className="h-4 w-4" />
+            <Trash2 className="h-4 w-4" />
             Delete
           </ActionBarItem>
         </ActionBarGroup>

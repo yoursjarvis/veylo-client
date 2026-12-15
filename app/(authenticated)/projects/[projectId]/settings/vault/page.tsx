@@ -23,15 +23,17 @@ import { Input } from "@/components/ui/input"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Textarea } from "@/components/ui/textarea"
 import { axiosInstance } from "@/lib/axios"
-import {
-  Add01Icon,
-  Delete01Icon,
-  LockIcon,
-  PlusSignIcon,
-} from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-import { Check, Copy, Eye, EyeOff, Shield } from "lucide-react"
+import {
+  Check,
+  Copy,
+  Eye,
+  EyeOff,
+  Lock,
+  Plus,
+  Shield,
+  Trash2,
+} from "lucide-react"
 import { useState } from "react"
 import { toast } from "sonner"
 import { useProject } from "../../layout"
@@ -206,7 +208,7 @@ export default function VaultSettingsPage() {
         </div>
         {canCreate && vault?.services && vault.services.length !== 0 && (
           <Button onClick={() => setIsAddServiceOpen(true)}>
-            <HugeiconsIcon icon={Add01Icon} className="mr-1.5 h-4 w-4" /> Add
+            <Plus className="mr-1.5 h-4 w-4" /> Add
             Service
           </Button>
         )}
@@ -248,8 +250,7 @@ export default function VaultSettingsPage() {
                   aria-hidden="true"
                   className="h-24 w-22 text-primary"
                 >
-                  <HugeiconsIcon
-                    icon={LockIcon}
+                  <Lock
                     className="mx-auto mb-2 h-8 w-8 text-muted-foreground"
                   />
                 </IconStack>
@@ -269,8 +270,7 @@ export default function VaultSettingsPage() {
                   onClick={() => setIsAddServiceOpen(true)}
                   className="h-8 text-2xs font-bold uppercase"
                 >
-                  <HugeiconsIcon
-                    icon={Add01Icon}
+                  <Plus
                     className="mr-1 h-3.5 w-3.5"
                   />{" "}
                   Add First Service
@@ -300,8 +300,7 @@ export default function VaultSettingsPage() {
                         setIsAddItemOpen(true)
                       }}
                     >
-                      <HugeiconsIcon
-                        icon={PlusSignIcon}
+                      <Plus
                         className="mr-1.5 h-3.5 w-3.5"
                       />{" "}
                       Add Secret
@@ -322,7 +321,7 @@ export default function VaultSettingsPage() {
                         }
                       }}
                     >
-                      <HugeiconsIcon icon={Delete01Icon} className="h-4 w-4" />
+                      <Trash2 className="h-4 w-4" />
                     </Button>
                   )}
                 </div>
@@ -411,8 +410,7 @@ export default function VaultSettingsPage() {
                                         }
                                       }}
                                     >
-                                      <HugeiconsIcon
-                                        icon={Delete01Icon}
+                                      <Trash2
                                         className="h-3.5 w-3.5"
                                       />
                                     </Button>

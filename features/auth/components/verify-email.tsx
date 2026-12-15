@@ -1,12 +1,7 @@
 "use client"
 
+import { AlertTriangle, CheckCircle2, Loader2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import {
-  Alert02Icon,
-  CheckmarkCircle02Icon,
-  Loading03Icon,
-} from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 import Link from "next/link"
 import { useSearchParams } from "next/navigation"
 import { useEffect, useState } from "react"
@@ -69,17 +64,15 @@ export function VerifyEmail() {
       <div className="flex flex-col items-center space-y-4">
         <div className="flex size-16 items-center justify-center rounded-full bg-primary/10 text-primary">
           {status === "loading" && (
-            <HugeiconsIcon
-              icon={Loading03Icon}
+            <Loader2
               className="size-8 animate-spin"
             />
           )}
           {status === "success" && (
-            <HugeiconsIcon icon={CheckmarkCircle02Icon} className="size-8" />
+            <CheckCircle2 className="size-8" />
           )}
           {status === "error" && (
-            <HugeiconsIcon
-              icon={Alert02Icon}
+            <AlertTriangle
               className="size-8 text-destructive"
             />
           )}

@@ -18,22 +18,18 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip"
 import {
-  Comment01Icon,
-  CopyPlusIcon,
-  Delete02Icon,
-  SidebarLeft01Icon,
-  StarIcon,
-  TransactionHistoryIcon,
-} from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
-import {
   ChevronRight,
   Clock,
+  CopyPlus,
   FileText,
   FolderIcon,
+  History,
   Loader2,
+  MessageSquare,
+  PanelLeft,
+  Star,
+  Trash2,
 } from "lucide-react"
-
 export default function DocsPage() {
   const { projectId, selectedProject } = useProject()
   const { data: auth, isLoading: isAuthLoading } = useCurrentUser()
@@ -216,8 +212,7 @@ export default function DocsPage() {
                         onClick={() => setIsSidebarOpen(!isSidebarOpen)}
                         className="mr-1 h-8 w-8 shrink-0 rounded-lg text-muted-foreground"
                       >
-                        <HugeiconsIcon
-                          icon={SidebarLeft01Icon}
+                        <PanelLeft
                           size={18}
                           strokeWidth={2}
                         />
@@ -264,8 +259,7 @@ export default function DocsPage() {
                             : "text-muted-foreground"
                         }`}
                       >
-                        <HugeiconsIcon
-                          icon={StarIcon}
+                        <Star
                           className={isFavorite ? "fill-amber-500" : ""}
                           size={26}
                           strokeWidth={2}
@@ -295,8 +289,7 @@ export default function DocsPage() {
                         }}
                         className="h-9 w-9 rounded-lg text-muted-foreground"
                       >
-                        <HugeiconsIcon
-                          icon={Comment01Icon}
+                        <MessageSquare
                           size={26}
                           strokeWidth={2}
                         />
@@ -324,8 +317,7 @@ export default function DocsPage() {
                         }}
                         className="h-9 w-9 rounded-lg text-muted-foreground"
                       >
-                        <HugeiconsIcon
-                          icon={TransactionHistoryIcon}
+                        <History
                           size={26}
                           strokeWidth={2}
                         />
@@ -356,8 +348,7 @@ export default function DocsPage() {
                         onClick={handleDuplicate}
                         className="h-9 w-9 rounded-lg text-muted-foreground hover:text-foreground"
                       >
-                        <HugeiconsIcon
-                          icon={CopyPlusIcon}
+                        <CopyPlus
                           size={26}
                           strokeWidth={2}
                         />
@@ -376,8 +367,7 @@ export default function DocsPage() {
                         onClick={handleDelete}
                         className="h-9 w-9 rounded-lg text-destructive hover:bg-destructive/10"
                       >
-                        <HugeiconsIcon
-                          icon={Delete02Icon}
+                        <Trash2
                           size={26}
                           strokeWidth={2}
                         />

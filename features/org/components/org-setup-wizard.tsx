@@ -1,12 +1,11 @@
 "use client"
 
+import { Building2, Upload } from "lucide-react"
 import { useState, useRef } from "react"
 import { useForm } from "@tanstack/react-form"
 import { z } from "zod"
 import { useQueryClient } from "@tanstack/react-query"
 import { toast } from "sonner"
-import { Building03Icon, Upload04Icon } from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -144,8 +143,7 @@ export function OrgSetupWizard() {
                 />
               ) : (
                 <div className="flex flex-col items-center text-muted-foreground">
-                  <HugeiconsIcon
-                    icon={Upload04Icon}
+                  <Upload
                     size={24}
                     className="mb-1"
                   />
@@ -192,7 +190,7 @@ export function OrgSetupWizard() {
                   htmlFor={field.name}
                   className="flex items-center gap-2"
                 >
-                  <HugeiconsIcon icon={Building03Icon} size={16} />
+                  <Building2 size={16} />
                   Organization Name
                 </Label>
                 <Input

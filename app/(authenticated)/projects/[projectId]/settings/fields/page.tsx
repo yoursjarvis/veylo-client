@@ -17,9 +17,7 @@ import {
   CardContent,
   CardDescription,
 } from "@/components/ui/card"
-import { Columns } from "lucide-react"
-import { Delete01Icon, PlusSignIcon } from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
+import { Columns, Plus, Trash2 } from "lucide-react"
 import { Skeleton } from "@/components/ui/skeleton"
 import { useForm } from "@tanstack/react-form"
 import { toast } from "sonner"
@@ -198,8 +196,7 @@ export default function CustomFieldsSettingsPage() {
                               deleteCustomFieldMutation.mutate(field.id)
                             }
                           >
-                            <HugeiconsIcon
-                              icon={Delete01Icon}
+                            <Trash2
                               className="h-4 w-4"
                             />
                           </Button>
@@ -399,8 +396,7 @@ export default function CustomFieldsSettingsPage() {
                             createCustomFieldMutation.isPending
                           }
                         >
-                          <HugeiconsIcon
-                            icon={PlusSignIcon}
+                          <Plus
                             className="mr-1.5 h-4 w-4"
                           />{" "}
                           Define Field

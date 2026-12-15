@@ -1,5 +1,7 @@
+import { GoogleIcon, GithubIcon } from "./auth"
 "use client"
 
+import { AtSign, KeySquare, User } from "lucide-react"
 import { AuthDivider } from "@/features/auth/components/auth-divider"
 import { Button } from "@/components/ui/button"
 import {
@@ -7,14 +9,6 @@ import {
   InputGroupAddon,
   InputGroupInput,
 } from "@/components/ui/input-group"
-import {
-  AtSignIcon,
-  Github,
-  GoogleIcon,
-  SquareLockPasswordIcon,
-  User02Icon,
-} from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { toast } from "sonner"
@@ -153,7 +147,7 @@ export function RegisterForm({ callbackUrl, invitationId }: RegisterFormProps) {
             variant="outline"
             onClick={() => handleSocialLogin("google")}
           >
-            <HugeiconsIcon icon={GoogleIcon} />
+            <GoogleIcon />
             Google
           </Button>
           <Button
@@ -162,7 +156,7 @@ export function RegisterForm({ callbackUrl, invitationId }: RegisterFormProps) {
             variant="outline"
             onClick={() => handleSocialLogin("github")}
           >
-            <HugeiconsIcon icon={Github} />
+            <GithubIcon />
             GitHub
           </Button>
         </div>
@@ -193,7 +187,7 @@ export function RegisterForm({ callbackUrl, invitationId }: RegisterFormProps) {
                     autoComplete="given-name"
                   />
                   <InputGroupAddon align="inline-start">
-                    <HugeiconsIcon icon={User02Icon} />
+                    <User />
                   </InputGroupAddon>
                 </InputGroup>
                 <FieldError errors={toFieldErrors(field.state.meta.errors)} />
@@ -216,7 +210,7 @@ export function RegisterForm({ callbackUrl, invitationId }: RegisterFormProps) {
                     autoComplete="family-name"
                   />
                   <InputGroupAddon align="inline-start">
-                    <HugeiconsIcon icon={User02Icon} />
+                    <User />
                   </InputGroupAddon>
                 </InputGroup>
                 <FieldError errors={toFieldErrors(field.state.meta.errors)} />
@@ -240,7 +234,7 @@ export function RegisterForm({ callbackUrl, invitationId }: RegisterFormProps) {
                       autoComplete="email"
                     />
                     <InputGroupAddon align="inline-start">
-                      <HugeiconsIcon icon={AtSignIcon} />
+                      <AtSign />
                     </InputGroupAddon>
                   </InputGroup>
                   <FieldError errors={toFieldErrors(field.state.meta.errors)} />
@@ -264,7 +258,7 @@ export function RegisterForm({ callbackUrl, invitationId }: RegisterFormProps) {
                     autoComplete="new-password"
                   />
                   <InputGroupAddon align="inline-start">
-                    <HugeiconsIcon icon={SquareLockPasswordIcon} />
+                    <KeySquare />
                   </InputGroupAddon>
                 </InputGroup>
                 <FieldError errors={toFieldErrors(field.state.meta.errors)} />

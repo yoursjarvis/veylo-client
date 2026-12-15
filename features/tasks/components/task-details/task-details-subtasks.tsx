@@ -1,5 +1,12 @@
 "use client"
 
+import {
+  Calendar as CalendarIcon,
+  CheckCircle2,
+  Plus,
+  Trash2,
+  UserPlus,
+} from "lucide-react"
 import React, { useState } from "react"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Button } from "@/components/ui/button"
@@ -19,14 +26,6 @@ import {
   CommandList,
 } from "@/components/ui/command"
 import { Calendar } from "@/components/ui/calendar"
-import { HugeiconsIcon } from "@hugeicons/react"
-import {
-  CircleCheckIcon,
-  UserAdd01Icon,
-  Calendar01Icon,
-  Delete01Icon,
-  Add01Icon,
-} from "@hugeicons/core-free-icons"
 import { Task, ProjectMember, TaskStatus } from "@/types/models"
 import { format } from "date-fns"
 import { authClient } from "@/lib/auth-client"
@@ -83,8 +82,7 @@ export function TaskDetailsSubtasks({
     <div className="space-y-4 border-t border-border/50">
       <div className="flex items-center justify-between">
         <label className="flex items-center gap-2 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-          <HugeiconsIcon
-            icon={CircleCheckIcon}
+          <CheckCircle2
             size={14}
             className="text-muted-foreground/70"
           />{" "}
@@ -101,7 +99,7 @@ export function TaskDetailsSubtasks({
                 />
               }
             >
-              <HugeiconsIcon icon={Add01Icon} size={10} />
+              <Plus size={10} />
               Load Template
             </PopoverTrigger>
             <PopoverContent align="end" className="w-56 p-1.5">
@@ -198,8 +196,7 @@ export function TaskDetailsSubtasks({
                           </AvatarFallback>
                         </Avatar>
                       ) : (
-                        <HugeiconsIcon
-                          icon={UserAdd01Icon}
+                        <UserPlus
                           size={12}
                           className="text-muted-foreground"
                         />
@@ -223,16 +220,14 @@ export function TaskDetailsSubtasks({
                               className="text-xs"
                             >
                               <div className="mr-2 flex h-5 w-5 items-center justify-center rounded-full border border-dashed border-muted-foreground/50">
-                                <HugeiconsIcon
-                                  icon={UserAdd01Icon}
+                                <UserPlus
                                   size={10}
                                   className="text-muted-foreground/70"
                                 />
                               </div>
                               Unassigned
                               {subtask.assigneeId === null && (
-                                <HugeiconsIcon
-                                  icon={CircleCheckIcon}
+                                <CheckCircle2
                                   size={12}
                                   className="ml-auto text-primary"
                                 />
@@ -262,8 +257,7 @@ export function TaskDetailsSubtasks({
                                   </Avatar>
                                   {member.user?.name}
                                   {subtask.assigneeId === member.user?.id && (
-                                    <HugeiconsIcon
-                                      icon={CircleCheckIcon}
+                                    <CheckCircle2
                                       size={12}
                                       className="ml-auto text-primary"
                                     />
@@ -292,8 +286,7 @@ export function TaskDetailsSubtasks({
                         />
                       }
                     >
-                      <HugeiconsIcon
-                        icon={Calendar01Icon}
+                      <CalendarIcon
                         size={12}
                         className={subtask.dueDate ? "text-primary" : ""}
                       />
@@ -324,7 +317,7 @@ export function TaskDetailsSubtasks({
                     className="flex h-6 w-6 items-center justify-center rounded text-muted-foreground transition hover:bg-destructive/10 hover:text-destructive"
                     title="Delete Subtask"
                   >
-                    <HugeiconsIcon icon={Delete01Icon} size={12} />
+                    <Trash2 size={12} />
                   </button>
                 </div>
               )}
@@ -346,7 +339,7 @@ export function TaskDetailsSubtasks({
             variant="secondary"
             className="h-8 px-3 text-xs"
           >
-            <HugeiconsIcon icon={Add01Icon} size={14} className="mr-1" /> Add
+            <Plus size={14} className="mr-1" /> Add
           </Button>
         </form>
       )}

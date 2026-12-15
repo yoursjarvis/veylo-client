@@ -18,9 +18,12 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useForm } from "@tanstack/react-form"
 import { zodValidator } from "@tanstack/zod-form-adapter"
 import { z } from "zod"
-import { Delete01Icon, SaveIcon } from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { AlertTriangle, Sliders } from "lucide-react"
+import {
+  AlertTriangle,
+  Save,
+  Sliders,
+  Trash2,
+} from "lucide-react"
 import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
 import { toast } from "sonner"
@@ -269,8 +272,7 @@ export default function GeneralSettingsPage() {
                           "Saving..."
                         ) : (
                           <>
-                            <HugeiconsIcon
-                              icon={SaveIcon}
+                            <Save
                               className="mr-1.5 h-4 w-4"
                             />{" "}
                             Save Changes
@@ -322,8 +324,7 @@ export default function GeneralSettingsPage() {
                     "Deleting..."
                   ) : (
                     <>
-                      <HugeiconsIcon
-                        icon={Delete01Icon}
+                      <Trash2
                         className="mr-1.5 h-4 w-4"
                       />{" "}
                       Delete Project

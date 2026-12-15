@@ -1,5 +1,6 @@
 "use client"
 
+import { ChevronDown } from "lucide-react"
 import { useState } from "react"
 
 import { cn } from "@/lib/utils"
@@ -12,9 +13,6 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { Progress } from "@/components/ui/progress"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { ArrowDown01Icon } from "@hugeicons/core-free-icons"
-
 export function Pattern() {
   const [isOpen, setIsOpen] = useState(false)
 
@@ -88,8 +86,7 @@ export function Pattern() {
           className="rounded-full bg-background shadow-sm hover:bg-background"
           onClick={() => setIsOpen(!isOpen)}
         >
-          <HugeiconsIcon
-            icon={ArrowDown01Icon}
+          <ChevronDown
             strokeWidth={2}
             aria-hidden="true"
             className={cn(

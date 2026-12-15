@@ -1,3 +1,4 @@
+import { X } from "lucide-react"
 import { RichTextEditor } from "@/components/shared/rich-text-editor"
 import { Button } from "@/components/ui/button"
 import { ComboboxSelect } from "@/components/ui/combobox-select"
@@ -23,9 +24,6 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { axiosInstance } from "@/lib/axios"
 import { useQuery } from "@tanstack/react-query"
-
-import { Cancel01Icon } from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 
 interface AutomationDrawerProps {
   projectId?: string
@@ -82,7 +80,7 @@ export function AutomationDrawer({
       <div className="mb-6 flex items-center justify-between">
         <h3 className="text-lg font-bold">Configure {nodeType}</h3>
         <Button variant="ghost" size="icon" onClick={onClose}>
-          <HugeiconsIcon icon={Cancel01Icon} className="h-4 w-4" />
+          <X className="h-4 w-4" />
         </Button>
       </div>
 

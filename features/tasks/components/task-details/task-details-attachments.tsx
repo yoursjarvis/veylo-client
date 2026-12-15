@@ -1,8 +1,7 @@
 "use client"
 
+import { Paperclip } from "lucide-react"
 import React from "react"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { AttachmentIcon } from "@hugeicons/core-free-icons"
 import { AttachmentItem } from "../attachments"
 import { Media } from "@/types/models"
 import { Pattern as FileUpload } from "@/components/reui/file-upload"
@@ -38,8 +37,7 @@ export function TaskDetailsAttachments({
     <div className="space-y-4 border-t border-border/50 pt-4">
       <div className="flex items-center justify-between">
         <label className="flex items-center gap-2 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-          <HugeiconsIcon
-            icon={AttachmentIcon}
+          <Paperclip
             size={14}
             className="text-muted-foreground/70"
           />{" "}

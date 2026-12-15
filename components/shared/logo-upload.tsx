@@ -1,9 +1,8 @@
 "use client"
 
+import { Building2, Camera } from "lucide-react"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { axiosInstance } from "@/lib/axios"
-import { Building03Icon, Camera01Icon } from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 import { useEffect, useState } from "react"
 import { toast } from "sonner"
 
@@ -56,8 +55,7 @@ export function LogoUpload({ initialUrl, onUploadSuccess }: LogoUploadProps) {
             className="rounded-lg object-contain"
           />
           <AvatarFallback className="rounded-lg">
-            <HugeiconsIcon
-              icon={Building03Icon}
+            <Building2
               className="h-8 w-8 text-muted-foreground"
             />
           </AvatarFallback>
@@ -66,7 +64,7 @@ export function LogoUpload({ initialUrl, onUploadSuccess }: LogoUploadProps) {
           htmlFor="logo-upload"
           className="absolute -right-2 -bottom-2 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-primary text-primary-foreground shadow-sm hover:bg-primary/90"
         >
-          <HugeiconsIcon icon={Camera01Icon} className="h-4 w-4" />
+          <Camera className="h-4 w-4" />
           <input
             id="logo-upload"
             type="file"

@@ -1,5 +1,6 @@
 "use client"
 
+import { SlidersHorizontal } from "lucide-react"
 import {
   Filters,
   FiltersContent,
@@ -10,8 +11,6 @@ import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { TaskBoard } from "@/features/tasks/components/task-board"
 import { useProjectTasks } from "@/features/tasks/hooks/use-tasks"
-import { FilterHorizontalIcon } from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 import React, { useState } from "react"
 import { useDebounce } from "use-debounce"
 import { useProject } from "../layout"
@@ -160,7 +159,7 @@ export default function BoardPage() {
 
   const filterTrigger = (
     <Button variant="outline" size="lg" className="gap-2 text-xs font-medium">
-      <HugeiconsIcon icon={FilterHorizontalIcon} className="h-5 w-5" />
+      <SlidersHorizontal className="h-5 w-5" />
       Filter
     </Button>
   )

@@ -1,5 +1,11 @@
 "use client"
 
+import {
+  CheckCircle2,
+  Copy,
+  ExternalLink,
+  MoreHorizontal,
+} from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -10,13 +16,6 @@ import {
 import { Input } from "@/components/ui/input"
 import { cn } from "@/lib/utils"
 import { Task } from "@/types/models"
-import {
-  CircleCheckIcon,
-  CopyIcon,
-  ExternalLinkIcon,
-  MoreHorizontalIcon,
-} from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 import { toast } from "sonner"
 
 interface TaskDetailsHeaderProps {
@@ -58,8 +57,7 @@ export function TaskDetailsHeader({
               className="flex h-8 items-center gap-1.5 text-xs font-medium"
               onClick={() => onToggleCompletion()}
             >
-              <HugeiconsIcon
-                icon={CircleCheckIcon}
+              <CheckCircle2
                 className={cn(isCompleted && "fill-success/10 text-success")}
               />
               {isCompleted ? "Completed" : "Mark Complete"}
@@ -73,14 +71,13 @@ export function TaskDetailsHeader({
                     size="icon"
                     className="h-8 w-8"
                   >
-                    <HugeiconsIcon icon={MoreHorizontalIcon} size={16} />
+                    <MoreHorizontal size={16} />
                   </Button>
                 )}
               />
               <DropdownMenuContent align="end" className="w-44">
                 <DropdownMenuItem onClick={copyTaskUrl} className="text-xs">
-                  <HugeiconsIcon
-                    icon={CopyIcon}
+                  <Copy
                     className="mr-2 h-3.5 w-3.5 text-muted-foreground"
                   />
                   Copy Link
@@ -91,8 +88,7 @@ export function TaskDetailsHeader({
                   }}
                   className="text-xs"
                 >
-                  <HugeiconsIcon
-                    icon={ExternalLinkIcon}
+                  <ExternalLink
                     className="mr-2 h-3.5 w-3.5 text-muted-foreground"
                   />
                   Open Page

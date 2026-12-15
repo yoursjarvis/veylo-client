@@ -1,11 +1,9 @@
 "use client"
 
+import { Plus, Users } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { PlusSignIcon, UserGroupIcon } from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
-
 export default function AdminTeamsPage() {
   return (
     <div className="space-y-6">
@@ -19,7 +17,7 @@ export default function AdminTeamsPage() {
           </p>
         </div>
         <Button className="font-semibold shadow-sm">
-          <HugeiconsIcon icon={PlusSignIcon} className="mr-2 h-4 w-4" /> Create Team
+          <Plus className="mr-2 h-4 w-4" /> Create Team
         </Button>
       </div>
 
@@ -28,7 +26,7 @@ export default function AdminTeamsPage() {
           <div className="flex items-start justify-between">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <HugeiconsIcon icon={UserGroupIcon} className="h-5 w-5 text-primary" />
+                <Users className="h-5 w-5 text-primary" />
                 <h3 className="font-semibold text-foreground text-base">Engineering Team</h3>
               </div>
               <p className="text-xs text-muted-foreground">
@@ -47,7 +45,7 @@ export default function AdminTeamsPage() {
           <div className="flex items-start justify-between">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <HugeiconsIcon icon={UserGroupIcon} className="h-5 w-5 text-primary" />
+                <Users className="h-5 w-5 text-primary" />
                 <h3 className="font-semibold text-foreground text-base">Product & Design</h3>
               </div>
               <p className="text-xs text-muted-foreground">

@@ -1,3 +1,4 @@
+import { ArrowRight, Check, Circle } from "lucide-react"
 import { Badge } from "@/components/reui/badge"
 import { Frame, FrameHeader, FramePanel } from "@/components/reui/frame"
 import {
@@ -18,13 +19,6 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible"
 import { Spinner } from "@/components/ui/spinner"
-import { HugeiconsIcon } from "@hugeicons/react"
-import {
-  Tick02Icon,
-  CircleIcon,
-  ArrowRightIcon,
-} from "@hugeicons/core-free-icons"
-
 const pipelineSteps = [
   {
     id: 1,
@@ -79,11 +73,11 @@ const pipelineSteps = [
 function StatusIcon({ status }: { status: string }) {
   if (status === "completed")
     return (
-      <HugeiconsIcon icon={Tick02Icon} strokeWidth={2} className="size-3.5" />
+      <Check strokeWidth={2} className="size-3.5" />
     )
   if (status === "active") return <Spinner className="size-3.5" />
   return (
-    <HugeiconsIcon icon={CircleIcon} strokeWidth={2} className="size-3.5" />
+    <Circle strokeWidth={2} className="size-3.5" />
   )
 }
 
@@ -150,8 +144,7 @@ export function Pattern() {
                           {step.user.name}
                         </span>
                       </div>
-                      <HugeiconsIcon
-                        icon={ArrowRightIcon}
+                      <ArrowRight
                         strokeWidth={2}
                         className="size-4 text-muted-foreground transition-transform duration-200 group-data-open/collapsible:rotate-90"
                       />

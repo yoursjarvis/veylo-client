@@ -1,21 +1,20 @@
 import {
+  Award,
+  BarChart3,
+  BookOpen,
+  Briefcase,
+  CheckSquare,
+  Clock,
+  HelpCircle,
+  LayoutDashboard,
+  Shield,
+  Target,
+} from "lucide-react"
+import {
   getPresetIconEntry,
   parseIconValue,
 } from "@/components/shared/icon-picker"
 import { getThumbUrl } from "@/lib/utils"
-import {
-  Award01Icon,
-  BookOpen01Icon,
-  Briefcase02Icon,
-  ChartBarLineIcon,
-  CheckmarkSquare02Icon,
-  Clock01Icon,
-  DashboardSquare01Icon,
-  HelpCircleIcon,
-  SecurityLockIcon,
-  Target02Icon,
-} from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 import Image from "next/image"
 import type { ReactNode } from "react"
 
@@ -45,12 +44,10 @@ export function renderSidebarProjectIcon(icon?: string | null) {
         className={`${baseClasses}`}
         style={{ backgroundColor: parsed.bgColor }}
       >
-        {entry && (
-          <HugeiconsIcon
-            icon={entry.icon as Parameters<typeof HugeiconsIcon>[0]["icon"]}
-            className="h-4 w-4 text-white"
-          />
-        )}
+        {entry && (() => {
+          const EntryIcon = entry.icon
+          return <EntryIcon className="h-4 w-4 text-white" />
+        })()}
       </span>
     )
   }
@@ -75,8 +72,7 @@ export function renderSidebarProjectIcon(icon?: string | null) {
   // Fallback
   return (
     <span className={`${baseClasses} bg-secondary/50`}>
-      <HugeiconsIcon
-        icon={Briefcase02Icon}
+      <Briefcase
         className="h-4 w-4 text-muted-foreground"
       />
     </span>
@@ -114,8 +110,7 @@ export const getNavGroups = (
           title: "Dashboard",
           path: getPath("/dashboard"),
           icon: (
-            <HugeiconsIcon
-              icon={DashboardSquare01Icon}
+            <LayoutDashboard
               strokeWidth={2}
               className="h-4 w-4"
             />
@@ -126,8 +121,7 @@ export const getNavGroups = (
           title: "My Tasks",
           path: getPath("/tasks"),
           icon: (
-            <HugeiconsIcon
-              icon={CheckmarkSquare02Icon}
+            <CheckSquare
               strokeWidth={2}
               className="h-4 w-4"
             />
@@ -138,8 +132,7 @@ export const getNavGroups = (
           title: "Timesheets",
           path: getPath("/timesheets"),
           icon: (
-            <HugeiconsIcon
-              icon={Clock01Icon}
+            <Clock
               strokeWidth={2}
               className="h-4 w-4"
             />
@@ -150,8 +143,7 @@ export const getNavGroups = (
           title: "Projects",
           path: getPath("/projects"),
           icon: (
-            <HugeiconsIcon
-              icon={Briefcase02Icon}
+            <Briefcase
               strokeWidth={2}
               className="h-4 w-4"
             />
@@ -169,8 +161,7 @@ export const getNavGroups = (
           title: "Goals & OKRs",
           path: getPath("/okrs"),
           icon: (
-            <HugeiconsIcon
-              icon={Target02Icon}
+            <Target
               strokeWidth={2}
               className="h-4 w-4"
             />
@@ -181,8 +172,7 @@ export const getNavGroups = (
           title: "Portfolio",
           path: getPath("/portfolio"),
           icon: (
-            <HugeiconsIcon
-              icon={ChartBarLineIcon}
+            <BarChart3
               strokeWidth={2}
               className="h-4 w-4"
             />
@@ -206,8 +196,7 @@ export const getNavGroups = (
           title: "KPIs",
           path: getPath("/kpi"),
           icon: (
-            <HugeiconsIcon
-              icon={Award01Icon}
+            <Award
               strokeWidth={2}
               className="h-4 w-4"
             />
@@ -218,8 +207,7 @@ export const getNavGroups = (
           title: "Manage Projects",
           path: `/manage-projects`,
           icon: (
-            <HugeiconsIcon
-              icon={Briefcase02Icon}
+            <Briefcase
               strokeWidth={2}
               className="h-4 w-4"
             />
@@ -247,8 +235,7 @@ export const footerNavLinks: SidebarNavItem[] = [
     title: "Go To Admin",
     path: "/admin",
     icon: (
-      <HugeiconsIcon
-        icon={SecurityLockIcon}
+      <Shield
         strokeWidth={2}
         className="h-4 w-4"
       />
@@ -258,8 +245,7 @@ export const footerNavLinks: SidebarNavItem[] = [
     title: "Help Center",
     path: "/help",
     icon: (
-      <HugeiconsIcon
-        icon={HelpCircleIcon}
+      <HelpCircle
         strokeWidth={2}
         className="h-4 w-4"
       />
@@ -269,8 +255,7 @@ export const footerNavLinks: SidebarNavItem[] = [
     title: "Documentation",
     path: "/documentation",
     icon: (
-      <HugeiconsIcon
-        icon={BookOpen01Icon}
+      <BookOpen
         strokeWidth={2}
         className="h-4 w-4"
       />

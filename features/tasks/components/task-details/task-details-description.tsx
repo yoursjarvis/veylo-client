@@ -1,9 +1,8 @@
 "use client"
 
+import { FileText } from "lucide-react"
 import React from "react"
 import { RichTextEditor } from "@/components/shared/rich-text-editor"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { File02Icon } from "@hugeicons/core-free-icons"
 import { ProjectMember } from "@/types/models"
 
 interface TaskDetailsDescriptionProps {
@@ -22,8 +21,7 @@ export function TaskDetailsDescription({
   return (
     <div className="space-y-3">
       <label className="flex items-center gap-2 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-        <HugeiconsIcon
-          icon={File02Icon}
+        <FileText
           size={14}
           className="text-muted-foreground/70"
         />{" "}

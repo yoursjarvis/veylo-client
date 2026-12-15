@@ -1,5 +1,18 @@
 "use client"
 
+import {
+  Award,
+  Building2,
+  Calendar,
+  Clock,
+  Database,
+  Filter as FilterIcon,
+  Link,
+  ReceiptText,
+  Search,
+  Shield,
+  Users,
+} from "lucide-react"
 import { useVirtualizer } from "@tanstack/react-virtual"
 import { format } from "date-fns"
 import { formatDateTime } from "@/lib/datetime-formatter"
@@ -52,21 +65,6 @@ import {
 import { usePermissions } from "@/hooks/use-permissions"
 import { authClient } from "@/lib/auth-client"
 import { cn } from "@/lib/utils"
-import {
-  Award01Icon,
-  Building04Icon,
-  Calendar01Icon,
-  DatabaseIcon,
-  FilterIcon,
-  Link01Icon,
-  ReceiptTextIcon,
-  Search01Icon,
-  SecurityLockIcon,
-  Time02Icon,
-  UserMultipleIcon,
-} from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
-
 import { useState } from "react"
 import { Area, AreaChart, ResponsiveContainer, Tooltip } from "recharts"
 
@@ -448,7 +446,7 @@ export default function KpiPage() {
                 </p>
                 {tx.task && (
                   <span className="flex text-xs font-medium text-primary/80">
-                    <HugeiconsIcon icon={Link01Icon} size={18} />{" "}
+                    <Link size={18} />{" "}
                     {tx.task.taskKey} – {tx.task.title}
                   </span>
                 )}
@@ -475,7 +473,7 @@ export default function KpiPage() {
                 {tx.points >= 0 ? `+${tx.points}` : tx.points}
               </span>
               <span className="flex items-center gap-1 text-xs text-muted-foreground">
-                <HugeiconsIcon icon={Calendar01Icon} size={18} />
+                <Calendar size={18} />
                 {formatDateTime(tx.createdAt)}
               </span>
             </div>
@@ -535,7 +533,7 @@ export default function KpiPage() {
     return (
       <div className="flex h-[80vh] flex-col items-center justify-center px-4 text-center">
         <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-destructive/10 text-destructive">
-          <HugeiconsIcon icon={SecurityLockIcon} size={32} />
+          <Shield size={32} />
         </div>
         <h2 className="text-xl font-bold tracking-tight text-foreground">
           Access Denied
@@ -568,8 +566,7 @@ export default function KpiPage() {
           ) : isAdminOrOwner ? (
             <>
               <h1 className="flex items-center gap-2 text-3xl font-extrabold tracking-tight text-foreground">
-                <HugeiconsIcon
-                  icon={Building04Icon}
+                <Building2
                   size={28}
                   className="text-primary"
                 />
@@ -604,8 +601,7 @@ export default function KpiPage() {
                   className="h-7 px-3 text-xs"
                   onClick={() => setViewMode("admin")}
                 >
-                  <HugeiconsIcon
-                    icon={Building04Icon}
+                  <Building2
                     size={12}
                     className="mr-1.5"
                   />
@@ -617,8 +613,7 @@ export default function KpiPage() {
                   className="h-7 px-3 text-xs"
                   onClick={() => setViewMode("member")}
                 >
-                  <HugeiconsIcon
-                    icon={UserMultipleIcon}
+                  <Users
                     size={12}
                     className="mr-1.5"
                   />
@@ -630,10 +625,11 @@ export default function KpiPage() {
                 variant={isAdminOrOwner ? "default" : "secondary"}
                 className="h-7 gap-1.5 px-3 text-xs font-semibold"
               >
-                <HugeiconsIcon
-                  icon={isAdminOrOwner ? Building04Icon : UserMultipleIcon}
-                  size={12}
-                />
+                {isAdminOrOwner ? (
+                  <Building2 className="h-3 w-3" />
+                ) : (
+                  <Users className="h-3 w-3" />
+                )}
                 {isAdminOrOwner ? "Admin View" : "Member View"}
               </Badge>
             )}
@@ -651,8 +647,7 @@ export default function KpiPage() {
           <Card className="relative overflow-hidden border-primary/20 bg-linear-to-br from-primary/10 via-background to-background">
             <CardHeader className="pb-2">
               <CardTitle className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                <HugeiconsIcon
-                  icon={Award01Icon}
+                <Award
                   size={14}
                   className="text-primary"
                 />
@@ -676,7 +671,7 @@ export default function KpiPage() {
                     </span>
                   </div>
                   <div className="mt-4 flex items-center gap-1 text-xs text-muted-foreground">
-                    <HugeiconsIcon icon={UserMultipleIcon} size={12} />
+                    <Users size={12} />
                     Across {leaderboardData?.leaderboard.length ?? 0} members
                   </div>
                 </>
@@ -688,8 +683,7 @@ export default function KpiPage() {
           <Card className="relative overflow-hidden border-indigo-500/20 bg-linear-to-br from-indigo-500/10 via-background to-background hover:border-indigo-500/40">
             <CardHeader className="pb-2">
               <CardTitle className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                <HugeiconsIcon
-                  icon={UserMultipleIcon}
+                <Users
                   size={14}
                   className="text-indigo-500"
                 />
@@ -725,8 +719,7 @@ export default function KpiPage() {
           <Card className="relative overflow-hidden border-amber-500/20 bg-linear-to-br from-amber-500/10 via-background to-background hover:border-amber-500/40">
             <CardHeader className="pb-2">
               <CardTitle className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                <HugeiconsIcon
-                  icon={Award01Icon}
+                <Award
                   size={14}
                   className="text-amber-500"
                 />
@@ -774,8 +767,7 @@ export default function KpiPage() {
           <Card className="relative overflow-hidden border-primary/20 bg-linear-to-br from-primary/10 via-background to-background">
             <CardHeader className="pb-2">
               <CardTitle className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                <HugeiconsIcon
-                  icon={Award01Icon}
+                <Award
                   size={14}
                   className="text-primary"
                 />
@@ -799,7 +791,7 @@ export default function KpiPage() {
                     </span>
                   </div>
                   <div className="mt-4 flex items-center gap-1 text-xs text-muted-foreground">
-                    <HugeiconsIcon icon={Award01Icon} size={12} />
+                    <Award size={12} />
                     Out of {leaderboardData?.leaderboard.length ?? 0} members
                   </div>
                 </>
@@ -811,8 +803,7 @@ export default function KpiPage() {
           <Card className="relative overflow-hidden border-indigo-500/20 bg-linear-to-br from-indigo-500/10 via-background to-background hover:border-indigo-500/40">
             <CardHeader className="pb-2">
               <CardTitle className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                <HugeiconsIcon
-                  icon={Award01Icon}
+                <Award
                   size={14}
                   className="text-indigo-500"
                 />
@@ -848,7 +839,7 @@ export default function KpiPage() {
           <Card className="relative overflow-hidden border-amber-500/20 bg-linear-to-br from-amber-500/10 via-background to-background hover:border-amber-500/40 md:col-span-1">
             <CardHeader className="pb-2">
               <CardTitle className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                <HugeiconsIcon icon={Time02Icon} size={14} />
+                <Clock size={14} />
                 Recent Progress (Points)
               </CardTitle>
             </CardHeader>
@@ -918,8 +909,7 @@ export default function KpiPage() {
         {/* Search — admins search all users, members search leaderboard only */}
         {(isAdminOrOwner || activeTab === "leaderboard") && (
           <div className="relative min-w-50 flex-1">
-            <HugeiconsIcon
-              icon={Search01Icon}
+            <Search
               size={14}
               className="absolute top-1/2 left-2.5 -translate-y-1/2 text-muted-foreground"
             />
@@ -950,7 +940,7 @@ export default function KpiPage() {
               className="gap-2"
               aria-label="Add filter"
             >
-              <HugeiconsIcon icon={FilterIcon} size={14} />
+              <FilterIcon size={14} />
               Filters
               {(projectFilterIds.length > 0 || !!startDateStr) && (
                 <Badge
@@ -1193,8 +1183,7 @@ export default function KpiPage() {
                             aria-hidden="true"
                             className="h-24 w-22 text-primary"
                           >
-                            <HugeiconsIcon
-                              icon={ReceiptTextIcon}
+                            <ReceiptText
                               className="mx-auto mb-2 h-8 w-8 text-muted-foreground"
                             />
                           </IconStack>
@@ -1343,7 +1332,7 @@ export default function KpiPage() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-1.5 text-sm font-bold text-foreground">
-                <HugeiconsIcon icon={DatabaseIcon} size={16} />
+                <Database size={16} />
                 Point System Rules
               </CardTitle>
             </CardHeader>
@@ -1398,7 +1387,7 @@ export default function KpiPage() {
             <Card className="">
               <CardHeader className="pb-2">
                 <CardTitle className="flex items-center gap-1.5 text-sm font-bold text-foreground">
-                  <HugeiconsIcon icon={Award01Icon} size={20} strokeWidth={2} />
+                  <Award size={20} strokeWidth={2} />
                   Quick Insight
                 </CardTitle>
               </CardHeader>

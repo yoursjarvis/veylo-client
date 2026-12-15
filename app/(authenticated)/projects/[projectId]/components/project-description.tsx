@@ -1,18 +1,17 @@
 "use client"
 
+import {
+  ChevronDown,
+  FileCheck2,
+  Pencil,
+  Save,
+  X,
+} from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Textarea } from "@/components/ui/textarea"
 import { axiosInstance } from "@/lib/axios"
 import { cn } from "@/lib/utils"
-import {
-  ArrowDown01Icon,
-  Cancel01Icon,
-  DocumentValidationIcon,
-  Edit02Icon,
-  SaveIcon,
-} from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 import { useQueryClient } from "@tanstack/react-query"
 import { AnimatePresence, motion } from "framer-motion"
 import { useEffect, useState } from "react"
@@ -57,8 +56,7 @@ export function ProjectDescription({
     <Card className="relative mt-2 overflow-visible pb-1">
       <CardHeader className="flex flex-row items-center justify-between pb-3">
         <CardTitle className="flex items-center gap-2 text-xs font-bold tracking-wider uppercase">
-          <HugeiconsIcon
-            icon={DocumentValidationIcon}
+          <FileCheck2
             className="h-4.5 w-4.5 text-primary"
           />{" "}
           Project Description
@@ -69,13 +67,13 @@ export function ProjectDescription({
             size="sm"
             onClick={() => setIsEditingDesc(true)}
           >
-            <HugeiconsIcon icon={Edit02Icon} className="mr-1 h-3.5 w-3.5" />{" "}
+            <Pencil className="mr-1 h-3.5 w-3.5" />{" "}
             Edit
           </Button>
         ) : (
           <div className="flex gap-1.5">
             <Button size="sm" onClick={updateDescription}>
-              <HugeiconsIcon icon={SaveIcon} className="mr-1 h-3.5 w-3.5" />{" "}
+              <Save className="mr-1 h-3.5 w-3.5" />{" "}
               Save
             </Button>
             <Button
@@ -83,7 +81,7 @@ export function ProjectDescription({
               size="sm"
               onClick={() => setIsEditingDesc(false)}
             >
-              <HugeiconsIcon icon={Cancel01Icon} className="h-3.5 w-3.5" />
+              <X className="h-3.5 w-3.5" />
             </Button>
           </div>
         )}
@@ -144,8 +142,7 @@ export function ProjectDescription({
             className="rounded-full bg-card shadow-sm hover:bg-muted"
             onClick={() => setIsOpen(!isOpen)}
           >
-            <HugeiconsIcon
-              icon={ArrowDown01Icon}
+            <ChevronDown
               strokeWidth={2}
               aria-hidden="true"
               className={cn(

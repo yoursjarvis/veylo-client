@@ -17,7 +17,16 @@ import { axiosInstance } from "@/lib/axios"
 import { cn } from "@/lib/utils"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { format } from "date-fns"
-import { CheckCircle2, ChevronRight, Circle, X } from "lucide-react"
+import {
+  AlertOctagon,
+  ArrowLeft,
+  CheckCircle2,
+  ChevronRight,
+  Circle,
+  Plus,
+  RefreshCw,
+  X,
+} from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 import {
@@ -55,15 +64,6 @@ import {
   useProjectStatuses,
   useProjectTasks,
 } from "@/features/tasks/hooks/use-tasks"
-import {
-  AlertDiamondIcon,
-  ArrowLeft01Icon,
-  ArrowReloadHorizontalIcon,
-  ChevronRightIcon,
-  PlusSignIcon,
-} from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
-
 interface TemplateConfig {
   guidance?: {
     welcome?: string
@@ -468,7 +468,7 @@ export default function ProjectLayout({
                   )}
                   aria-label="Back to projects"
                 >
-                  <HugeiconsIcon icon={ArrowLeft01Icon} className="size-3.5" />
+                  <ArrowLeft className="size-3.5" />
                 </Link>
                 <Link
                   href="/projects"
@@ -476,8 +476,7 @@ export default function ProjectLayout({
                 >
                   Projects
                 </Link>
-                <HugeiconsIcon
-                  icon={ChevronRightIcon}
+                <ChevronRight
                   className="size-3 shrink-0"
                 />
                 <span className="font-medium">{selectedProject?.title}</span>
@@ -558,8 +557,7 @@ export default function ProjectLayout({
                     {isScrum && (
                       <div className="mt-1.5 flex items-center gap-4">
                         <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
-                          <HugeiconsIcon
-                            icon={ArrowReloadHorizontalIcon}
+                          <RefreshCw
                             strokeWidth={3}
                             className="size-3 shrink-0"
                           />
@@ -631,8 +629,7 @@ export default function ProjectLayout({
                       onClick={() => setIsCreateTaskOpen(true)}
                       className="flex cursor-pointer items-center gap-1.5 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-all hover:bg-primary/95"
                     >
-                      <HugeiconsIcon
-                        icon={PlusSignIcon}
+                      <Plus
                         className="size-3.5 shrink-0"
                       />
                       <span>New Task</span>

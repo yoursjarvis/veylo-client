@@ -1,9 +1,5 @@
+import { Code2, KeyRound, LogOut } from "lucide-react"
 import type { FileWithPreview } from "@/hooks/use-file-upload"
-import {
-  LaptopProgrammingIcon,
-  Logout02Icon,
-  SecurityPasswordIcon,
-} from "@hugeicons/core-free-icons"
 import { useEffect, useState } from "react"
 import { toast } from "sonner"
 
@@ -19,8 +15,6 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { usePermissions } from "@/hooks/use-permissions"
-import { HugeiconsIcon } from "@hugeicons/react"
-
 import {
   useChangeMemberPassword,
   useMemberSessions,
@@ -260,8 +254,7 @@ export function EditMemberModal({
               <form onSubmit={handlePasswordSubmit} className="space-y-6">
                 <div className="mb-2 flex items-start gap-4 rounded-xl border border-border/50 bg-muted/20 p-5">
                   <div className="rounded-lg border border-border/50 bg-background/50 p-2.5 shadow-sm">
-                    <HugeiconsIcon
-                      icon={SecurityPasswordIcon}
+                    <KeyRound
                       className="h-5 w-5 text-foreground"
                     />
                   </div>
@@ -321,8 +314,7 @@ export function EditMemberModal({
             <TabsContent value="sessions" className="mt-0 space-y-6">
               <div className="flex items-start gap-4 rounded-xl border border-border/50 bg-muted/20 p-5">
                 <div className="rounded-lg border border-border/50 bg-background/50 p-2.5 shadow-sm">
-                  <HugeiconsIcon
-                    icon={LaptopProgrammingIcon}
+                  <Code2
                     className="h-5 w-5 text-foreground"
                   />
                 </div>
@@ -377,8 +369,7 @@ export function EditMemberModal({
                           onClick={() => handleRevokeSession(session.id)}
                           disabled={revokeSession.isPending}
                         >
-                          <HugeiconsIcon
-                            icon={Logout02Icon}
+                          <LogOut
                             className="mr-2 h-4 w-4"
                           />
                           Revoke

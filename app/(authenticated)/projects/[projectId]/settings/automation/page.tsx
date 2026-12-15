@@ -14,13 +14,12 @@ import { Switch } from "@/components/ui/switch"
 import { AutomationBuilder } from "@/features/automations/components/automation-builder"
 import { AutomationRule } from "@/features/automations/types/automation"
 import {
-  Delete01Icon,
-  Edit02Icon,
-  PlusSignIcon,
-  WorkflowSquare01Icon,
-} from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { Archive } from "lucide-react"
+  Archive,
+  Pencil,
+  Plus,
+  Trash2,
+  Workflow,
+} from "lucide-react"
 import { useParams } from "next/navigation"
 import { useState } from "react"
 import { usePermissions } from "@/hooks/use-permissions"
@@ -93,7 +92,7 @@ export default function AutomationsPage() {
         </div>
         {canCreate && (
           <Button onClick={() => setIsBuilding(true)}>
-            <HugeiconsIcon icon={PlusSignIcon} className="mr-2 h-4 w-4" />
+            <Plus className="mr-2 h-4 w-4" />
             Create Rule
           </Button>
         )}
@@ -108,8 +107,7 @@ export default function AutomationsPage() {
                   aria-hidden="true"
                   className="h-24 w-22 text-primary"
                 >
-                  <HugeiconsIcon
-                    icon={WorkflowSquare01Icon}
+                  <Workflow
                     className="mx-auto mb-2 h-8 w-8 text-muted-foreground"
                   />
                 </IconStack>
@@ -172,7 +170,7 @@ export default function AutomationsPage() {
                           setEditingRule(rule)
                         }}
                       >
-                        <HugeiconsIcon icon={Edit02Icon} className="h-4 w-4" />
+                        <Pencil className="h-4 w-4" />
                       </Button>
                     )}
                     {canDelete && (
@@ -203,8 +201,7 @@ export default function AutomationsPage() {
                           )
                         }}
                       >
-                        <HugeiconsIcon
-                          icon={Delete01Icon}
+                        <Trash2
                           className="h-4 w-4"
                         />
                       </Button>

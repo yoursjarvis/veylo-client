@@ -1,5 +1,55 @@
 "use client"
 
+import {
+  BarChart2,
+  Briefcase,
+  Bug,
+  Building,
+  Calendar,
+  Camera,
+  CheckSquare,
+  Clock,
+  Cloud,
+  Code,
+  Coins,
+  Database,
+  Flashlight,
+  FlaskConical,
+  FolderOpen,
+  Globe,
+  HeartHandshake,
+  Home,
+  Image as ImageIcon,
+  Layers,
+  LayoutDashboard,
+  Lightbulb,
+  ListChecks,
+  Lock,
+  MapPin,
+  MessageCircle,
+  Moon,
+  Package,
+  Pen,
+  PieChart,
+  Rocket,
+  Search,
+  Server,
+  Settings,
+  Shield,
+  ShieldCheck,
+  Smartphone,
+  Star,
+  StickyNote,
+  Target,
+  ThumbsUp,
+  Trophy,
+  Users,
+  Wallet,
+  Wand2,
+  Wrench,
+  Zap,
+  type LucideIcon,
+} from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -16,111 +66,59 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover"
 import { cn } from "@/lib/utils"
-import {
-  Briefcase02Icon,
-  BugIcon,
-  Building01Icon,
-  Calendar01Icon,
-  Camera01Icon,
-  CheckListIcon,
-  CloudIcon,
-  Database01Icon,
-  DashboardSquare01Icon,
-  FlashlightIcon,
-  FolderOpenIcon,
-  GlobalIcon,
-  HeartCheckIcon,
-  Home01Icon,
-  Image01Icon,
-  Layers01Icon,
-  LocationIcon,
-  LockIcon,
-  MagicWand01Icon,
-  MoneyBag01Icon,
-  MoonIcon,
-  Package01Icon,
-  PenIcon,
-  PieChartIcon,
-  RocketIcon,
-  Search01Icon,
-  SecurityLockIcon,
-  StarIcon,
-  Target01Icon,
-  Task01Icon,
-  TestTube01Icon,
-  ThumbsUpIcon,
-  TimeManagementIcon,
-  UserGroupIcon,
-  Wallet01Icon,
-  WebProgrammingIcon,
-  ZapIcon,
-  // Correct replacements found in CJS bundle:
-  BarChartIcon,
-  CodeIcon,
-  Settings01Icon,
-  BulbIcon,
-  BubbleChatIcon,
-  NoteIcon,
-  ServerStack01Icon,
-  SecurityCheckIcon,
-  SmartPhone01Icon,
-  ToolsIcon,
-  ChampionIcon,
-} from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 import NextImage from "next/image"
 import { useRef, useState } from "react"
 import Cropper from "react-easy-crop"
 
 // ─── Icon Catalog ────────────────────────────────────────────────────────────
 
-export const PRESET_ICONS: { name: string; icon: object; label: string }[] = [
-  { name: "Briefcase02Icon", icon: Briefcase02Icon, label: "Briefcase" },
-  { name: "RocketIcon", icon: RocketIcon, label: "Rocket" },
-  { name: "Target01Icon", icon: Target01Icon, label: "Target" },
-  { name: "StarIcon", icon: StarIcon, label: "Star" },
-  { name: "ChampionIcon", icon: ChampionIcon, label: "Trophy" },
-  { name: "BulbIcon", icon: BulbIcon, label: "Lightbulb" },
-  { name: "MagicWand01Icon", icon: MagicWand01Icon, label: "Magic Wand" },
-  { name: "FlashlightIcon", icon: FlashlightIcon, label: "Flash" },
-  { name: "ZapIcon", icon: ZapIcon, label: "Zap" },
-  { name: "CodeIcon", icon: CodeIcon, label: "Code" },
-  { name: "WebProgrammingIcon", icon: WebProgrammingIcon, label: "Web Dev" },
-  { name: "Database01Icon", icon: Database01Icon, label: "Database" },
-  { name: "ServerStack01Icon", icon: ServerStack01Icon, label: "Server" },
-  { name: "CloudIcon", icon: CloudIcon, label: "Cloud" },
-  { name: "SmartPhone01Icon", icon: SmartPhone01Icon, label: "Mobile" },
-  { name: "BugIcon", icon: BugIcon, label: "Bug" },
-  { name: "TestTube01Icon", icon: TestTube01Icon, label: "Testing" },
-  { name: "Settings01Icon", icon: Settings01Icon, label: "Settings" },
-  { name: "ToolsIcon", icon: ToolsIcon, label: "Tools" },
-  { name: "SecurityLockIcon", icon: SecurityLockIcon, label: "Security" },
-  { name: "SecurityCheckIcon", icon: SecurityCheckIcon, label: "Shield" },
-  { name: "LockIcon", icon: LockIcon, label: "Lock" },
-  { name: "BarChartIcon", icon: BarChartIcon, label: "Bar Chart" },
-  { name: "PieChartIcon", icon: PieChartIcon, label: "Pie Chart" },
-  { name: "DashboardSquare01Icon", icon: DashboardSquare01Icon, label: "Dashboard" },
-  { name: "Task01Icon", icon: Task01Icon, label: "Task" },
-  { name: "CheckListIcon", icon: CheckListIcon, label: "Checklist" },
-  { name: "NoteIcon", icon: NoteIcon, label: "Notes" },
-  { name: "PenIcon", icon: PenIcon, label: "Pen" },
-  { name: "Calendar01Icon", icon: Calendar01Icon, label: "Calendar" },
-  { name: "TimeManagementIcon", icon: TimeManagementIcon, label: "Time" },
-  { name: "BubbleChatIcon", icon: BubbleChatIcon, label: "Chat" },
-  { name: "UserGroupIcon", icon: UserGroupIcon, label: "Team" },
-  { name: "Layers01Icon", icon: Layers01Icon, label: "Layers" },
-  { name: "Package01Icon", icon: Package01Icon, label: "Package" },
-  { name: "FolderOpenIcon", icon: FolderOpenIcon, label: "Folder" },
-  { name: "Building01Icon", icon: Building01Icon, label: "Building" },
-  { name: "Home01Icon", icon: Home01Icon, label: "Home" },
-  { name: "GlobalIcon", icon: GlobalIcon, label: "Global" },
-  { name: "LocationIcon", icon: LocationIcon, label: "Location" },
-  { name: "MoneyBag01Icon", icon: MoneyBag01Icon, label: "Money" },
-  { name: "Wallet01Icon", icon: Wallet01Icon, label: "Wallet" },
-  { name: "HeartCheckIcon", icon: HeartCheckIcon, label: "Health" },
-  { name: "ThumbsUpIcon", icon: ThumbsUpIcon, label: "Thumbs Up" },
-  { name: "Search01Icon", icon: Search01Icon, label: "Search" },
-  { name: "MoonIcon", icon: MoonIcon, label: "Moon" },
+export const PRESET_ICONS: { name: string; icon: LucideIcon; label: string }[] = [
+  { name: "Briefcase", icon: Briefcase, label: "Briefcase" },
+  { name: "Rocket", icon: Rocket, label: "Rocket" },
+  { name: "Target", icon: Target, label: "Target" },
+  { name: "Star", icon: Star, label: "Star" },
+  { name: "Trophy", icon: Trophy, label: "Trophy" },
+  { name: "Lightbulb", icon: Lightbulb, label: "Lightbulb" },
+  { name: "Wand2", icon: Wand2, label: "Magic Wand" },
+  { name: "Flashlight", icon: Flashlight, label: "Flash" },
+  { name: "Zap", icon: Zap, label: "Zap" },
+  { name: "Code", icon: Code, label: "Code" },
+  { name: "Globe", icon: Globe, label: "Web Dev" },
+  { name: "Database", icon: Database, label: "Database" },
+  { name: "Server", icon: Server, label: "Server" },
+  { name: "Cloud", icon: Cloud, label: "Cloud" },
+  { name: "Smartphone", icon: Smartphone, label: "Mobile" },
+  { name: "Bug", icon: Bug, label: "Bug" },
+  { name: "FlaskConical", icon: FlaskConical, label: "Testing" },
+  { name: "Settings", icon: Settings, label: "Settings" },
+  { name: "Wrench", icon: Wrench, label: "Tools" },
+  { name: "Shield", icon: Shield, label: "Security" },
+  { name: "ShieldCheck", icon: ShieldCheck, label: "Shield" },
+  { name: "Lock", icon: Lock, label: "Lock" },
+  { name: "BarChart2", icon: BarChart2, label: "Bar Chart" },
+  { name: "PieChart", icon: PieChart, label: "Pie Chart" },
+  { name: "LayoutDashboard", icon: LayoutDashboard, label: "Dashboard" },
+  { name: "CheckSquare", icon: CheckSquare, label: "Task" },
+  { name: "ListChecks", icon: ListChecks, label: "Checklist" },
+  { name: "StickyNote", icon: StickyNote, label: "Notes" },
+  { name: "Pen", icon: Pen, label: "Pen" },
+  { name: "Calendar", icon: Calendar, label: "Calendar" },
+  { name: "Clock", icon: Clock, label: "Time" },
+  { name: "MessageCircle", icon: MessageCircle, label: "Chat" },
+  { name: "Users", icon: Users, label: "Team" },
+  { name: "Layers", icon: Layers, label: "Layers" },
+  { name: "Package", icon: Package, label: "Package" },
+  { name: "FolderOpen", icon: FolderOpen, label: "Folder" },
+  { name: "Building", icon: Building, label: "Building" },
+  { name: "Home", icon: Home, label: "Home" },
+  { name: "Globe", icon: Globe, label: "Global" },
+  { name: "MapPin", icon: MapPin, label: "Location" },
+  { name: "Coins", icon: Coins, label: "Money" },
+  { name: "Wallet", icon: Wallet, label: "Wallet" },
+  { name: "HeartHandshake", icon: HeartHandshake, label: "Health" },
+  { name: "ThumbsUp", icon: ThumbsUp, label: "Thumbs Up" },
+  { name: "Search", icon: Search, label: "Search" },
+  { name: "Moon", icon: Moon, label: "Moon" },
 ]
 
 // ─── Color Presets ───────────────────────────────────────────────────────────
@@ -247,7 +245,7 @@ export function IconPicker({
   const [selectedIconName, setSelectedIconName] = useState<string>(
     () => {
       const parsed = parseIconValue(value)
-      return parsed.type === "preset" ? parsed.iconName : "Briefcase02Icon"
+      return parsed.type === "preset" ? parsed.iconName : "Briefcase"
     }
   )
   const [selectedBgColor, setSelectedBgColor] = useState<string>(
@@ -359,19 +357,16 @@ export function IconPicker({
           className="flex h-full w-full items-center justify-center rounded-lg"
           style={{ backgroundColor: parsed.bgColor }}
         >
-          {entry && (
-            <HugeiconsIcon
-              icon={entry.icon as Parameters<typeof HugeiconsIcon>[0]["icon"]}
-              className="h-5 w-5 text-white"
-            />
-          )}
+          {entry && (() => {
+            const EntryIcon = entry.icon
+            return <EntryIcon className="h-5 w-5 text-white" />
+          })()}
         </div>
       )
     }
 
     return (
-      <HugeiconsIcon
-        icon={Briefcase02Icon}
+      <Briefcase
         className="h-6 w-6 text-muted-foreground"
       />
     )
@@ -412,7 +407,7 @@ export function IconPicker({
                   : "text-muted-foreground hover:text-foreground"
               )}
             >
-              <HugeiconsIcon icon={DashboardSquare01Icon} className="h-3.5 w-3.5" />
+              <LayoutDashboard className="h-3.5 w-3.5" />
               Icons
             </button>
             <button
@@ -425,7 +420,7 @@ export function IconPicker({
                   : "text-muted-foreground hover:text-foreground"
               )}
             >
-              <HugeiconsIcon icon={Image01Icon} className="h-3.5 w-3.5" />
+              <ImageIcon className="h-3.5 w-3.5" />
               Image
             </button>
           </div>
@@ -439,12 +434,10 @@ export function IconPicker({
                   className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg shadow-sm"
                   style={{ backgroundColor: selectedBgColor }}
                 >
-                  {selectedEntry && (
-                    <HugeiconsIcon
-                      icon={selectedEntry.icon as Parameters<typeof HugeiconsIcon>[0]["icon"]}
-                      className="h-5 w-5 text-white"
-                    />
-                  )}
+                  {selectedEntry && (() => {
+                    const SelectedIcon = selectedEntry.icon
+                    return <SelectedIcon className="h-5 w-5 text-white" />
+                  })()}
                 </div>
                 <div className="min-w-0">
                   <p className="text-xs font-medium text-foreground truncate">
@@ -479,15 +472,19 @@ export function IconPicker({
                             : undefined,
                       }}
                     >
-                      <HugeiconsIcon
-                        icon={item.icon as Parameters<typeof HugeiconsIcon>[0]["icon"]}
-                        className={cn(
-                          "h-4 w-4",
-                          selectedIconName === item.name
-                            ? "text-white"
-                            : "text-muted-foreground"
-                        )}
-                      />
+                      {(() => {
+                        const ItemIcon = item.icon
+                        return (
+                          <ItemIcon
+                            className={cn(
+                              "h-4 w-4",
+                              selectedIconName === item.name
+                                ? "text-white"
+                                : "text-muted-foreground"
+                            )}
+                          />
+                        )
+                      })()}
                     </button>
                   ))}
                 </div>
@@ -558,8 +555,7 @@ export function IconPicker({
             <div className="p-3">
               <label className="flex cursor-pointer flex-col items-center gap-2 rounded-lg border-2 border-dashed border-border px-4 py-8 hover:bg-muted/50 transition-colors">
                 <div className="flex h-10 w-10 items-center justify-center rounded-full bg-muted">
-                  <HugeiconsIcon
-                    icon={Camera01Icon}
+                  <Camera
                     className="h-5 w-5 text-muted-foreground"
                   />
                 </div>

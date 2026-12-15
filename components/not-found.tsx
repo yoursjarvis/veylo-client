@@ -1,3 +1,4 @@
+import { Compass, Home } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
   Empty,
@@ -6,9 +7,6 @@ import {
   EmptyHeader,
   EmptyTitle,
 } from "@/components/ui/empty"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { Home01Icon, CompassIcon } from "@hugeicons/core-free-icons"
-
 export function NotFoundPage() {
   return (
     <div className="relative flex min-h-screen w-full items-center justify-center overflow-hidden">
@@ -25,8 +23,7 @@ export function NotFoundPage() {
         <EmptyContent>
           <div className="flex gap-2">
             <Button render={<a href="#" />} nativeButton={false}>
-              <HugeiconsIcon
-                icon={Home01Icon}
+              <Home
                 strokeWidth={2}
                 data-icon="inline-start"
               />
@@ -38,8 +35,7 @@ export function NotFoundPage() {
               render={<a href="#" />}
               nativeButton={false}
             >
-              <HugeiconsIcon
-                icon={CompassIcon}
+              <Compass
                 strokeWidth={2}
                 data-icon="inline-start"
               />{" "}

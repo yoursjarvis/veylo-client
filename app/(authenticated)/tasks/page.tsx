@@ -1,5 +1,6 @@
 "use client"
 
+import { AlertTriangle, Check, CheckSquare } from "lucide-react"
 import { authClient } from "@/lib/auth-client"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Card } from "@/components/ui/card"
@@ -9,12 +10,6 @@ import { useCurrentUser } from "@/features/auth/hooks/use-auth"
 import { axiosInstance } from "@/lib/axios"
 import { cn, getThumbUrl } from "@/lib/utils"
 import { Project, Task, TaskStatus } from "@/types/models"
-import {
-  CheckmarkSquare02Icon,
-  Tick01Icon,
-  WorkAlertIcon,
-} from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 import {
   useMutation,
   useQueries,
@@ -106,8 +101,7 @@ function MyTaskRow({
               : "bg-muted text-muted-foreground"
           )}
         >
-          <HugeiconsIcon
-            icon={Tick01Icon}
+          <Check
             className="h-4 w-4"
             strokeWidth={2}
           />
@@ -394,8 +388,7 @@ export default function MyTasksPage() {
     <div className="flex h-full flex-col space-y-6 overflow-y-auto p-6 md:p-8">
       <div>
         <h1 className="flex items-center gap-2 text-2xl font-bold">
-          <HugeiconsIcon
-            icon={CheckmarkSquare02Icon}
+          <CheckSquare
             className="text-primary"
             strokeWidth={2}
           />
@@ -415,8 +408,7 @@ export default function MyTasksPage() {
                   aria-hidden="true"
                   className="h-24 w-22 text-primary"
                 >
-                  <HugeiconsIcon
-                    icon={WorkAlertIcon}
+                  <AlertTriangle
                     className="mx-auto mb-2 h-8 w-8 text-muted-foreground"
                   />
                 </IconStack>

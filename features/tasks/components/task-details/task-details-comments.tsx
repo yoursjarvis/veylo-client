@@ -1,5 +1,6 @@
 "use client"
 
+import { MessageSquare, SmilePlus } from "lucide-react"
 import {
   RichTextEditor,
   RichTextRenderer,
@@ -20,8 +21,6 @@ import { Separator } from "@/components/ui/separator"
 import { Skeleton } from "@/components/ui/skeleton"
 import { cn } from "@/lib/utils"
 import { Comment, CommentReaction, ProjectMember, User } from "@/types/models"
-import { Message01Icon, SmilePlusIcon } from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 import { formatDateTime } from "@/lib/datetime-formatter"
 import EmojiPicker, { Theme } from "emoji-picker-react"
 import { useTheme } from "next-themes"
@@ -223,7 +222,7 @@ const CommentNode = ({
             ))}
             <Popover open={showEmojiPicker} onOpenChange={setShowEmojiPicker}>
               <PopoverTrigger className="flex h-7 w-7 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted">
-                <HugeiconsIcon icon={SmilePlusIcon} size={14} />
+                <SmilePlus size={14} />
               </PopoverTrigger>
               <PopoverContent
                 side="top"
@@ -369,7 +368,7 @@ const CommentNode = ({
               })}
               <Popover>
                 <PopoverTrigger className="flex h-6 w-6 items-center justify-center self-center rounded-full border border-border/50 bg-muted/50 text-muted-foreground transition-colors hover:bg-muted">
-                  <HugeiconsIcon icon={SmilePlusIcon} size={12} />
+                  <SmilePlus size={12} />
                 </PopoverTrigger>
                 <PopoverContent
                   side="top"
@@ -431,8 +430,7 @@ const CommentNode = ({
             onClick={() => setIsCollapsed(!isCollapsed)}
             className="flex items-center gap-1 text-2xs font-bold text-primary transition-all hover:text-primary/80"
           >
-            <HugeiconsIcon
-              icon={Message01Icon}
+            <MessageSquare
               size={10}
               className={isCollapsed ? "" : "opacity-60"}
             />

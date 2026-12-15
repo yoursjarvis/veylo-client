@@ -1,6 +1,5 @@
+import { Play, Plus } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { PlayIcon, PlusSignIcon } from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 import { useState } from "react"
 import {
   AutomationRule,
@@ -158,7 +157,7 @@ export function AutomationBuilder(props: AutomationBuilderProps) {
               </p>
             </div>
             <Button onClick={() => onSave?.(rule)}>
-              <HugeiconsIcon icon={PlayIcon} className="mr-2 h-4 w-4" />
+              <Play className="mr-2 h-4 w-4" />
               Save & Enable
             </Button>
           </div>
@@ -192,7 +191,7 @@ export function AutomationBuilder(props: AutomationBuilderProps) {
               className="z-10 h-8 w-8 rounded-full border-border bg-background shadow-sm hover:border-primary hover:text-primary"
               onClick={() => handleAddStep(null, "main")}
             >
-              <HugeiconsIcon icon={PlusSignIcon} className="h-4 w-4" />
+              <Plus className="h-4 w-4" />
             </Button>
           </div>
         </div>
@@ -293,7 +292,7 @@ function AutomationBranch({
                       className="z-10 h-8 w-8 rounded-full border-border bg-background shadow-sm hover:border-primary hover:text-primary"
                       onClick={() => onAddStep(step.id, "true", "ACTION")}
                     >
-                      <HugeiconsIcon icon={PlusSignIcon} className="h-4 w-4" />
+                      <Plus className="h-4 w-4" />
                     </Button>
                   </div>
 
@@ -317,7 +316,7 @@ function AutomationBranch({
                       className="z-10 h-8 w-8 rounded-full border-border bg-background shadow-sm hover:border-primary hover:text-primary"
                       onClick={() => onAddStep(step.id, "false", "ACTION")}
                     >
-                      <HugeiconsIcon icon={PlusSignIcon} className="h-4 w-4" />
+                      <Plus className="h-4 w-4" />
                     </Button>
                   </div>
                 </div>

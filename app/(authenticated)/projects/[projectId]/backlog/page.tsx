@@ -1,10 +1,9 @@
 "use client"
 
+import { AlertCircle } from "lucide-react"
 import { Skeleton } from "@/components/ui/skeleton"
 import { TaskBacklog } from "@/features/tasks/components/task-backlog"
 import { useProjectTasks } from "@/features/tasks/hooks/use-tasks"
-import { AlertCircleIcon } from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 import { useProject } from "../layout"
 
 export default function BacklogPage() {
@@ -49,8 +48,7 @@ export default function BacklogPage() {
   ) {
     return (
       <div className="mt-10 flex flex-col items-center justify-center rounded-xl border border-border p-8">
-        <HugeiconsIcon
-          icon={AlertCircleIcon}
+        <AlertCircle
           className="mb-3 h-10 w-10 text-warning"
         />
         <h3 className="text-lg font-bold">Backlog Disabled</h3>

@@ -1,5 +1,6 @@
 "use client"
 
+import { AlertOctagon, Clock, Users } from "lucide-react"
 import { useProject } from "@/app/(authenticated)/projects/[projectId]/layout"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
@@ -22,12 +23,6 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty"
-import {
-  AlertDiamondIcon,
-  Clock01Icon,
-  UserGroupIcon,
-} from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 import {
   endOfWeek,
   format,
@@ -156,8 +151,7 @@ export function WorkloadView() {
                   aria-hidden="true"
                   className="h-24 w-22 text-primary"
                 >
-                  <HugeiconsIcon
-                    icon={UserGroupIcon}
+                  <Users
                     className="mx-auto mb-2 h-8 w-8 text-muted-foreground"
                   />
                 </IconStack>
@@ -198,8 +192,7 @@ export function WorkloadView() {
                           {user?.name || "Unknown User"}
                         </CardTitle>
                         <CardDescription className="mt-1 flex items-center">
-                          <HugeiconsIcon
-                            icon={Clock01Icon}
+                          <Clock
                             className="mr-1 h-4 w-4"
                           />
                           {totalHours}h / 40h capacity
@@ -213,8 +206,7 @@ export function WorkloadView() {
                         variant="destructive"
                         className="mt-2 flex w-max items-center"
                       >
-                        <HugeiconsIcon
-                          icon={AlertDiamondIcon}
+                        <AlertOctagon
                           className="mr-1 h-3 w-3"
                         />{" "}
                         Over Allocated

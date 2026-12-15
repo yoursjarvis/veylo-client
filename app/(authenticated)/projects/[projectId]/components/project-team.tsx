@@ -1,5 +1,6 @@
 "use client"
 
+import { UserPlus, Users } from "lucide-react"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import {
@@ -9,8 +10,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import { AddTeam02Icon, UserGroupIcon } from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 import Link from "next/link"
 
 interface ProjectMember {
@@ -39,8 +38,7 @@ export function ProjectTeam({
       <CardHeader className="flex flex-row items-center justify-between pb-3">
         <div>
           <CardTitle className="flex items-center gap-2 text-xs font-bold tracking-wider uppercase">
-            <HugeiconsIcon
-              icon={UserGroupIcon}
+            <Users
               className="h-4.5 w-4.5 text-primary"
             />{" "}
             Project Team & Roles
@@ -51,7 +49,7 @@ export function ProjectTeam({
         </div>
         <Link href={`/projects/${projectId}/settings/members`}>
           <Button variant="outline-default" size="sm">
-            <HugeiconsIcon icon={AddTeam02Icon} className="mr-1 h-3.5 w-3.5" />{" "}
+            <UserPlus className="mr-1 h-3.5 w-3.5" />{" "}
             Manage Members
           </Button>
         </Link>

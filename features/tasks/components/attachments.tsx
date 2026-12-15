@@ -1,15 +1,14 @@
 "use client"
 
+import {
+  Download,
+  Eye,
+  FileText,
+  Video,
+  X,
+} from "lucide-react"
 import React, { useState } from "react"
 import Image from "next/image"
-import { HugeiconsIcon } from "@hugeicons/react"
-import {
-  Download01Icon,
-  Cancel01Icon,
-  EyeIcon,
-  File02Icon,
-  Video01Icon,
-} from "@hugeicons/core-free-icons"
 import {
   MediaPlayer,
   MediaPlayerVideo,
@@ -124,16 +123,15 @@ export function AttachmentItem({
     if (isImage) return null
     if (isVideo)
       return (
-        <HugeiconsIcon icon={Video01Icon} className="h-8 w-8 text-primary" />
+        <Video className="h-8 w-8 text-primary" />
       )
     if (isPdf)
       return (
-        <HugeiconsIcon icon={File02Icon} className="h-8 w-8 text-destructive" />
+        <FileText className="h-8 w-8 text-destructive" />
       )
 
     return (
-      <HugeiconsIcon
-        icon={File02Icon}
+      <FileText
         className="h-8 w-8 text-muted-foreground/50"
       />
     )
@@ -194,7 +192,7 @@ export function AttachmentItem({
                   className="flex h-6 w-6 items-center justify-center rounded-full text-foreground transition hover:bg-primary hover:text-primary-foreground"
                   title="View Proof"
                 >
-                  <HugeiconsIcon icon={EyeIcon} size={14} />
+                  <Eye size={14} />
                 </button>
                 <a
                   href={attachment.url}
@@ -202,7 +200,7 @@ export function AttachmentItem({
                   className="flex h-6 w-6 items-center justify-center rounded-full text-foreground transition hover:bg-primary hover:text-primary-foreground"
                   title="Download"
                 >
-                  <HugeiconsIcon icon={Download01Icon} size={14} />
+                  <Download size={14} />
                 </a>
                 {canDelete && (
                   <button
@@ -213,7 +211,7 @@ export function AttachmentItem({
                     className="flex h-6 w-6 items-center justify-center rounded-full text-foreground transition hover:bg-destructive hover:text-destructive-foreground"
                     title="Delete"
                   >
-                    <HugeiconsIcon icon={Cancel01Icon} size={14} />
+                    <X size={14} />
                   </button>
                 )}
               </div>
@@ -231,7 +229,7 @@ export function AttachmentItem({
                       className="flex h-6 w-6 items-center justify-center rounded-full text-foreground transition hover:bg-primary hover:text-primary-foreground"
                       title="View Proof"
                     >
-                      <HugeiconsIcon icon={EyeIcon} size={14} />
+                      <Eye size={14} />
                     </button>
                   )}
                   <a
@@ -240,7 +238,7 @@ export function AttachmentItem({
                     className="flex h-6 w-6 items-center justify-center rounded-full text-foreground transition hover:bg-primary hover:text-primary-foreground"
                     title="Download"
                   >
-                    <HugeiconsIcon icon={Download01Icon} size={14} />
+                    <Download size={14} />
                   </a>
                   {canDelete && (
                     <button
@@ -251,7 +249,7 @@ export function AttachmentItem({
                       className="flex h-6 w-6 items-center justify-center rounded-full text-foreground transition hover:bg-destructive hover:text-destructive-foreground"
                       title="Delete"
                     >
-                      <HugeiconsIcon icon={Cancel01Icon} size={14} />
+                      <X size={14} />
                     </button>
                   )}
                 </div>
@@ -378,8 +376,7 @@ export function AttachmentItem({
               />
             ) : (
               <div className="flex flex-col items-center gap-4 text-center">
-                <HugeiconsIcon
-                  icon={File02Icon}
+                <FileText
                   size={48}
                   className="text-muted-foreground"
                 />
@@ -391,7 +388,7 @@ export function AttachmentItem({
                   download={activeVersion.name}
                   className="flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-xs font-medium text-primary-foreground"
                 >
-                  <HugeiconsIcon icon={Download01Icon} size={14} /> Download
+                  <Download size={14} /> Download
                   File
                 </a>
               </div>
@@ -498,7 +495,7 @@ export function AttachmentItem({
                         className="absolute top-1 right-1 p-0.5 text-muted-foreground opacity-0 transition group-hover:opacity-100 hover:text-destructive"
                         title="Delete annotation"
                       >
-                        <HugeiconsIcon icon={Cancel01Icon} size={12} />
+                        <X size={12} />
                       </button>
                     </div>
                   ))}

@@ -1,6 +1,14 @@
 "use client"
 
 import {
+  Bell,
+  Building2,
+  LogOut,
+  Palette,
+  Shield,
+  User,
+} from "lucide-react"
+import {
   AlertDialog,
   AlertDialogAction,
   AlertDialogCancel,
@@ -32,19 +40,9 @@ import { OrganizationTab } from "./settings/organization-tab"
 import { ProfileTab } from "./settings/profile-tab"
 import { SecurityTab } from "./settings/security-tab"
 
-import { HugeiconsIcon } from "@hugeicons/react"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
 import { toast } from "sonner"
-
-import {
-  Building03Icon,
-  Logout01Icon,
-  Notification01Icon,
-  PaintBoardIcon,
-  Shield01Icon,
-  UserIcon,
-} from "@hugeicons/core-free-icons"
 
 type Tab =
   "profile" | "security" | "appearance" | "organization" | "notifications"
@@ -74,17 +72,17 @@ export function SettingsModal({ open, onOpenChange }: SettingsModalProps) {
   }
 
   const menuItems = [
-    { id: "profile", label: "Profile", icon: UserIcon },
-    { id: "security", label: "Sessions & Security", icon: Shield01Icon },
-    { id: "notifications", label: "Notifications", icon: Notification01Icon },
-    { id: "appearance", label: "Appearance", icon: PaintBoardIcon },
+    { id: "profile", label: "Profile", icon: User },
+    { id: "security", label: "Sessions & Security", icon: Shield },
+    { id: "notifications", label: "Notifications", icon: Bell },
+    { id: "appearance", label: "Appearance", icon: Palette },
   ]
 
   if (activeOrg) {
     menuItems.splice(1, 0, {
       id: "organization",
       label: "Organization",
-      icon: Building03Icon,
+      icon: Building2,
     })
   }
 
@@ -120,11 +118,10 @@ export function SettingsModal({ open, onOpenChange }: SettingsModalProps) {
                           onClick={() => setActiveTab(item.id as Tab)}
                           tooltip={item.label}
                         >
-                          <HugeiconsIcon
-                            icon={item.icon}
-                            size={18}
-                            strokeWidth={2}
-                          />
+                          {(() => {
+                            const MenuIcon = item.icon
+                            return <MenuIcon size={18} strokeWidth={2} />
+                          })()}
                           <span>{item.label}</span>
                         </SidebarMenuButton>
                       </SidebarMenuItem>
@@ -141,8 +138,7 @@ export function SettingsModal({ open, onOpenChange }: SettingsModalProps) {
                       onClick={() => setShowLogoutConfirm(true)}
                       tooltip="Log out"
                     >
-                      <HugeiconsIcon
-                        icon={Logout01Icon}
+                      <LogOut
                         size={18}
                         strokeWidth={2}
                       />

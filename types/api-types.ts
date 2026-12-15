@@ -123,6 +123,7 @@ export interface UpdateVaultItemRequest {
 
 export interface CreateRoleRequest {
   name: string
+  description?: string | null
   organizationId: string
   permissionIds?: string[]
   bypassPermissions?: boolean
@@ -130,6 +131,7 @@ export interface CreateRoleRequest {
 
 export interface UpdateRoleRequest {
   name?: string
+  description?: string | null
   permissionIds?: string[]
   bypassPermissions?: boolean
 }
@@ -137,8 +139,19 @@ export interface UpdateRoleRequest {
 export interface AssignRoleRequest {
   userId: string
   roleIds: string[]
-  scopeType: "ORGANIZATION" | "PROJECT" | "WORKSPACE" | "DEPARTMENT"
+  scopeType: "ORGANIZATION" | "PROJECT" | "DEPARTMENT"
   scopeId: string
+}
+
+export interface UpsertUserOverridesRequest {
+  userId: string
+  organizationId: string
+  scopeType: "ORGANIZATION" | "PROJECT"
+  scopeId: string
+  overrides: {
+    permissionId: string
+    effect: "ALLOW" | "DENY"
+  }[]
 }
 
 export interface WebhookRequest {

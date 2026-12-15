@@ -1,20 +1,18 @@
 "use client"
 
+import {
+  Briefcase,
+  ListTodo,
+  PenTool,
+  TrendingUp,
+  Users,
+} from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
 import { axiosInstance } from "@/lib/axios"
 import type { TaskUpdateRequest } from "@/types/api-types"
 import { Project, Task } from "@/types/models"
-import {
-  Briefcase01Icon,
-  ChartLineData01Icon,
-  SignatureIcon,
-  TaskDaily02Icon,
-  TeamWorkIcon,
-  UserGroup03Icon,
-} from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 import {
   useMutation,
   useQueries,
@@ -222,8 +220,7 @@ export function Dashboard() {
             <CardTitle className="font-medium text-muted-foreground">
               Active Projects
             </CardTitle>
-            <HugeiconsIcon
-              icon={Briefcase01Icon}
+            <Briefcase
               className="h-6 w-6 text-primary"
             />
           </CardHeader>
@@ -236,8 +233,7 @@ export function Dashboard() {
             <CardTitle className="font-medium text-muted-foreground">
               Total Tasks
             </CardTitle>
-            <HugeiconsIcon
-              icon={TaskDaily02Icon}
+            <ListTodo
               className="h-6 w-6 text-info"
             />
           </CardHeader>
@@ -250,8 +246,7 @@ export function Dashboard() {
             <CardTitle className="font-medium text-muted-foreground">
               Tasks Completed
             </CardTitle>
-            <HugeiconsIcon
-              icon={ChartLineData01Icon}
+            <TrendingUp
               className="h-6 w-6 text-success"
             />
           </CardHeader>
@@ -270,8 +265,7 @@ export function Dashboard() {
             <CardTitle className="font-medium text-muted-foreground">
               Team Members
             </CardTitle>
-            <HugeiconsIcon
-              icon={UserGroup03Icon}
+            <Users
               className="h-6 w-6 text-warning"
             />
           </CardHeader>
@@ -427,8 +421,7 @@ export function Dashboard() {
                         aria-hidden="true"
                         className="h-24 w-22 text-primary"
                       >
-                        <HugeiconsIcon
-                          icon={TeamWorkIcon}
+                        <Users
                           className="mx-auto mb-2 h-8 w-8 text-muted-foreground"
                         />
                       </IconStack>
@@ -553,8 +546,7 @@ export function Dashboard() {
                       aria-hidden="true"
                       className="h-24 w-22 text-primary"
                     >
-                      <HugeiconsIcon
-                        icon={SignatureIcon}
+                      <PenTool
                         className="mx-auto mb-2 h-8 w-8 text-muted-foreground"
                       />
                     </IconStack>

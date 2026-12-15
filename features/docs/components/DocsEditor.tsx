@@ -1,5 +1,11 @@
 "use client"
 
+import {
+  Camera,
+  Eye,
+  Pencil,
+  Upload,
+} from "lucide-react"
 import { Editor, EditorContext } from "@tiptap/react"
 import EmojiPicker, { Theme } from "emoji-picker-react"
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
@@ -45,14 +51,6 @@ import { useWindowSize } from "@/hooks/use-window-size"
 
 // --- Styles ---
 import "@/components/tiptap-templates/simple/simple-editor.scss"
-import {
-  Camera01Icon,
-  Edit02Icon,
-  EyeIcon,
-  Upload01Icon,
-} from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
-
 const COVER_GRADIENTS = [
   "linear-gradient(to right, #ff7e5f, #feb47b)", // Sunset
   "linear-gradient(to right, #7f00ff, #e100ff)", // Cosmic
@@ -457,17 +455,17 @@ export function DocsEditor({
           <div className="flex items-center gap-2">
             {previewVersion ? (
               <div className="flex items-center gap-1.5 rounded-full bg-amber-500/10 px-2.5 py-0.5 text-2xs font-bold text-amber-500">
-                <HugeiconsIcon icon={EyeIcon} size={14} strokeWidth={2} />{" "}
+                <Eye size={14} strokeWidth={2} />{" "}
                 Previewing Version v{previewVersion.version}
               </div>
             ) : readOnly ? (
               <div className="flex items-center gap-1.5 rounded-full bg-muted px-2.5 py-0.5 text-2xs font-bold text-muted-foreground">
-                <HugeiconsIcon icon={EyeIcon} size={14} strokeWidth={2} /> Read
+                <Eye size={14} strokeWidth={2} /> Read
                 Only
               </div>
             ) : (
               <div className="flex items-center gap-1.5 rounded-full bg-success/10 px-2.5 py-0.5 text-2xs font-bold text-success">
-                <HugeiconsIcon icon={Edit02Icon} size={14} strokeWidth={2} />{" "}
+                <Pencil size={14} strokeWidth={2} />{" "}
                 Editing Mode
               </div>
             )}
@@ -547,8 +545,7 @@ export function DocsEditor({
                   <div className="absolute right-4 bottom-4 opacity-0 transition-opacity group-hover/cover:opacity-100">
                     <Popover>
                       <PopoverTrigger className="absolute right-4 bottom-4 inline-flex h-8 w-40 items-center justify-center gap-1.5 rounded-lg bg-secondary px-3 text-sm text-secondary-foreground shadow-md hover:bg-secondary/80">
-                        <HugeiconsIcon
-                          icon={Camera01Icon}
+                        <Camera
                           className="h-5 w-5"
                           strokeWidth={2}
                         />{" "}
@@ -576,8 +573,7 @@ export function DocsEditor({
                             Custom Cover Image
                           </span>
                           <label className="flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-dashed border-border/80 bg-muted/30 px-3 py-2 text-xs text-muted-foreground transition-colors hover:bg-muted/60">
-                            <HugeiconsIcon
-                              icon={Upload01Icon}
+                            <Upload
                               size={14}
                               strokeWidth={2}
                             />

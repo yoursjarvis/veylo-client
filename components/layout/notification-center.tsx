@@ -1,5 +1,21 @@
 "use client"
 
+import {
+  AlertOctagon,
+  AtSign,
+  Bell,
+  BellOff,
+  CheckCheck,
+  Download,
+  FileText,
+  FileX,
+  MessageSquare,
+  RefreshCw,
+  Reply,
+  ThumbsUp,
+  UserPlus,
+  Users,
+} from "lucide-react"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import {
@@ -27,23 +43,6 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty"
-import {
-  AlertDiamondIcon,
-  AtIcon,
-  File02Icon,
-  Message01Icon,
-  MessageCircleReplyIcon,
-  NoteRemoveIcon,
-  Notification01Icon,
-  NotificationOff01Icon,
-  Refresh04Icon,
-  TeamWorkIcon,
-  ThumbsUpIcon,
-  TickDouble01Icon,
-  UserAdd01Icon,
-} from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
-
 export function NotificationCenter() {
   const router = useRouter()
   const params = useParams()
@@ -54,6 +53,41 @@ export function NotificationCenter() {
   const markReadMutation = useMarkNotificationRead()
   const markAllReadMutation = useMarkAllNotificationsRead()
   const shownIds = React.useRef(new Set<string>())
+
+  const extractDownloadUrl = React.useCallback((message: string): string | null => {
+    if (!message) return null
+    const match = message.match(/(https?:\/\/[^\s]+|\/storage\/[^\s]+)/i)
+    return match ? match[1].replace(/[.,;!?]+$/, "") : null
+  }, [])
+
+  const handleDownload = React.useCallback(
+    async (e: React.MouseEvent, n: NotificationType, downloadUrl: string) => {
+      e.stopPropagation()
+      if (!n.isRead) {
+        markReadMutation.mutate(n.id)
+      }
+
+      const fileName =
+        downloadUrl.split("/").pop()?.split("?")[0] || "export.csv"
+
+      try {
+        const response = await fetch(downloadUrl, { credentials: "include" })
+        if (!response.ok) throw new Error("Failed to fetch file")
+        const blob = await response.blob()
+        const blobUrl = URL.createObjectURL(blob)
+        const link = document.createElement("a")
+        link.href = blobUrl
+        link.download = fileName
+        document.body.appendChild(link)
+        link.click()
+        link.remove()
+        URL.revokeObjectURL(blobUrl)
+      } catch {
+        window.open(downloadUrl, "_blank", "noopener,noreferrer")
+      }
+    },
+    [markReadMutation]
+  )
 
   const handleNotificationClick = React.useCallback(
     (n: NotificationType) => {
@@ -131,58 +165,58 @@ export function NotificationCenter() {
   const getNotificationIcon = (type: string) => {
     switch (type) {
       case "mention":
-        return <HugeiconsIcon icon={AtIcon} className="h-4 w-4 text-primary" />
+        return <AtSign className="h-4 w-4 text-primary" />
       case "assignment":
         return (
-          <HugeiconsIcon icon={UserAdd01Icon} className="h-4 w-4 text-info" />
+          <UserPlus className="h-4 w-4 text-info" />
         )
       case "status_change":
         return (
-          <HugeiconsIcon
-            icon={Refresh04Icon}
+          <RefreshCw
             className="h-4 w-4 text-success"
           />
         )
       case "comment":
         return (
-          <HugeiconsIcon
-            icon={Message01Icon}
+          <MessageSquare
             className="h-4 w-4 text-muted-foreground"
           />
         )
       case "dependency":
         return (
-          <HugeiconsIcon
-            icon={AlertDiamondIcon}
+          <AlertOctagon
             className="h-4 w-4 text-warning"
           />
         )
       case "project_added":
         return (
-          <HugeiconsIcon icon={TeamWorkIcon} className="h-4 w-4 text-success" />
+          <Users className="h-4 w-4 text-success" />
         )
       case "reply":
         return (
-          <HugeiconsIcon
-            icon={MessageCircleReplyIcon}
+          <Reply
             className="h-4 w-4 text-primary"
           />
         )
       case "reaction":
         return (
-          <HugeiconsIcon icon={ThumbsUpIcon} className="h-4 w-4 text-warning" />
+          <ThumbsUp className="h-4 w-4 text-warning" />
         )
       case "assignment_removed":
         return (
-          <HugeiconsIcon
-            icon={NoteRemoveIcon}
+          <FileX
             className="h-4 w-4 text-destructive"
+          />
+        )
+      case "audit_log_export":
+        return (
+          <Download
+            className="h-4 w-4 text-primary"
           />
         )
       default:
         return (
-          <HugeiconsIcon
-            icon={File02Icon}
+          <FileText
             className="h-4 w-4 text-muted-foreground"
           />
         )
@@ -199,7 +233,7 @@ export function NotificationCenter() {
             variant="outline"
             className="relative border-border bg-background text-foreground hover:bg-muted"
           >
-            <HugeiconsIcon icon={Notification01Icon} className="h-4 w-4" />
+            <Bell className="h-4 w-4" />
             {unreadCount > 0 && (
               <span className="absolute -top-1.5 -right-1.5 flex h-4 w-4 animate-pulse items-center justify-center rounded-full bg-primary text-2xs font-bold text-primary-foreground">
                 {unreadCount}
@@ -223,7 +257,7 @@ export function NotificationCenter() {
               className="flex h-auto items-center gap-1 p-0 text-2xs text-primary hover:text-primary/80"
               onClick={() => markAllReadMutation.mutate()}
             >
-              <HugeiconsIcon icon={TickDouble01Icon} className="h-3 w-3" />
+              <CheckCheck className="h-3 w-3" />
               Mark all as read
             </Button>
           )}
@@ -238,8 +272,7 @@ export function NotificationCenter() {
                       aria-hidden="true"
                       className="h-24 w-22 text-primary"
                     >
-                      <HugeiconsIcon
-                        icon={NotificationOff01Icon}
+                      <BellOff
                         className="mx-auto mb-2 h-8 w-8 text-muted-foreground"
                       />
                     </IconStack>
@@ -253,66 +286,100 @@ export function NotificationCenter() {
             </div>
           ) : (
             <div className="divide-y divide-border">
-              {notifications.map((n: NotificationType) => (
-                <button
-                  key={n.id}
-                  onClick={() => handleNotificationClick(n)}
-                  className={`flex w-full items-start gap-2.5 p-3 text-left transition-colors hover:bg-muted/50 ${
-                    !n.isRead ? "bg-primary/5" : ""
-                  }`}
-                >
-                  <Avatar className="h-8 w-8 shrink-0 border border-border">
-                    <AvatarImage
-                      src={
-                        (
+              {notifications.map((n: NotificationType) => {
+                const downloadUrl = extractDownloadUrl(n.message)
+                const displayMessage = downloadUrl
+                  ? n.message
+                      .replace(downloadUrl, "")
+                      .replace(/You can download it here:\s*$/i, "")
+                      .trim() || n.message
+                  : n.message
+
+                return (
+                  <div
+                    key={n.id}
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => handleNotificationClick(n)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault()
+                        handleNotificationClick(n)
+                      }
+                    }}
+                    className={`flex w-full cursor-pointer items-start gap-2.5 p-3 text-left transition-colors hover:bg-muted/50 ${
+                      !n.isRead ? "bg-primary/5" : ""
+                    }`}
+                  >
+                    <Avatar className="h-8 w-8 shrink-0 border border-border">
+                      <AvatarImage
+                        src={
+                          (
+                            n as NotificationType & {
+                              sender?: {
+                                image?: string | null
+                                name?: string | null
+                              }
+                            }
+                          ).sender?.image || ""
+                        }
+                      />
+                      <AvatarFallback className="bg-muted text-2xs font-semibold text-foreground">
+                        {(
                           n as NotificationType & {
                             sender?: {
                               image?: string | null
                               name?: string | null
                             }
                           }
-                        ).sender?.image || ""
-                      }
-                    />
-                    <AvatarFallback className="bg-muted text-2xs font-semibold text-foreground">
-                      {(
-                        n as NotificationType & {
-                          sender?: {
-                            image?: string | null
-                            name?: string | null
-                          }
-                        }
-                      ).sender?.name
-                        ?.charAt(0)
-                        .toUpperCase() || "?"}
-                    </AvatarFallback>
-                  </Avatar>
-                  <div className="min-w-0 flex-1 space-y-0.5">
-                    <div className="flex items-center justify-between gap-1.5">
-                      <span className="truncate text-xs font-bold text-foreground">
-                        {n.title}
-                      </span>
-                      <span className="shrink-0 text-2xs text-muted-foreground">
-                        {formatDistanceToNow(new Date(n.createdAt), {
-                          addSuffix: true,
-                        })}
-                      </span>
+                        ).sender?.name
+                          ?.charAt(0)
+                          .toUpperCase() || "?"}
+                      </AvatarFallback>
+                    </Avatar>
+                    <div className="min-w-0 flex-1 space-y-0.5">
+                      <div className="flex items-center justify-between gap-1.5">
+                        <span className="truncate text-xs font-bold text-foreground">
+                          {n.title}
+                        </span>
+                        <span className="shrink-0 text-2xs text-muted-foreground">
+                          {formatDistanceToNow(new Date(n.createdAt), {
+                            addSuffix: true,
+                          })}
+                        </span>
+                      </div>
+                      <p className="line-clamp-2 text-2xs leading-relaxed text-muted-foreground">
+                        {displayMessage}
+                      </p>
+                      <div className="mt-1 flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-1 text-2xs text-muted-foreground">
+                          {getNotificationIcon(n.type)}
+                          <span className="capitalize">
+                            {n.type.replace(/_/g, " ")}
+                          </span>
+                        </div>
+                        {downloadUrl && (
+                          <Button
+                            type="button"
+                            size="xs"
+                            variant="outline"
+                            className="h-6 gap-1 px-2 text-2xs font-medium"
+                            onClick={(e) => handleDownload(e, n, downloadUrl)}
+                          >
+                            <Download
+                              className="h-3 w-3"
+                            />
+                            Download
+                          </Button>
+                        )}
+                      </div>
                     </div>
-                    <p className="line-clamp-2 text-2xs leading-relaxed text-muted-foreground">
-                      {n.message}
-                    </p>
-                    <div className="mt-1 flex items-center gap-1 text-2xs text-muted-foreground">
-                      {getNotificationIcon(n.type)}
-                      <span className="capitalize">
-                        {n.type.replace("_", " ")}
-                      </span>
-                    </div>
+                    {!n.isRead && (
+                      <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-primary" />
+                    )}
                   </div>
-                  {!n.isRead && (
-                    <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-primary" />
-                  )}
-                </button>
-              ))}
+                )
+              })}
             </div>
           )}
         </ScrollArea>

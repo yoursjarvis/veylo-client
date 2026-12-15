@@ -1,8 +1,6 @@
+import { ArrowLeft } from "lucide-react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { ArrowLeft01Icon } from "@hugeicons/core-free-icons"
-
 export default function NotFound() {
   return (
     <div className="flex h-screen w-full flex-col items-center justify-center bg-background px-4 text-foreground">
@@ -20,7 +18,7 @@ export default function NotFound() {
         <div className="w-full pt-2">
           <Link href="/" className="w-full">
             <Button className="w-full gap-2 font-semibold">
-              <HugeiconsIcon icon={ArrowLeft01Icon} className="h-4 w-4" />
+              <ArrowLeft className="h-4 w-4" />
               Go Back Home
             </Button>
           </Link>

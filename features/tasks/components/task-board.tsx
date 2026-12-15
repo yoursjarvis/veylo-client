@@ -1,5 +1,21 @@
 "use client"
 
+import {
+  ArrowRight,
+  ArrowUpCircle,
+  Bug,
+  Check,
+  CheckSquare,
+  ChevronDown,
+  ChevronUp,
+  Clock,
+  Equal,
+  MessageSquare,
+  Paperclip,
+  Plus,
+  Sparkles,
+  SquarePen,
+} from "lucide-react"
 import { format } from "date-fns"
 import Image from "next/image"
 import React, { useEffect, useMemo, useRef, useState } from "react"
@@ -47,25 +63,6 @@ import {
 } from "@dnd-kit/sortable"
 import { CSS } from "@dnd-kit/utilities"
 import { motion } from "framer-motion"
-import {
-  Add01Icon,
-  ArrowDown01Icon,
-  ArrowRight01Icon,
-  ArrowUp01Icon,
-  AttachmentSquareIcon,
-  Bug01Icon,
-  CheckIcon,
-  CheckmarkSquare03Icon,
-  ChevronDownIcon,
-  Clock05Icon,
-  CircleArrowUp01Icon,
-  Edit03Icon,
-  EqualSignIcon,
-  Message01Icon,
-  SparklesIcon,
-} from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
-
 interface Task {
   id: string
   taskKey?: string
@@ -130,24 +127,22 @@ const getTypeIcon = (type: string) => {
   switch (type) {
     case "bug":
       return (
-        <HugeiconsIcon icon={Bug01Icon} className="h-4 w-4 text-destructive" />
+        <Bug className="h-4 w-4 text-destructive" />
       )
     case "feature":
       return (
-        <HugeiconsIcon icon={SparklesIcon} className="h-4 w-4 text-primary" />
+        <Sparkles className="h-4 w-4 text-primary" />
       )
     case "task":
       return (
-        <HugeiconsIcon
-          icon={CheckmarkSquare03Icon}
+        <CheckSquare
           strokeWidth={2}
           className="h-4 w-4 text-info"
         />
       )
     default:
       return (
-        <HugeiconsIcon
-          icon={ArrowRight01Icon}
+        <ArrowRight
           strokeWidth={2}
           className="h-4 w-4 text-muted-foreground"
         />
@@ -202,7 +197,7 @@ function SubtaskItem({
             : "border-muted-foreground/30 bg-background text-transparent hover:border-success/50 hover:text-success/30"
         )}
       >
-        <HugeiconsIcon icon={CheckIcon} size={10} strokeWidth={3.5} />
+        <Check size={10} strokeWidth={3.5} />
       </button>
       <span
         className={cn(
@@ -218,7 +213,7 @@ function SubtaskItem({
       <div className="flex shrink-0 items-center gap-3">
         {subtask.dueDate && (
           <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-            <HugeiconsIcon icon={Clock05Icon} className="h-4 w-4" />
+            <Clock className="h-4 w-4" />
             <span>{format(new Date(subtask.dueDate), "MMM d")}</span>
           </div>
         )}
@@ -356,8 +351,7 @@ function TaskCard({
           aria-label={`Edit task ${task.title}`}
           className="absolute top-3 right-3 z-10 h-7 w-7 bg-background/80 opacity-0 backdrop-blur-sm transition-opacity duration-200 group-hover:opacity-100 hover:bg-muted"
         >
-          <HugeiconsIcon
-            icon={Edit03Icon}
+          <SquarePen
             size={14}
             className="text-muted-foreground"
           />
@@ -421,7 +415,7 @@ function TaskCard({
                 : "border-muted-foreground/30 bg-background text-transparent hover:border-success/50 hover:text-success/30"
             )}
           >
-            <HugeiconsIcon icon={CheckIcon} size={10} strokeWidth={3.5} />
+            <Check size={10} strokeWidth={3.5} />
           </button>
 
           {isEditing ? (
@@ -459,8 +453,7 @@ function TaskCard({
 
         {task.dueDate && (
           <div className="flex items-center gap-1.5 text-xs font-medium text-foreground">
-            <HugeiconsIcon
-              icon={Clock05Icon}
+            <Clock
               className="h-3.5 w-3.5 text-muted-foreground"
               strokeWidth={1.5}
             />
@@ -597,8 +590,7 @@ function TaskCard({
           <div className="flex items-center gap-3 text-muted-foreground">
             {task.commentCount !== undefined && task.commentCount > 0 && (
               <div className="flex items-center gap-1.5 text-xs font-medium transition-colors hover:text-foreground">
-                <HugeiconsIcon
-                  icon={Message01Icon}
+                <MessageSquare
                   size={14}
                   className="text-muted-foreground/70"
                 />
@@ -608,8 +600,7 @@ function TaskCard({
 
             {task.attachmentCount !== undefined && task.attachmentCount > 0 && (
               <div className="flex items-center gap-1.5 text-xs font-medium transition-colors hover:text-foreground">
-                <HugeiconsIcon
-                  icon={AttachmentSquareIcon}
+                <Paperclip
                   size={14}
                   className="text-muted-foreground/70"
                 />
@@ -630,8 +621,7 @@ function TaskCard({
                   setIsSubtasksExpanded(!isSubtasksExpanded)
                 }}
               >
-                <HugeiconsIcon
-                  icon={CheckmarkSquare03Icon}
+                <CheckSquare
                   size={14}
                   className={
                     isSubtasksExpanded
@@ -640,8 +630,7 @@ function TaskCard({
                   }
                 />
                 <span>{subtaskDisplay}</span>
-                <HugeiconsIcon
-                  icon={ChevronDownIcon}
+                <ChevronDown
                   size={14}
                   strokeWidth={3}
                   className={cn(
@@ -836,7 +825,7 @@ function BoardColumn({
           aria-label={`Quick add task to ${status.name}`}
           className="h-7 w-7 text-muted-foreground hover:bg-muted hover:text-foreground"
         >
-          <HugeiconsIcon icon={Add01Icon} size={16} />
+          <Plus size={16} />
         </Button>
       </div>
 
@@ -1159,7 +1148,7 @@ export function TaskBoard({
               onClick={() => setIsAddingStatus(true)}
               className="flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-dashed border-border/60 text-muted-foreground transition-colors hover:bg-secondary/30 hover:text-foreground"
             >
-              <HugeiconsIcon icon={Add01Icon} size={18} />
+              <Plus size={18} />
               <span className="text-sm font-medium">Add Column</span>
             </Button>
           )}

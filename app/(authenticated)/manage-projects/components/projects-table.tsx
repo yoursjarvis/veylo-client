@@ -1,3 +1,15 @@
+import {
+  ArrowDownNarrowWide,
+  ArrowUpDown,
+  ArrowUpNarrowWide,
+  FileCheck2,
+  MoreHorizontal,
+  Pencil,
+  Play,
+  RefreshCw,
+  Trash2,
+  UserPlus,
+} from "lucide-react"
 import { axiosInstance } from "@/lib/axios"
 import { formatDateTime } from "@/lib/datetime-formatter"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
@@ -42,20 +54,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-import {
-  Delete02Icon,
-  DocumentValidationIcon,
-  Edit02Icon,
-  MoreHorizontalCircle01Icon,
-  PlayIcon,
-  Refresh04Icon,
-  SortByDownIcon,
-  SortByUpIcon,
-  Sorting05Icon,
-  UserAdd01Icon,
-} from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
-
 import { Project, STATUS_OPTIONS } from "../types"
 import { ProjectIcon } from "@/components/shared/project-icon"
 
@@ -227,16 +225,14 @@ export function ProjectsTable({
               Project Title
               {isSorted ? (
                 sortOrder === "asc" ? (
-                  <HugeiconsIcon icon={SortByUpIcon} className="h-3.5 w-3.5" />
+                  <ArrowUpNarrowWide className="h-3.5 w-3.5" />
                 ) : (
-                  <HugeiconsIcon
-                    icon={SortByDownIcon}
+                  <ArrowDownNarrowWide
                     className="h-3.5 w-3.5"
                   />
                 )
               ) : (
-                <HugeiconsIcon
-                  icon={Sorting05Icon}
+                <ArrowUpDown
                   className="h-3.5 w-3.5 text-muted-foreground/30"
                 />
               )}
@@ -399,8 +395,7 @@ export function ProjectsTable({
                 <DropdownMenuTrigger
                   render={
                     <Button variant="ghost" size="icon" className="h-12 w-12">
-                      <HugeiconsIcon
-                        icon={MoreHorizontalCircle01Icon}
+                      <MoreHorizontal
                         className="h-8 w-8 text-2xl"
                         size={18}
                       />
@@ -418,8 +413,7 @@ export function ProjectsTable({
                           disabled={restoreProjectMutation.isPending}
                           className="text-xs font-medium text-green-600 hover:bg-green-800!"
                         >
-                          <HugeiconsIcon
-                            icon={Refresh04Icon}
+                          <RefreshCw
                             className="mr-2 h-3.5 w-3.5"
                           />
                           Restore
@@ -433,8 +427,7 @@ export function ProjectsTable({
                           disabled={forceDeleteProjectMutation.isPending}
                           className="text-xs font-medium text-destructive focus:text-destructive"
                         >
-                          <HugeiconsIcon
-                            icon={Delete02Icon}
+                          <Trash2
                             className="mr-2 h-3.5 w-3.5"
                           />
                           Force Delete
@@ -451,8 +444,7 @@ export function ProjectsTable({
                             disabled={updateProjectMutation.isPending}
                             className="text-xs font-medium text-primary"
                           >
-                            <HugeiconsIcon
-                              icon={PlayIcon}
+                            <Play
                               className="mr-2 h-3.5 w-3.5"
                               strokeWidth={2}
                             />
@@ -463,8 +455,7 @@ export function ProjectsTable({
                         onClick={() => onMembersClick(project)}
                         className="text-xs font-medium"
                       >
-                        <HugeiconsIcon
-                          icon={UserAdd01Icon}
+                        <UserPlus
                           strokeWidth={2}
                           className="mr-2 h-3.5 w-3.5"
                         />
@@ -474,8 +465,7 @@ export function ProjectsTable({
                         onClick={() => onEditClick(project)}
                         className="text-xs font-medium"
                       >
-                        <HugeiconsIcon
-                          icon={Edit02Icon}
+                        <Pencil
                           strokeWidth={2}
                           className="mr-2 h-3.5 w-3.5"
                         />
@@ -486,8 +476,7 @@ export function ProjectsTable({
                           onClick={() => onDeleteClick(project)}
                           className="text-xs font-medium text-destructive focus:text-destructive"
                         >
-                          <HugeiconsIcon
-                            icon={Delete02Icon}
+                          <Trash2
                             strokeWidth={2}
                             className="mr-2 h-3.5 w-3.5"
                           />
@@ -544,8 +533,7 @@ export function ProjectsTable({
       <Card className="overflow-hidden border border-border/50 pt-0 shadow-xs">
         {projects.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-20 text-center">
-            <HugeiconsIcon
-              icon={DocumentValidationIcon}
+            <FileCheck2
               className="mb-4 h-12 w-12 text-muted-foreground"
             />
             <h3 className="text-lg font-semibold text-foreground">

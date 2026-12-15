@@ -1,5 +1,14 @@
 "use client"
 
+import {
+  AlertOctagon,
+  BarChartBig,
+  CheckCircle,
+  Clock,
+  FileText,
+  ListTodo,
+  Users,
+} from "lucide-react"
 import { IconStack } from "@/components/reui/icon-stack"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import {
@@ -17,17 +26,6 @@ import {
   EmptyTitle,
 } from "@/components/ui/empty"
 import { Status, StatusIndicator, StatusLabel } from "@/components/ui/status"
-import {
-  AlertDiamondIcon,
-  AnalysisTextLinkIcon,
-  ChartBarBigIcon,
-  CheckmarkCircle01Icon,
-  Clock03Icon,
-  TaskDaily01Icon,
-  TeamWorkIcon,
-  UserGroupIcon,
-} from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 import { format } from "date-fns"
 import {
   Area,
@@ -358,7 +356,7 @@ export function TaskReports({
               </span>
             </div>
             <Status variant="default" className="rounded-xl p-2.5">
-              <HugeiconsIcon icon={TaskDaily01Icon} className="h-5 w-5" />
+              <ListTodo className="h-5 w-5" />
             </Status>
           </CardContent>
         </Card>
@@ -375,7 +373,7 @@ export function TaskReports({
               </span>
             </div>
             <Status variant="success" className="rounded-xl p-2.5">
-              <HugeiconsIcon icon={CheckmarkCircle01Icon} className="h-5 w-5" />
+              <CheckCircle className="h-5 w-5" />
             </Status>
           </CardContent>
         </Card>
@@ -392,7 +390,7 @@ export function TaskReports({
               </span>
             </div>
             <Status variant="info" className="rounded-xl p-2.5">
-              <HugeiconsIcon icon={Clock03Icon} className="h-5 w-5" />
+              <Clock className="h-5 w-5" />
             </Status>
           </CardContent>
         </Card>
@@ -409,7 +407,7 @@ export function TaskReports({
               </span>
             </div>
             <Status variant="destructive" className="rounded-xl p-2.5">
-              <HugeiconsIcon icon={AlertDiamondIcon} className="h-5 w-5" />
+              <AlertOctagon className="h-5 w-5" />
             </Status>
           </CardContent>
         </Card>
@@ -426,7 +424,7 @@ export function TaskReports({
               </span>
             </div>
             <Status variant="warning" className="rounded-xl p-2.5">
-              <HugeiconsIcon icon={UserGroupIcon} className="h-5 w-5" />
+              <Users className="h-5 w-5" />
             </Status>
           </CardContent>
         </Card>
@@ -439,8 +437,7 @@ export function TaskReports({
           {/* Tasks by Completion Status (Donut Chart) */}
           <Card>
             <CardHeader className="flex flex-row items-center gap-2 border-b p-4">
-              <HugeiconsIcon
-                icon={CheckmarkCircle01Icon}
+              <CheckCircle
                 className="h-4.5 w-4.5 text-muted-foreground"
               />
               <CardTitle className="text-xs font-bold tracking-wider uppercase">
@@ -457,8 +454,7 @@ export function TaskReports({
                           aria-hidden="true"
                           className="h-24 w-22 text-primary"
                         >
-                          <HugeiconsIcon
-                            icon={CheckmarkCircle01Icon}
+                          <CheckCircle
                             className="mx-auto mb-2 h-8 w-8 text-muted-foreground"
                           />
                         </IconStack>
@@ -517,8 +513,7 @@ export function TaskReports({
           {/* Task Completion Over Time (Area Chart) */}
           <Card>
             <CardHeader className="flex flex-row items-center gap-2 border-b p-4">
-              <HugeiconsIcon
-                icon={AnalysisTextLinkIcon}
+              <FileText
                 className="h-4.5 w-4.5 text-muted-foreground"
               />
               <CardTitle className="text-xs font-bold tracking-wider uppercase">
@@ -535,8 +530,7 @@ export function TaskReports({
                           aria-hidden="true"
                           className="h-24 w-22 text-primary"
                         >
-                          <HugeiconsIcon
-                            icon={AnalysisTextLinkIcon}
+                          <FileText
                             className="mx-auto mb-2 h-8 w-8 text-muted-foreground"
                           />
                         </IconStack>
@@ -638,8 +632,7 @@ export function TaskReports({
           {/* Team Workload Distribution (Pie Chart) */}
           <Card>
             <CardHeader className="flex flex-row items-center gap-2 border-b p-4">
-              <HugeiconsIcon
-                icon={TeamWorkIcon}
+              <Users
                 className="h-4.5 w-4.5 text-muted-foreground"
               />
               <CardTitle className="text-xs font-bold tracking-wider uppercase">
@@ -656,8 +649,7 @@ export function TaskReports({
                           aria-hidden="true"
                           className="h-24 w-22 text-primary"
                         >
-                          <HugeiconsIcon
-                            icon={TeamWorkIcon}
+                          <Users
                             className="mx-auto mb-2 h-8 w-8 text-muted-foreground"
                           />
                         </IconStack>
@@ -705,8 +697,7 @@ export function TaskReports({
           {/* Incomplete Tasks by Section (Bar Chart) */}
           <Card>
             <CardHeader className="flex flex-row items-center gap-2 border-b p-4">
-              <HugeiconsIcon
-                icon={ChartBarBigIcon}
+              <BarChartBig
                 className="h-4.5 w-4.5 text-muted-foreground"
               />
               <CardTitle className="text-xs font-bold tracking-wider uppercase">
@@ -723,8 +714,7 @@ export function TaskReports({
                           aria-hidden="true"
                           className="h-24 w-22 text-primary"
                         >
-                          <HugeiconsIcon
-                            icon={ChartBarBigIcon}
+                          <BarChartBig
                             className="mx-auto mb-2 h-8 w-8 text-muted-foreground"
                           />
                         </IconStack>
@@ -772,8 +762,7 @@ export function TaskReports({
             <>
               <Card>
                 <CardHeader className="flex flex-row items-center gap-2 border-b p-4">
-                  <HugeiconsIcon
-                    icon={ChartBarBigIcon}
+                  <BarChartBig
                     className="h-4.5 w-4.5 text-muted-foreground"
                   />
                   <CardTitle className="text-xs font-bold tracking-wider uppercase">
@@ -837,8 +826,7 @@ export function TaskReports({
               {/* Sprint Burndown Chart (Scrum only) */}
               <Card>
                 <CardHeader className="flex flex-row items-center gap-2 border-b p-4">
-                  <HugeiconsIcon
-                    icon={AnalysisTextLinkIcon}
+                  <FileText
                     className="h-4.5 w-4.5 text-muted-foreground"
                   />
                   <CardTitle className="text-xs font-bold tracking-wider uppercase">
@@ -984,8 +972,7 @@ export function TaskReports({
           {/* Incomplete Tasks by Assignee (Bar Chart) */}
           <Card>
             <CardHeader className="flex flex-row items-center gap-2 border-b p-4">
-              <HugeiconsIcon
-                icon={UserGroupIcon}
+              <Users
                 className="h-4.5 w-4.5 text-muted-foreground"
               />
               <CardTitle className="text-xs font-bold tracking-wider uppercase">
@@ -1002,8 +989,7 @@ export function TaskReports({
                           aria-hidden="true"
                           className="h-24 w-22 text-primary"
                         >
-                          <HugeiconsIcon
-                            icon={UserGroupIcon}
+                          <Users
                             className="mx-auto mb-2 h-8 w-8 text-muted-foreground"
                           />
                         </IconStack>

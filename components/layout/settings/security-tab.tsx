@@ -1,5 +1,15 @@
 "use client"
 
+import {
+  Fingerprint,
+  KeyRound,
+  Laptop,
+  Monitor,
+  Shield,
+  Smartphone,
+  Tablet,
+  Trash2,
+} from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -30,17 +40,6 @@ import { authClient } from "@/lib/auth-client"
 import { axiosInstance } from "@/lib/axios"
 import { useForm } from "@tanstack/react-form"
 import { cn } from "@/lib/utils"
-import {
-  Delete02Icon,
-  FingerPrintIcon,
-  SecurityPasswordIcon,
-  Shield01Icon,
-  SmartPhone01Icon,
-  ComputerIcon,
-  TabletIcon,
-  LaptopIcon,
-} from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 import { useQueryClient } from "@tanstack/react-query"
 import { useCallback, useEffect, useState } from "react"
 import { toast } from "sonner"
@@ -412,7 +411,7 @@ export function SecurityTab() {
             <div className="flex items-center justify-between">
               <div className="space-y-1">
                 <CardTitle className="flex items-center gap-2 text-base">
-                  <HugeiconsIcon icon={Shield01Icon} size={18} />
+                  <Shield size={18} />
                   Two-Factor Authentication
                 </CardTitle>
                 <CardDescription>
@@ -427,7 +426,7 @@ export function SecurityTab() {
           <CardContent className="space-y-4">
             <div className="flex items-start gap-4 rounded-lg border bg-muted/50 p-4">
               <div className="rounded-full bg-primary/10 p-2 text-primary">
-                <HugeiconsIcon icon={SmartPhone01Icon} size={20} />
+                <Smartphone size={20} />
               </div>
               <div className="space-y-1">
                 <p className="text-sm font-medium">Authenticator App</p>
@@ -467,7 +466,7 @@ export function SecurityTab() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
-                <HugeiconsIcon icon={SecurityPasswordIcon} size={18} />
+                <KeyRound size={18} />
                 Change Password
               </CardTitle>
               <CardDescription>
@@ -635,7 +634,7 @@ export function SecurityTab() {
             <div className="flex items-center justify-between">
               <div className="space-y-1">
                 <CardTitle className="flex items-center gap-2 text-base">
-                  <HugeiconsIcon icon={FingerPrintIcon} size={18} />
+                  <Fingerprint size={18} />
                   Active Sessions
                 </CardTitle>
                 <CardDescription>
@@ -689,12 +688,12 @@ export function SecurityTab() {
                       os.includes("mac") || userAgent.includes("macintosh")
 
                     const DeviceIcon = isMobile
-                      ? SmartPhone01Icon
+                      ? Smartphone
                       : isTablet
-                        ? TabletIcon
+                        ? Tablet
                         : isMac
-                          ? LaptopIcon
-                          : ComputerIcon
+                          ? Laptop
+                          : Monitor
 
                     return (
                       <div
@@ -703,8 +702,7 @@ export function SecurityTab() {
                       >
                         <div className="flex items-start gap-4">
                           <div className="mt-0.5 rounded-lg border bg-background p-2.5 shadow-sm">
-                            <HugeiconsIcon
-                              icon={DeviceIcon}
+                            <DeviceIcon
                               size={20}
                               className="text-foreground/80"
                             />
@@ -761,7 +759,7 @@ export function SecurityTab() {
                             className="-mr-1 text-muted-foreground transition-colors hover:text-destructive"
                             onClick={() => handleRevokeSession(session.token)}
                           >
-                            <HugeiconsIcon icon={Delete02Icon} size={16} />
+                            <Trash2 size={16} />
                           </Button>
                         )}
                       </div>
@@ -1006,7 +1004,7 @@ export function SecurityTab() {
               className="w-full"
               onClick={downloadBackupCodes}
             >
-              <HugeiconsIcon icon={Shield01Icon} size={16} className="mr-2" />
+              <Shield size={16} className="mr-2" />
               Download as .txt
             </Button>
             <Button

@@ -1,3 +1,4 @@
+import { Search, Users } from "lucide-react"
 import { axiosInstance } from "@/lib/axios"
 import { useMutation, useQuery } from "@tanstack/react-query"
 import Image from "next/image"
@@ -15,8 +16,6 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
-import { Search02Icon, UserMultipleIcon } from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 import { Project, ProjectMember, WorkspaceMember } from "../types"
 
 interface AssignMembersDialogProps {
@@ -106,8 +105,7 @@ export function AssignMembersDialog({
       <DialogContent className="border border-border/50 bg-card p-6 text-foreground shadow-lg sm:max-w-150">
         <DialogHeader className="space-y-1.5 border-b border-border/50 pb-4">
           <DialogTitle className="flex items-center gap-2 text-lg font-bold tracking-tight text-foreground">
-            <HugeiconsIcon
-              icon={UserMultipleIcon}
+            <Users
               className="h-5 w-5 animate-pulse text-primary"
             />
             Assign Members
@@ -130,8 +128,7 @@ export function AssignMembersDialog({
 
         <div className="space-y-4 py-4">
           <div className="relative">
-            <HugeiconsIcon
-              icon={Search02Icon}
+            <Search
               className="absolute top-2.5 left-2.5 h-4 w-4 text-muted-foreground"
             />
             <Input

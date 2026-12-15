@@ -1,5 +1,7 @@
+import { GoogleIcon, GithubIcon } from "./auth"
 "use client"
 
+import { AtSign, KeySquare } from "lucide-react"
 import { useEffect, useState } from "react"
 
 import { Button } from "@/components/ui/button"
@@ -10,13 +12,6 @@ import {
 } from "@/components/ui/input-group"
 import { AuthDivider } from "@/features/auth/components/auth-divider"
 import { authClient } from "@/lib/auth-client"
-import {
-  AtSignIcon,
-  Github,
-  GoogleIcon,
-  SquareLockPasswordIcon,
-} from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { toast } from "sonner"
@@ -113,7 +108,7 @@ export function LoginForm({ callbackUrl, error }: LoginFormProps) {
             onClick={() => handleSocialLogin("google")}
           >
             <div className="flex flex-1 items-center justify-start">
-              <HugeiconsIcon icon={GoogleIcon} />
+              <GoogleIcon />
             </div>
             <span className="font-medium whitespace-nowrap">
               Continue with Google
@@ -133,7 +128,7 @@ export function LoginForm({ callbackUrl, error }: LoginFormProps) {
             onClick={() => handleSocialLogin("github")}
           >
             <div className="flex flex-1 items-center justify-start">
-              <HugeiconsIcon icon={Github} />
+              <GithubIcon />
             </div>
             <span className="font-medium whitespace-nowrap">
               Continue with GitHub
@@ -171,7 +166,7 @@ export function LoginForm({ callbackUrl, error }: LoginFormProps) {
                     autoComplete="email"
                   />
                   <InputGroupAddon align="inline-start">
-                    <HugeiconsIcon icon={AtSignIcon} />
+                    <AtSign />
                   </InputGroupAddon>
                 </InputGroup>
                 <FieldError errors={toFieldErrors(field.state.meta.errors)} />
@@ -195,7 +190,7 @@ export function LoginForm({ callbackUrl, error }: LoginFormProps) {
                       autoComplete="current-password"
                     />
                     <InputGroupAddon align="inline-start">
-                      <HugeiconsIcon icon={SquareLockPasswordIcon} />
+                      <KeySquare />
                     </InputGroupAddon>
                   </InputGroup>
                   <div className="flex justify-end">

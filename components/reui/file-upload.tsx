@@ -1,5 +1,18 @@
 "use client"
 
+import {
+  AlertCircle,
+  Eye,
+  FileArchive,
+  FileCheck2,
+  FileSpreadsheet,
+  Headset,
+  Image as ImageIcon,
+  RefreshCw,
+  Upload,
+  Video,
+  X,
+} from "lucide-react"
 import { useEffect, useState } from "react"
 import Image from "next/image"
 import {
@@ -19,20 +32,6 @@ import { Badge } from "@/components/reui/badge"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
-import { HugeiconsIcon } from "@hugeicons/react"
-import {
-  AlertCircleIcon,
-  FileArchiveIcon,
-  FileSpreadsheetIcon,
-  DocumentValidationIcon,
-  HeadsetIcon,
-  Image03Icon,
-  Refresh03Icon,
-  Upload05Icon,
-  Video01Icon,
-  Cancel01Icon,
-  EyeIcon,
-} from "@hugeicons/core-free-icons"
 import {
   Dialog,
   DialogContent,
@@ -286,20 +285,20 @@ export function Pattern({
   const getFileIcon = (file: File | FileMetadata) => {
     const type = file instanceof File ? file.type : file.type
     if (type.startsWith("image/"))
-      return <HugeiconsIcon icon={Image03Icon} className="size-4" />
+      return <ImageIcon className="size-4" />
     if (type.startsWith("video/"))
-      return <HugeiconsIcon icon={Video01Icon} className="size-4" />
+      return <Video className="size-4" />
     if (type.startsWith("audio/"))
-      return <HugeiconsIcon icon={HeadsetIcon} className="size-4" />
+      return <Headset className="size-4" />
     if (type.includes("pdf"))
-      return <HugeiconsIcon icon={DocumentValidationIcon} className="size-4" />
+      return <FileCheck2 className="size-4" />
     if (type.includes("word") || type.includes("doc"))
-      return <HugeiconsIcon icon={DocumentValidationIcon} className="size-4" />
+      return <FileCheck2 className="size-4" />
     if (type.includes("excel") || type.includes("sheet"))
-      return <HugeiconsIcon icon={FileSpreadsheetIcon} className="size-4" />
+      return <FileSpreadsheet className="size-4" />
     if (type.includes("zip") || type.includes("rar"))
-      return <HugeiconsIcon icon={FileArchiveIcon} className="size-4" />
-    return <HugeiconsIcon icon={DocumentValidationIcon} className="size-4" />
+      return <FileArchive className="size-4" />
+    return <FileCheck2 className="size-4" />
   }
 
   const completedCount = uploadFiles.filter(
@@ -334,8 +333,7 @@ export function Pattern({
               isDragging ? "bg-primary/10" : "bg-muted"
             )}
           >
-            <HugeiconsIcon
-              icon={Upload05Icon}
+            <Upload
               className={cn(
                 "h-6",
                 isDragging ? "text-primary" : "text-muted-foreground"
@@ -354,7 +352,7 @@ export function Pattern({
           </div>
 
           <Button onClick={openFileDialog}>
-            <HugeiconsIcon icon={Upload05Icon} className="h-4 w-4" />
+            <Upload className="h-4 w-4" />
             Select files
           </Button>
         </div>
@@ -439,7 +437,7 @@ export function Pattern({
                           size="icon"
                           className="size-6 text-muted-foreground hover:bg-transparent hover:opacity-100"
                         >
-                          <HugeiconsIcon icon={EyeIcon} className="size-4" />
+                          <Eye className="size-4" />
                         </Button>
                       )}
                       {/* Remove Button */}
@@ -449,7 +447,7 @@ export function Pattern({
                         size="icon"
                         className="size-6 text-muted-foreground hover:bg-transparent hover:opacity-100"
                       >
-                        <HugeiconsIcon icon={Cancel01Icon} className="size-4" />
+                        <X className="size-4" />
                       </Button>
                     </div>
                   </div>
@@ -464,8 +462,7 @@ export function Pattern({
                   {/* Error Message */}
                   {fileItem.status === "error" && fileItem.error && (
                     <Alert variant="destructive" className="mt-2 px-2 py-1">
-                      <HugeiconsIcon
-                        icon={AlertCircleIcon}
+                      <AlertCircle
                         className="size-4"
                       />
                       <AlertTitle className="text-xs">
@@ -478,8 +475,7 @@ export function Pattern({
                           size="icon"
                           className="size-6 text-muted-foreground hover:bg-transparent hover:opacity-100"
                         >
-                          <HugeiconsIcon
-                            icon={Refresh03Icon}
+                          <RefreshCw
                             className="size-3.5"
                           />
                         </Button>
@@ -496,7 +492,7 @@ export function Pattern({
       {/* Error Messages */}
       {errors.length > 0 && (
         <Alert variant="destructive" className="mt-5">
-          <HugeiconsIcon icon={AlertCircleIcon} />
+          <AlertCircle />
           <AlertTitle>File upload error(s)</AlertTitle>
           <AlertDescription>
             {errors.map((error, index) => (

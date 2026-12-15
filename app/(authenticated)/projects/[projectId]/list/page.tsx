@@ -13,8 +13,6 @@ import Link from "next/link"
 import { cn } from "@/lib/utils"
 import { TaskList } from "@/features/tasks/components/task-list"
 import { useProjectTasks } from "@/features/tasks/hooks/use-tasks"
-import { Cancel01Icon } from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 import {
   ArrowUpDown,
   Calendar,
@@ -23,6 +21,7 @@ import {
   Layers,
   List,
   Search,
+  X,
 } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { useMemo, useState } from "react"
@@ -215,7 +214,7 @@ export default function ListPage() {
                 aria-label="Clear search"
                 size="sm"
               >
-                <HugeiconsIcon icon={Cancel01Icon} className="h-3 w-3" />
+                <X className="h-3 w-3" />
               </Button>
             )}
           </div>

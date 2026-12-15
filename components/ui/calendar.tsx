@@ -1,5 +1,6 @@
 "use client"
 
+import { ArrowDown, ArrowLeft, ArrowRight } from "lucide-react"
 import * as React from "react"
 import {
   DayPicker,
@@ -10,13 +11,6 @@ import {
 
 import { cn } from "@/lib/utils"
 import { Button, buttonVariants } from "@/components/ui/button"
-import { HugeiconsIcon } from "@hugeicons/react"
-import {
-  ArrowLeftIcon,
-  ArrowRightIcon,
-  ArrowDownIcon,
-} from "@hugeicons/core-free-icons"
-
 function Calendar({
   className,
   classNames,
@@ -152,8 +146,7 @@ function Calendar({
         Chevron: ({ className, orientation, ...props }) => {
           if (orientation === "left") {
             return (
-              <HugeiconsIcon
-                icon={ArrowLeftIcon}
+              <ArrowLeft
                 strokeWidth={2}
                 className={cn("size-4", className)}
                 {...props}
@@ -163,8 +156,7 @@ function Calendar({
 
           if (orientation === "right") {
             return (
-              <HugeiconsIcon
-                icon={ArrowRightIcon}
+              <ArrowRight
                 strokeWidth={2}
                 className={cn("size-4", className)}
                 {...props}
@@ -173,8 +165,7 @@ function Calendar({
           }
 
           return (
-            <HugeiconsIcon
-              icon={ArrowDownIcon}
+            <ArrowDown
               strokeWidth={2}
               className={cn("size-4", className)}
               {...props}

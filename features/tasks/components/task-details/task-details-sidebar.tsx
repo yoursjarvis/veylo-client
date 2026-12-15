@@ -1,5 +1,12 @@
 "use client"
 
+import {
+  Calendar as CalendarIcon,
+  Clock,
+  Play,
+  Plus,
+  Square,
+} from "lucide-react"
 import React from "react"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
@@ -20,14 +27,6 @@ import {
 import { RichTextEditor } from "@/components/shared/rich-text-editor"
 import { ComboboxSelect } from "@/components/ui/combobox-select"
 import { Calendar } from "@/components/ui/calendar"
-import { HugeiconsIcon } from "@hugeicons/react"
-import {
-  Add01Icon,
-  Calendar01Icon,
-  Clock01Icon,
-  PlayIcon,
-  StopIcon,
-} from "@hugeicons/core-free-icons"
 import {
   Task,
   TaskStatus,
@@ -252,8 +251,7 @@ export function TaskDetailsSidebar({
       value: "",
       label: "Unassigned",
       icon: (
-        <HugeiconsIcon
-          icon={Add01Icon}
+        <Plus
           size={12}
           className="text-muted-foreground"
         />
@@ -546,9 +544,8 @@ export function TaskDetailsSidebar({
                     />
                   }
                 >
-                  <HugeiconsIcon
+                  <CalendarIcon
                     className="mr-1.5 h-3.5 w-3.5 text-muted-foreground"
-                    icon={Calendar01Icon}
                   />
                   {task.dueDate
                     ? format(new Date(task.dueDate), "MMM d, yyyy")
@@ -602,8 +599,7 @@ export function TaskDetailsSidebar({
               <div className="mt-2 rounded-md border border-border/50 bg-muted/50 p-2">
                 <div className="mb-2 flex items-center justify-between">
                   <div className="flex items-center gap-1.5 text-xs font-medium">
-                    <HugeiconsIcon
-                      icon={Clock01Icon}
+                    <Clock
                       size={14}
                       className={
                         isTimerRunning
@@ -629,10 +625,11 @@ export function TaskDetailsSidebar({
                       className="h-6 w-6"
                       onClick={toggleTimer}
                     >
-                      <HugeiconsIcon
-                        icon={isTimerRunning ? StopIcon : PlayIcon}
-                        size={12}
-                      />
+                      {isTimerRunning ? (
+                        <Square className="h-3 w-3" />
+                      ) : (
+                        <Play className="h-3 w-3" />
+                      )}
                     </Button>
                     {timerSeconds > 0 &&
                       !isTimerRunning &&
@@ -667,7 +664,7 @@ export function TaskDetailsSidebar({
                   className="mt-1 flex h-7 w-full items-center justify-center gap-1 text-2xs font-medium"
                   onClick={() => setIsLogWorkOpen(true)}
                 >
-                  <HugeiconsIcon icon={Add01Icon} size={11} />
+                  <Plus size={11} />
                   Manual Log Work
                 </Button>
               )}
@@ -970,7 +967,7 @@ export function TaskDetailsSidebar({
                       />
                     }
                   >
-                    <HugeiconsIcon icon={Add01Icon} size={11} /> Add Label
+                    <Plus size={11} /> Add Label
                   </PopoverTrigger>
                   <PopoverContent className="w-48 p-1.5" align="start">
                     <div className="mb-1 border-b border-border/50 px-2 py-1 text-2xs font-bold text-muted-foreground uppercase">

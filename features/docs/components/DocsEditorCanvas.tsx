@@ -1,5 +1,24 @@
 "use client"
 
+import {
+  CheckSquare,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronUp,
+  Code,
+  GitMerge,
+  Heading1,
+  Heading2,
+  Heading3,
+  List,
+  ListOrdered,
+  MessageSquare,
+  Quote,
+  Split,
+  Table as TableLucideIcon,
+  Trash2,
+} from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Editor, Mark, mergeAttributes, Range } from "@tiptap/core"
 import { Collaboration } from "@tiptap/extension-collaboration"
@@ -56,59 +75,7 @@ import {
   SlashCommandListRef,
 } from "@/components/shared/slash-command-list"
 import { Button as TiptapButton } from "@/components/tiptap-ui-primitive/button"
-import {
-  CheckmarkSquare01Icon,
-  ChevronDownIcon,
-  ChevronLeftIcon,
-  ChevronRightIcon,
-  ChevronUpIcon,
-  CodeIcon,
-  Comment01Icon,
-  Delete02Icon,
-  Heading01Icon,
-  Heading02Icon,
-  Heading03Icon,
-  TableIcon as HugeiconsTableIcon,
-  LeftToRightListBulletIcon,
-  LeftToRightListNumberIcon,
-  PathfinderMergeIcon,
-  QuoteUpIcon,
-  SplitIcon,
-} from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
-
-const createHugeIcon = (
-  icon: React.ComponentProps<typeof HugeiconsIcon>["icon"]
-) => {
-  const IconWrapper = ({ className, ...props }: { className?: string }) => {
-    let size = 20
-    if (className?.includes("h-3")) size = 12
-    else if (className?.includes("h-4")) size = 16
-    else if (className?.includes("h-5")) size = 20
-    else if (className?.includes("h-6")) size = 24
-    return (
-      <HugeiconsIcon
-        icon={icon}
-        className={className}
-        size={size}
-        strokeWidth={2}
-        {...props}
-      />
-    )
-  }
-  IconWrapper.displayName = "IconWrapper"
-  return IconWrapper
-}
-
-const Heading1 = createHugeIcon(Heading01Icon)
-const Heading2 = createHugeIcon(Heading02Icon)
-const Heading3 = createHugeIcon(Heading03Icon)
-const List = createHugeIcon(LeftToRightListBulletIcon)
-const ListOrdered = createHugeIcon(LeftToRightListNumberIcon)
-const CheckSquare = createHugeIcon(CheckmarkSquare01Icon)
-const Quote = createHugeIcon(QuoteUpIcon)
-const Code = createHugeIcon(CodeIcon)
-const TableIcon = createHugeIcon(HugeiconsTableIcon)
+const TableIcon = TableLucideIcon
 
 // --- Tiptap Core Extensions from Simple Editor ---
 import { HorizontalRule } from "@/components/tiptap-node/horizontal-rule-node/horizontal-rule-node-extension"
@@ -687,7 +654,7 @@ export function DocsEditorCanvas({
             variant="ghost"
             className="h-8 w-8 p-0"
           >
-            <HugeiconsIcon icon={ChevronUpIcon} size={16} strokeWidth={2} />
+            <ChevronUp size={16} strokeWidth={2} />
           </TiptapButton>
           <TiptapButton
             type="button"
@@ -696,7 +663,7 @@ export function DocsEditorCanvas({
             variant="ghost"
             className="h-8 w-8 p-0"
           >
-            <HugeiconsIcon icon={ChevronDownIcon} size={16} strokeWidth={2} />
+            <ChevronDown size={16} strokeWidth={2} />
           </TiptapButton>
           <TiptapButton
             type="button"
@@ -705,7 +672,7 @@ export function DocsEditorCanvas({
             variant="ghost"
             className="h-8 w-8 p-0 text-destructive hover:text-destructive"
           >
-            <HugeiconsIcon icon={Delete02Icon} size={16} strokeWidth={2} />
+            <Trash2 size={16} strokeWidth={2} />
           </TiptapButton>
 
           <div className="mx-1 h-4 w-px bg-border" />
@@ -718,7 +685,7 @@ export function DocsEditorCanvas({
             variant="ghost"
             className="h-8 w-8 p-0"
           >
-            <HugeiconsIcon icon={ChevronLeftIcon} size={16} strokeWidth={2} />
+            <ChevronLeft size={16} strokeWidth={2} />
           </TiptapButton>
           <TiptapButton
             type="button"
@@ -727,7 +694,7 @@ export function DocsEditorCanvas({
             variant="ghost"
             className="h-8 w-8 p-0"
           >
-            <HugeiconsIcon icon={ChevronRightIcon} size={16} strokeWidth={2} />
+            <ChevronRight size={16} strokeWidth={2} />
           </TiptapButton>
           <TiptapButton
             type="button"
@@ -736,8 +703,7 @@ export function DocsEditorCanvas({
             variant="ghost"
             className="h-8 w-8 p-0 text-destructive hover:text-destructive"
           >
-            <HugeiconsIcon
-              icon={Delete02Icon}
+            <Trash2
               size={16}
               strokeWidth={2}
               className="rotate-90"
@@ -755,8 +721,7 @@ export function DocsEditorCanvas({
             variant="ghost"
             className="h-8 w-8 p-0"
           >
-            <HugeiconsIcon
-              icon={PathfinderMergeIcon}
+            <GitMerge
               size={16}
               strokeWidth={2}
             />
@@ -769,7 +734,7 @@ export function DocsEditorCanvas({
             variant="ghost"
             className="h-8 w-8 p-0"
           >
-            <HugeiconsIcon icon={SplitIcon} size={16} strokeWidth={2} />
+            <Split size={16} strokeWidth={2} />
           </TiptapButton>
 
           <div className="mx-1 h-4 w-px bg-border" />
@@ -782,7 +747,7 @@ export function DocsEditorCanvas({
             variant="ghost"
             className="h-8 w-8 p-0 text-destructive hover:text-destructive"
           >
-            <HugeiconsIcon icon={Delete02Icon} size={16} strokeWidth={2} />
+            <Trash2 size={16} strokeWidth={2} />
           </TiptapButton>
         </div>
       </BubbleMenu>
@@ -806,7 +771,7 @@ export function DocsEditorCanvas({
               variant="ghost"
               className="h-8 gap-1.5 px-2 text-xs font-semibold"
             >
-              <HugeiconsIcon icon={Comment01Icon} size={14} strokeWidth={2} />
+              <MessageSquare size={14} strokeWidth={2} />
               <span>Comment</span>
             </TiptapButton>
           </div>

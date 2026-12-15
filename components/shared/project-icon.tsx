@@ -1,9 +1,8 @@
 "use client"
 
+import { FolderOpen } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { getPresetIconEntry, parseIconValue } from "./icon-picker"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { FolderOpenIcon } from "@hugeicons/core-free-icons"
 import NextImage from "next/image"
 
 interface ProjectIconProps {
@@ -42,14 +41,11 @@ export function ProjectIcon({
         className={cn(base, size, className)}
         style={{ backgroundColor: parsed.bgColor }}
       >
-        {entry ? (
-          <HugeiconsIcon
-            icon={entry.icon as Parameters<typeof HugeiconsIcon>[0]["icon"]}
-            className={cn(iconSize, "text-white")}
-          />
-        ) : (
-          <HugeiconsIcon
-            icon={FolderOpenIcon}
+        {entry ? (() => {
+          const EntryIcon = entry.icon
+          return <EntryIcon className={cn(iconSize, "text-white")} />
+        })() : (
+          <FolderOpen
             className={cn(iconSize, "text-white")}
           />
         )}
@@ -88,8 +84,7 @@ export function ProjectIcon({
   // Fallback
   return (
     <div className={cn(base, size, "bg-muted", className)}>
-      <HugeiconsIcon
-        icon={FolderOpenIcon}
+      <FolderOpen
         className={cn(iconSize, "text-muted-foreground")}
       />
     </div>

@@ -1,5 +1,14 @@
 "use client"
 
+import {
+  ChevronDown,
+  FileCheck2,
+  Link2,
+  Pencil,
+  Plus,
+  Sparkles,
+  Trash2,
+} from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -11,16 +20,6 @@ import {
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { cn } from "@/lib/utils"
-import {
-  Add01Icon,
-  ArrowDown01Icon,
-  Delete02Icon,
-  DocumentValidationIcon,
-  Edit02Icon,
-  Link02Icon,
-  SparklesIcon,
-} from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 import { useForm } from "@tanstack/react-form"
 import { AnimatePresence, motion } from "framer-motion"
 import { useEffect, useState } from "react"
@@ -130,8 +129,7 @@ export function ProjectResources({ projectId }: ProjectResourcesProps) {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-xs font-bold tracking-wider uppercase">
-          <HugeiconsIcon
-            icon={SparklesIcon}
+          <Sparkles
             className="h-4.5 w-4.5 text-primary"
           />{" "}
           Key Resources
@@ -154,8 +152,7 @@ export function ProjectResources({ projectId }: ProjectResourcesProps) {
             >
               <div className="flex items-center justify-between border-b border-border pb-2">
                 <span className="flex items-center gap-2 text-sm font-bold text-foreground">
-                  <HugeiconsIcon
-                    icon={DocumentValidationIcon}
+                  <FileCheck2
                     className="h-4 w-4 text-muted-foreground"
                   />{" "}
                   Project Brief
@@ -166,7 +163,7 @@ export function ProjectResources({ projectId }: ProjectResourcesProps) {
                     size="sm"
                     onClick={() => setIsEditingBrief(true)}
                   >
-                    <HugeiconsIcon icon={Edit02Icon} />
+                    <Pencil />
                     Edit Brief
                   </Button>
                 ) : (
@@ -236,8 +233,7 @@ export function ProjectResources({ projectId }: ProjectResourcesProps) {
                     className="rounded-full bg-card shadow-sm hover:bg-muted"
                     onClick={() => setIsBriefOpen(!isBriefOpen)}
                   >
-                    <HugeiconsIcon
-                      icon={ArrowDown01Icon}
+                    <ChevronDown
                       strokeWidth={2}
                       aria-hidden="true"
                       className={cn(
@@ -257,8 +253,7 @@ export function ProjectResources({ projectId }: ProjectResourcesProps) {
         <div className="space-y-3">
           <div className="flex items-center justify-between">
             <span className="flex items-center gap-2 text-sm font-bold text-foreground">
-              <HugeiconsIcon
-                icon={Link02Icon}
+              <Link2
                 className="h-4 w-4 text-muted-foreground"
               />{" "}
               Reference Links
@@ -269,7 +264,7 @@ export function ProjectResources({ projectId }: ProjectResourcesProps) {
               onClick={() => setIsAddingLink(!isAddingLink)}
               className="h-7 text-2xs font-bold uppercase"
             >
-              <HugeiconsIcon icon={Add01Icon} className="mr-1 h-3 w-3" /> Add
+              <Plus className="mr-1 h-3 w-3" /> Add
               Link
             </Button>
           </div>
@@ -401,8 +396,7 @@ export function ProjectResources({ projectId }: ProjectResourcesProps) {
                   rel="noopener noreferrer"
                   className="flex items-center gap-2.5 truncate text-xs font-semibold text-primary hover:underline"
                 >
-                  <HugeiconsIcon
-                    icon={Link02Icon}
+                  <Link2
                     className="h-3.5 w-3.5 text-primary"
                   />
                   <span className="truncate text-sm">{link.name}</span>
@@ -411,7 +405,7 @@ export function ProjectResources({ projectId }: ProjectResourcesProps) {
                   onClick={() => handleDeleteLink(link.id)}
                   className="p-1 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 hover:text-destructive"
                 >
-                  <HugeiconsIcon icon={Delete02Icon} className="h-3.5 w-3.5" />
+                  <Trash2 className="h-3.5 w-3.5" />
                 </button>
               </div>
             ))}

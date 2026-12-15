@@ -1,5 +1,6 @@
 "use client"
 
+import { ChevronsUpDown, X } from "lucide-react"
 import {
   Command,
   CommandEmpty,
@@ -14,8 +15,6 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover"
 import { cn } from "@/lib/utils"
-import { Cancel01Icon, UnfoldMoreIcon } from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 import * as React from "react"
 
 export type SearchableSelectOption = {
@@ -79,8 +78,7 @@ export function SearchableSelect({
               {selectedOption ? selectedOption.label : placeholder}
             </span>
           </div>
-          <HugeiconsIcon
-            icon={UnfoldMoreIcon}
+          <ChevronsUpDown
             className="size-4 shrink-0 text-muted-foreground"
           />
         </PopoverTrigger>
@@ -120,8 +118,7 @@ export function SearchableSelect({
           aria-label="Clear selection"
           className="absolute top-1/2 right-7 z-10 -translate-y-1/2 rounded-sm bg-background p-0.5 opacity-50 transition-opacity hover:opacity-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 dark:bg-card"
         >
-          <HugeiconsIcon
-            icon={Cancel01Icon}
+          <X
             className="size-3.5 text-muted-foreground"
           />
         </button>

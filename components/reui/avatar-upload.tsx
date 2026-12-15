@@ -1,5 +1,6 @@
 "use client"
 
+import { AlertOctagon, UserCircle, X } from "lucide-react"
 import { Alert, AlertDescription, AlertTitle } from "@/components/reui/alert"
 import {
   formatBytes,
@@ -9,12 +10,6 @@ import {
 
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
-import {
-  AlertDiamondIcon,
-  Cancel01Icon,
-  UserCircleIcon,
-} from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 import Image from "next/image"
 
 interface AvatarUploadProps {
@@ -90,8 +85,7 @@ export function Pattern({
             />
           ) : (
             <div className="flex h-full w-full items-center justify-center">
-              <HugeiconsIcon
-                icon={UserCircleIcon}
+              <UserCircle
                 className="size-6 text-muted-foreground"
               />
             </div>
@@ -107,7 +101,7 @@ export function Pattern({
             className="absolute inset-e-0.5 top-0.5 z-10 size-6 rounded-full dark:bg-muted hover:dark:bg-accent"
             aria-label="Remove avatar"
           >
-            <HugeiconsIcon icon={Cancel01Icon} className="size-3.5" />
+            <X className="size-3.5" />
           </Button>
         )}
       </div>
@@ -125,7 +119,7 @@ export function Pattern({
       {/* Error Messages */}
       {errors.length > 0 && (
         <Alert variant="destructive" className="mt-5">
-          <HugeiconsIcon icon={AlertDiamondIcon} />
+          <AlertOctagon />
           <AlertTitle>File upload error(s)</AlertTitle>
           <AlertDescription>
             {errors.map((error, index) => (

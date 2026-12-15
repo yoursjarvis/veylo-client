@@ -12,15 +12,14 @@ import {
 } from "@/components/ui/empty"
 import { Skeleton } from "@/components/ui/skeleton"
 import { axiosInstance } from "@/lib/axios"
-import {
-  Delete02FreeIcons,
-  Download03Icon,
-  File02Icon,
-  Upload03Icon,
-} from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-import { Loader2 } from "lucide-react"
+import {
+  Download,
+  FileText,
+  Loader2,
+  Trash2,
+  Upload,
+} from "lucide-react"
 import React from "react"
 import { toast } from "sonner"
 import { formatDateTime } from "@/lib/datetime-formatter"
@@ -138,7 +137,7 @@ export default function FilesPage() {
       <div className="flex flex-col justify-between gap-4 border-b border-border pb-5 sm:flex-row sm:items-center">
         <div>
           <h3 className="flex items-center gap-2 text-lg font-bold">
-            <HugeiconsIcon icon={File02Icon} className="h-5 w-5 text-primary" />{" "}
+            <FileText className="h-5 w-5 text-primary" />{" "}
             Project Drive
           </h3>
           <p className="mt-1 text-xs">
@@ -163,7 +162,7 @@ export default function FilesPage() {
               {uploadFileMutation.isPending ? (
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
               ) : (
-                <HugeiconsIcon icon={Upload03Icon} className="mr-2 h-4 w-4" />
+                <Upload className="mr-2 h-4 w-4" />
               )}
               Upload File
             </Button>
@@ -207,8 +206,7 @@ export default function FilesPage() {
                   aria-hidden="true"
                   className="h-24 w-22 text-primary"
                 >
-                  <HugeiconsIcon
-                    icon={Upload03Icon}
+                  <Upload
                     className="mx-auto mb-2 h-8 w-8 text-muted-foreground"
                   />
                 </IconStack>
@@ -238,8 +236,7 @@ export default function FilesPage() {
                   <tr key={file.id} className="hover text-xs transition-colors">
                     <td className="p-4 pl-6">
                       <div className="flex items-center gap-3">
-                        <HugeiconsIcon
-                          icon={File02Icon}
+                        <FileText
                           className="h-4 w-4 text-primary"
                         />
                         <span className="font-semibold">{file.name}</span>
@@ -261,8 +258,7 @@ export default function FilesPage() {
                           rel="noreferrer"
                           className={`${buttonVariants({ variant: "ghost", size: "icon" })} h-8 w-8`}
                         >
-                          <HugeiconsIcon
-                            icon={Download03Icon}
+                          <Download
                             className="h-4 w-4"
                           />
                         </a>
@@ -279,8 +275,7 @@ export default function FilesPage() {
                             }
                           }}
                         >
-                          <HugeiconsIcon
-                            icon={Delete02FreeIcons}
+                          <Trash2
                             className="h-4 w-4"
                           />
                         </Button>

@@ -1,11 +1,10 @@
 "use client"
 
+import { Clock, RotateCcw } from "lucide-react"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { formatDistanceToNow } from "date-fns"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { Clock01Icon, RotateLeft01Icon } from "@hugeicons/core-free-icons"
 import { DocVersion, useDocs } from "../hooks/useDocs"
 
 const resolveAvatarUrl = (
@@ -61,8 +60,7 @@ export function DocsVersions({
     <div className="flex h-full w-72 shrink-0 flex-col border-l border-border bg-card/40 select-none">
       <div className="flex shrink-0 items-center justify-between border-b border-border p-4">
         <div className="flex items-center gap-2">
-          <HugeiconsIcon
-            icon={Clock01Icon}
+          <Clock
             size={14}
             strokeWidth={2}
             className="text-primary"
@@ -147,8 +145,7 @@ export function DocsVersions({
                       }}
                       className="h-6 gap-1 rounded-md px-2 text-[10px] font-semibold"
                     >
-                      <HugeiconsIcon
-                        icon={RotateLeft01Icon}
+                      <RotateCcw
                         size={14}
                         strokeWidth={2}
                       />{" "}

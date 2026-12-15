@@ -1,19 +1,18 @@
 "use client"
 
+import { Monitor, Moon, Sun } from "lucide-react"
 import { useTheme } from "@/components/theme-provider"
 import { Label } from "@/components/ui/label"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { Sun01Icon, Moon01Icon, ComputerIcon } from "@hugeicons/core-free-icons"
 import { cn } from "@/lib/utils"
 
 export function AppearanceTab() {
   const { theme, setTheme } = useTheme()
 
   const themes = [
-    { id: "light", label: "Light", icon: Sun01Icon },
-    { id: "dark", label: "Dark", icon: Moon01Icon },
-    { id: "system", label: "System", icon: ComputerIcon },
+    { id: "light", label: "Light", icon: Sun },
+    { id: "dark", label: "Dark", icon: Moon },
+    { id: "system", label: "System", icon: Monitor },
   ]
 
   return (
@@ -48,12 +47,16 @@ export function AppearanceTab() {
                   theme === item.id && "border-primary bg-accent"
                 )}
               >
-                <HugeiconsIcon
-                  icon={item.icon}
-                  size={24}
-                  className="mb-3"
-                  strokeWidth={2}
-                />
+                {(() => {
+                  const ThemeIcon = item.icon
+                  return (
+                    <ThemeIcon
+                      size={24}
+                      className="mb-3"
+                      strokeWidth={2}
+                    />
+                  )
+                })()}
                 <span className="text-sm font-medium">{item.label}</span>
               </Label>
             </div>

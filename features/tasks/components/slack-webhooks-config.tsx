@@ -12,12 +12,11 @@ import {
 } from "@/components/ui/empty"
 import { Input } from "@/components/ui/input"
 import {
-  Delete01Icon,
-  PlusSignIcon,
-  WebhookIcon,
-} from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { Loader2 } from "lucide-react"
+  Loader2,
+  Plus,
+  Trash2,
+  Webhook,
+} from "lucide-react"
 import React, { useState } from "react"
 import {
   useCreateSlackWebhook,
@@ -61,7 +60,7 @@ export function SlackWebhooksConfig({ projectId }: SlackWebhooksConfigProps) {
     <div className="space-y-6">
       <div>
         <h3 className="flex items-center gap-2 text-lg font-bold">
-          <HugeiconsIcon icon={WebhookIcon} className="h-5 w-5 text-primary" />{" "}
+          <Webhook className="h-5 w-5 text-primary" />{" "}
           Slack Integrations
         </h3>
         <p className="mt-0.5 text-sm text-muted-foreground">
@@ -118,8 +117,7 @@ export function SlackWebhooksConfig({ projectId }: SlackWebhooksConfigProps) {
                   {createWebhookMutation.isPending ? (
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                   ) : (
-                    <HugeiconsIcon
-                      icon={PlusSignIcon}
+                    <Plus
                       className="mr-2 h-4 w-4"
                     />
                   )}
@@ -153,8 +151,7 @@ export function SlackWebhooksConfig({ projectId }: SlackWebhooksConfigProps) {
                         aria-hidden="true"
                         className="h-24 w-22 text-primary"
                       >
-                        <HugeiconsIcon
-                          icon={WebhookIcon}
+                        <Webhook
                           className="mx-auto mb-2 h-8 w-8 text-muted-foreground"
                         />
                       </IconStack>
@@ -180,8 +177,7 @@ export function SlackWebhooksConfig({ projectId }: SlackWebhooksConfigProps) {
                     >
                       <div className="flex min-w-0 items-center gap-3">
                         <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-primary/10">
-                          <HugeiconsIcon
-                            icon={WebhookIcon}
+                          <Webhook
                             className="h-4 w-4 text-primary"
                           />
                         </div>
@@ -208,8 +204,7 @@ export function SlackWebhooksConfig({ projectId }: SlackWebhooksConfigProps) {
                           }}
                           disabled={deleteWebhookMutation.isPending}
                         >
-                          <HugeiconsIcon
-                            icon={Delete01Icon}
+                          <Trash2
                             className="h-4 w-4"
                           />
                         </Button>

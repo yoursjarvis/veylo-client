@@ -42,16 +42,15 @@ import {
 import { usePermissions } from "@/hooks/use-permissions"
 import { formatDateTime } from "@/lib/datetime-formatter"
 import { cn } from "@/lib/utils"
-import {
-  Delete01Icon,
-  Edit02Icon,
-  PlusSignIcon,
-  Target03Icon,
-} from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 import { useForm } from "@tanstack/react-form"
 import { format, isBefore, startOfDay } from "date-fns"
-import { Calendar, Target } from "lucide-react"
+import {
+  Calendar,
+  Pencil,
+  Plus,
+  Target,
+  Trash2,
+} from "lucide-react"
 import { toast } from "sonner"
 
 const PRESET_COLORS = [
@@ -236,7 +235,7 @@ export default function EpicsPage() {
           (!epics ||
             (epics.length !== 0 && (
               <Button onClick={handleOpenCreate}>
-                <HugeiconsIcon icon={PlusSignIcon} className="mr-1.5 h-4 w-4" />{" "}
+                <Plus className="mr-1.5 h-4 w-4" />{" "}
                 Add Epic
               </Button>
             )))}
@@ -251,8 +250,7 @@ export default function EpicsPage() {
                   aria-hidden="true"
                   className="h-24 w-22 text-primary"
                 >
-                  <HugeiconsIcon
-                    icon={Target03Icon}
+                  <Target
                     className="mx-auto mb-2 h-8 w-8 text-muted-foreground"
                   />
                 </IconStack>
@@ -339,8 +337,7 @@ export default function EpicsPage() {
                           className="t h-7 w-7"
                           onClick={() => handleOpenEdit(epic)}
                         >
-                          <HugeiconsIcon
-                            icon={Edit02Icon}
+                          <Pencil
                             className="h-3.5 w-3.5"
                           />
                         </Button>
@@ -352,8 +349,7 @@ export default function EpicsPage() {
                           className="h-7 w-7 text-destructive hover:bg-destructive/10 hover:text-destructive"
                           onClick={() => handleDelete(epic.id, epic.title)}
                         >
-                          <HugeiconsIcon
-                            icon={Delete01Icon}
+                          <Trash2
                             className="h-3.5 w-3.5"
                           />
                         </Button>

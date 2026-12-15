@@ -19,18 +19,18 @@ import { usePermissions } from "@/hooks/use-permissions"
 import { axiosInstance } from "@/lib/axios"
 import { getThumbUrl } from "@/lib/utils"
 import { Epic, Project } from "@/types/models"
-import {
-  ArrowRight01Icon,
-  Briefcase02Icon,
-  Delete01Icon,
-  Edit02Icon,
-  Layers01Icon,
-  Target02Icon,
-} from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 import { useForm, useStore } from "@tanstack/react-form"
 import { useQuery } from "@tanstack/react-query"
-import { MoreHorizontal, RotateCcw } from "lucide-react"
+import {
+  ArrowRight,
+  Briefcase,
+  Layers,
+  MoreHorizontal,
+  Pencil,
+  RotateCcw,
+  Target,
+  Trash2,
+} from "lucide-react"
 import Image from "next/image"
 import React, { useState } from "react"
 import { z } from "zod"
@@ -314,7 +314,7 @@ export function OkrsDashboard() {
           )}
           {okrs.length !== 0 && canCreate && (
             <Button onClick={() => setIsDialogOpen(true)}>
-              <HugeiconsIcon icon={Target02Icon} className="mr-2 h-4 w-4" />
+              <Target className="mr-2 h-4 w-4" />
               New Objective
             </Button>
           )}
@@ -331,8 +331,7 @@ export function OkrsDashboard() {
                     aria-hidden="true"
                     className="h-24 w-22 text-primary"
                   >
-                    <HugeiconsIcon
-                      icon={Target02Icon}
+                    <Target
                       className="mx-auto mb-2 h-8 w-8 text-muted-foreground"
                     />
                   </IconStack>
@@ -347,8 +346,7 @@ export function OkrsDashboard() {
               <EmptyDescription>
                 {canCreate && (
                   <Button onClick={() => setIsDialogOpen(true)}>
-                    <HugeiconsIcon
-                      icon={Target02Icon}
+                    <Target
                       className="mr-2 h-4 w-4"
                     />
                     Create Your first Objective
@@ -424,8 +422,7 @@ export function OkrsDashboard() {
                                 }}
                                 className="gap-2"
                               >
-                                <HugeiconsIcon
-                                  icon={Edit02Icon}
+                                <Pencil
                                   className="h-4 w-4"
                                 />
                                 Edit
@@ -438,8 +435,7 @@ export function OkrsDashboard() {
                                 }}
                                 className="gap-2"
                               >
-                                <HugeiconsIcon
-                                  icon={Delete01Icon}
+                                <Trash2
                                   className="h-4 w-4"
                                 />
                                 Delete
@@ -470,8 +466,7 @@ export function OkrsDashboard() {
                                 className="gap-2 text-destructive focus:bg-destructive/10 focus:text-destructive dark:focus:bg-destructive/20"
                                 variant="destructive"
                               >
-                                <HugeiconsIcon
-                                  icon={Delete01Icon}
+                                <Trash2
                                   className="h-4 w-4 text-destructive"
                                 />
                                 Force Delete
@@ -482,8 +477,7 @@ export function OkrsDashboard() {
                       </div>
                     )}
 
-                    <HugeiconsIcon
-                      icon={ArrowRight01Icon}
+                    <ArrowRight
                       className={`h-5 w-5 text-muted-foreground transition-transform duration-200 ${
                         expandedObj === obj.id ? "rotate-90" : ""
                       }`}
@@ -497,8 +491,7 @@ export function OkrsDashboard() {
                   <div className="grid gap-8 md:grid-cols-2">
                     <div className="space-y-4">
                       <h4 className="flex items-center font-medium">
-                        <HugeiconsIcon
-                          icon={Target02Icon}
+                        <Target
                           className="mr-2 h-4 w-4 text-primary"
                         />
                         Key Results
@@ -520,8 +513,7 @@ export function OkrsDashboard() {
 
                     <div className="space-y-4">
                       <h4 className="flex items-center font-medium">
-                        <HugeiconsIcon
-                          icon={Briefcase02Icon}
+                        <Briefcase
                           className="mr-2 h-4 w-4 text-primary"
                         />
                         Linked Projects & Epics
@@ -534,8 +526,7 @@ export function OkrsDashboard() {
                                 {item.type === "project" ? (
                                   renderProjectIcon(item.icon)
                                 ) : (
-                                  <HugeiconsIcon
-                                    icon={Layers01Icon}
+                                  <Layers
                                     className="h-5 w-5 text-muted-foreground"
                                   />
                                 )}

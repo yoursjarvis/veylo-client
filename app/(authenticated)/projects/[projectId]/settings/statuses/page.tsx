@@ -25,14 +25,15 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { useForm } from "@tanstack/react-form"
-import { Check, Tag, X, GripVertical } from "lucide-react"
 import {
-  Delete01Icon,
-  Edit02Icon,
-  PlusSignIcon,
-} from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
-
+  Check,
+  GripVertical,
+  Pencil,
+  Plus,
+  Tag,
+  Trash2,
+  X,
+} from "lucide-react"
 import { useState, useEffect } from "react"
 import { toast } from "sonner"
 import { useProject } from "../../layout"
@@ -268,7 +269,7 @@ function StatusRow({
             onClick={() => setIsEditing(true)}
             className="h-8 w-8"
           >
-            <HugeiconsIcon icon={Edit02Icon} className="h-4 w-4" />
+            <Pencil className="h-4 w-4" />
           </Button>
         )}
         {canDelete && (
@@ -279,7 +280,7 @@ function StatusRow({
             disabled={deleteStatusMutation.isPending}
             className="h-8 w-8 text-destructive hover:bg-destructive/10 hover:text-destructive"
           >
-            <HugeiconsIcon icon={Delete01Icon} className="h-4 w-4" />
+            <Trash2 className="h-4 w-4" />
           </Button>
         )}
       </div>
@@ -701,8 +702,7 @@ export default function StatusesSettingsPage() {
                             createStatusMutation.isPending
                           }
                         >
-                          <HugeiconsIcon
-                            icon={PlusSignIcon}
+                          <Plus
                             className="mr-1.5 h-4 w-4"
                           />{" "}
                           Create Status

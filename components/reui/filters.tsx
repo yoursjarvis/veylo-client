@@ -1,4 +1,5 @@
 "use client"
+import { AlertCircle, Check, X } from "lucide-react"
 /* eslint-disable react-hooks/set-state-in-effect, @typescript-eslint/no-unused-vars */
 
 import type React from "react"
@@ -45,13 +46,6 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
-import { HugeiconsIcon } from "@hugeicons/react"
-import {
-  AlertCircleIcon,
-  Cancel01Icon,
-  Tick02Icon,
-} from "@hugeicons/core-free-icons"
-
 // i18n Configuration Interface
 export interface FilterI18nConfig {
   // UI Labels
@@ -376,8 +370,7 @@ function FilterInput<T = unknown>({
         <InputGroupAddon align="inline-end">
           <Tooltip>
             <TooltipTrigger render={<InputGroupButton size="icon-xs" />}>
-              <HugeiconsIcon
-                icon={AlertCircleIcon}
+              <AlertCircle
                 strokeWidth={2}
                 className="size-3.5 text-destructive"
               />
@@ -404,7 +397,7 @@ interface FilterRemoveButtonProps extends React.ButtonHTMLAttributes<HTMLButtonE
 
 function FilterRemoveButton({
   className,
-  icon = <HugeiconsIcon icon={Cancel01Icon} strokeWidth={2} />,
+  icon = <X strokeWidth={2} />,
   ...props
 }: FilterRemoveButtonProps) {
   const context = useFilterContext()
@@ -666,8 +659,7 @@ function FilterOperatorDropdown<T = unknown>({
             )}
           >
             <span>{op.label}</span>
-            <HugeiconsIcon
-              icon={Tick02Icon}
+            <Check
               strokeWidth={2}
               className={cn(
                 "ms-auto text-primary",

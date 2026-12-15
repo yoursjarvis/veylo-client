@@ -1,5 +1,11 @@
 "use client"
 
+import {
+  Calendar,
+  Flag,
+  Plus,
+  Trash2,
+} from "lucide-react"
 import { IconStack } from "@/components/reui/icon-stack"
 import { Button } from "@/components/ui/button"
 import { Calendar as ShadcnCalendar } from "@/components/ui/calendar"
@@ -32,13 +38,6 @@ import {
 } from "@/features/tasks/hooks/use-tasks"
 import { cn } from "@/lib/utils"
 import { usePermissions } from "@/hooks/use-permissions"
-import {
-  Add01Icon,
-  Calendar03Icon,
-  Delete02Icon,
-  Flag03Icon,
-} from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 import { useForm } from "@tanstack/react-form"
 import { format, isBefore, startOfDay } from "date-fns"
 import { useEffect, useState } from "react"
@@ -124,8 +123,7 @@ export function ProjectMilestones({ projectId }: ProjectMilestonesProps) {
       <CardHeader className="flex flex-row items-center justify-between pb-3">
         <div>
           <CardTitle className="flex items-center gap-2 text-xs font-bold tracking-wider uppercase">
-            <HugeiconsIcon
-              icon={Flag03Icon}
+            <Flag
               className="h-4.5 w-4.5 text-primary"
             />{" "}
             Key Milestones
@@ -144,7 +142,7 @@ export function ProjectMilestones({ projectId }: ProjectMilestonesProps) {
             }}
             className="h-8 text-2xs font-bold uppercase"
           >
-            <HugeiconsIcon icon={Add01Icon} className="mr-1 h-3.5 w-3.5" />
+            <Plus className="mr-1 h-3.5 w-3.5" />
             Add Milestone
           </Button>
         )}
@@ -246,8 +244,7 @@ export function ProjectMilestones({ projectId }: ProjectMilestonesProps) {
                                 !field.state.value && "text-muted-foreground"
                               )}
                             >
-                              <HugeiconsIcon
-                                icon={Calendar03Icon}
+                              <Calendar
                                 className="mr-2 h-3.5 w-3.5 shrink-0 text-muted-foreground"
                               />
                               {field.state.value ? (
@@ -319,7 +316,7 @@ export function ProjectMilestones({ projectId }: ProjectMilestonesProps) {
                 >
                   <div className="flex items-center gap-3">
                     <div className="rounded-lg border border-primary/20 bg-primary/10 p-1.5 text-primary">
-                      <HugeiconsIcon icon={Flag03Icon} className="h-4 w-4" />
+                      <Flag className="h-4 w-4" />
                     </div>
                     <div>
                       <p className="text-sm font-semibold text-foreground">
@@ -327,8 +324,7 @@ export function ProjectMilestones({ projectId }: ProjectMilestonesProps) {
                       </p>
                       {milestone.dueDate && (
                         <p className="mt-0.5 flex items-center gap-1 text-xs text-muted-foreground">
-                          <HugeiconsIcon
-                            icon={Calendar03Icon}
+                          <Calendar
                             className="h-3 w-3"
                           />{" "}
                           Target Date:{" "}
@@ -342,7 +338,7 @@ export function ProjectMilestones({ projectId }: ProjectMilestonesProps) {
                       onClick={() => handleDeleteMilestone(milestone.id)}
                       className="p-1.5 text-muted-foreground opacity-0 transition-all group-hover:opacity-100 hover:text-destructive"
                     >
-                      <HugeiconsIcon icon={Delete02Icon} className="h-4 w-4" />
+                      <Trash2 className="h-4 w-4" />
                     </button>
                   )}
                 </div>
@@ -356,8 +352,7 @@ export function ProjectMilestones({ projectId }: ProjectMilestonesProps) {
                       aria-hidden="true"
                       className="h-24 w-22 text-primary"
                     >
-                      <HugeiconsIcon
-                        icon={Flag03Icon}
+                      <Flag
                         className="mx-auto mb-2 h-8 w-8 text-muted-foreground"
                       />
                     </IconStack>
@@ -379,8 +374,7 @@ export function ProjectMilestones({ projectId }: ProjectMilestonesProps) {
                       }}
                       className="h-8 text-2xs font-bold uppercase"
                     >
-                      <HugeiconsIcon
-                        icon={Add01Icon}
+                      <Plus
                         className="mr-1 h-3.5 w-3.5"
                       />{" "}
                       Add Milestone

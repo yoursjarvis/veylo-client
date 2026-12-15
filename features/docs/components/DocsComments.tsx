@@ -1,5 +1,11 @@
 "use client"
 
+import {
+  Check,
+  RotateCcw,
+  SmilePlus,
+  Trash2,
+} from "lucide-react"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
@@ -13,13 +19,6 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover"
-import {
-  Delete02Icon,
-  RotateLeft01Icon,
-  SmilePlusIcon,
-  Tick02Icon,
-} from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 import { Mark, Node } from "@tiptap/pm/model"
 import { Transaction } from "@tiptap/pm/state"
 import { formatDistanceToNow } from "date-fns"
@@ -736,8 +735,7 @@ export function DocsComments({
                     onClick={() => handleToggleResolve(comment)}
                     className="h-6 gap-1 px-1.5 text-2xs font-semibold text-success hover:bg-success/10"
                   >
-                    <HugeiconsIcon
-                      icon={Tick02Icon}
+                    <Check
                       strokeWidth={2}
                       size={13}
                     />
@@ -747,8 +745,7 @@ export function DocsComments({
                   {/* Emoji Picker Popover */}
                   <Popover>
                     <PopoverTrigger className="flex h-6 w-6 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground">
-                      <HugeiconsIcon
-                        icon={SmilePlusIcon}
+                      <SmilePlus
                         strokeWidth={2}
                         size={13}
                       />
@@ -787,8 +784,7 @@ export function DocsComments({
                       onClick={() => handleDeleteComment(comment)}
                       className="h-6 gap-1 px-1.5 text-2xs font-semibold text-destructive hover:bg-destructive/10"
                     >
-                      <HugeiconsIcon
-                        icon={Delete02Icon}
+                      <Trash2
                         strokeWidth={2}
                         size={13}
                       />
@@ -864,8 +860,7 @@ export function DocsComments({
                   onClick={() => handleToggleResolve(comment)}
                   className="h-6 gap-1 px-1.5 text-2xs font-semibold text-muted-foreground hover:bg-muted"
                 >
-                  <HugeiconsIcon
-                    icon={RotateLeft01Icon}
+                  <RotateCcw
                     strokeWidth={2}
                     size={14}
                   />{" "}

@@ -1,7 +1,9 @@
-import { AlertCircle, CheckCircle2, TriangleAlert } from "lucide-react"
-import { InformationCircleIcon } from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
-
+import {
+  AlertCircle,
+  CheckCircle2,
+  Info,
+  TriangleAlert,
+} from "lucide-react"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { cn } from "@/lib/utils"
 
@@ -43,8 +45,7 @@ export function NoticeAlert({
       )}
     >
       {isInfo ? (
-        <HugeiconsIcon
-          icon={InformationCircleIcon}
+        <Info
           className="size-4 shrink-0"
         />
       ) : (

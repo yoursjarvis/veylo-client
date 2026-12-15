@@ -18,18 +18,17 @@ import {
 } from "@headless-tree/core"
 import { useTree } from "@headless-tree/react"
 import {
-  ArrowRight01Icon,
-  CopyIcon,
-  Delete02FreeIcons,
-  FileEmpty02Icon,
-  FolderIcon,
-  FolderOpenIcon,
-  PlusSignIcon,
-  Search01Icon,
-  StarIcon,
-} from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { MoreVertical } from "lucide-react"
+  ArrowRight,
+  Copy,
+  File,
+  Folder,
+  FolderOpen,
+  MoreVertical,
+  Plus,
+  Search,
+  Star,
+  Trash2,
+} from "lucide-react"
 import React, { useState } from "react"
 import { ProjectDoc, useDocs } from "../hooks/useDocs"
 
@@ -239,12 +238,11 @@ export function DocsSidebar({
             className="h-7 w-7 rounded-lg text-primary hover:bg-primary/10"
             onClick={() => onCreateDoc(null)}
           >
-            <HugeiconsIcon icon={PlusSignIcon} className="h-4 w-4" />
+            <Plus className="h-4 w-4" />
           </Button>
         </div>
         <div className="relative">
-          <HugeiconsIcon
-            icon={Search01Icon}
+          <Search
             className="absolute top-2.5 left-3 h-4 w-4 text-muted-foreground/60"
           />
           <Input
@@ -303,8 +301,7 @@ export function DocsSidebar({
             {favorites.length > 0 && (
               <div className="space-y-1">
                 <span className="flex items-center gap-1 px-2 text-2xs font-bold tracking-wider text-muted-foreground uppercase">
-                  <HugeiconsIcon
-                    icon={StarIcon}
+                  <Star
                     className="h-3 w-3 fill-amber-500 text-amber-500"
                   />{" "}
                   Favorites
@@ -385,14 +382,12 @@ export function DocsSidebar({
                           <span className="ms-1 flex min-w-0 items-center gap-2">
                             {item.isFolder() ? (
                               item.isExpanded() ? (
-                                <HugeiconsIcon
-                                  icon={FolderOpenIcon}
+                                <FolderOpen
                                   strokeWidth={2}
                                   className="pointer-events-none size-4 shrink-0 text-muted-foreground"
                                 />
                               ) : (
-                                <HugeiconsIcon
-                                  icon={FolderIcon}
+                                <Folder
                                   strokeWidth={2}
                                   className="pointer-events-none size-4 shrink-0 text-muted-foreground"
                                 />
@@ -402,8 +397,7 @@ export function DocsSidebar({
                                 {doc.emoji}
                               </span>
                             ) : (
-                              <HugeiconsIcon
-                                icon={FileEmpty02Icon}
+                              <File
                                 strokeWidth={2}
                                 className="pointer-events-none size-4 shrink-0 text-muted-foreground"
                               />
@@ -422,8 +416,7 @@ export function DocsSidebar({
                               isFav ? "text-amber-500" : "text-muted-foreground"
                             }`}
                           >
-                            <HugeiconsIcon
-                              icon={StarIcon}
+                            <Star
                               className="h-3.5 w-3.5"
                             />
                           </button>
@@ -439,8 +432,7 @@ export function DocsSidebar({
                               <DropdownMenuItem
                                 onClick={() => onCreateDoc(doc.id)}
                               >
-                                <HugeiconsIcon
-                                  icon={PlusSignIcon}
+                                <Plus
                                   className="mr-2 h-4 w-4"
                                 />{" "}
                                 Add Nested Page
@@ -448,8 +440,7 @@ export function DocsSidebar({
                               <DropdownMenuItem
                                 onClick={(e) => handleDuplicate(doc.id, e)}
                               >
-                                <HugeiconsIcon
-                                  icon={CopyIcon}
+                                <Copy
                                   className="mr-2 h-4 w-4"
                                 />{" "}
                                 Duplicate
@@ -458,8 +449,7 @@ export function DocsSidebar({
                                 <DropdownMenuItem
                                   onClick={() => handleMoveDoc(doc, null)}
                                 >
-                                  <HugeiconsIcon
-                                    icon={ArrowRight01Icon}
+                                  <ArrowRight
                                     className="mr-2 h-4 w-4"
                                   />{" "}
                                   Move to Root
@@ -468,8 +458,7 @@ export function DocsSidebar({
                               {rootDocs.length > 0 && (
                                 <DropdownMenu>
                                   <DropdownMenuTrigger className="flex w-full items-center rounded-sm px-2 py-1.5 text-sm outline-none hover:bg-muted">
-                                    <HugeiconsIcon
-                                      icon={FolderOpenIcon}
+                                    <FolderOpen
                                       className="mr-2 h-4 w-4"
                                     />{" "}
                                     Move under...
@@ -499,8 +488,7 @@ export function DocsSidebar({
                                 onClick={(e) => handleDelete(doc.id, e)}
                                 className="text-destructive focus:text-destructive"
                               >
-                                <HugeiconsIcon
-                                  icon={Delete02FreeIcons}
+                                <Trash2
                                   className="mr-2 h-4 w-4"
                                 />{" "}
                                 Delete

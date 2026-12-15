@@ -18,7 +18,7 @@ import {
 } from "@/features/tasks/hooks/use-tasks"
 import { cn } from "@/lib/utils"
 import { useForm } from "@tanstack/react-form"
-import { Tag } from "lucide-react"
+import { Plus, Tag, Trash2 } from "lucide-react"
 import { useState } from "react"
 import { toast } from "sonner"
 import { useProject } from "../../layout"
@@ -32,13 +32,6 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty"
-import {
-  Delete01Icon,
-  LabelIcon,
-  PlusSignIcon,
-} from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
-
 const COLOR_PRESETS = [
   { name: "Slate", hex: "#64748b" },
   { name: "Red", hex: "#ef4444" },
@@ -195,8 +188,7 @@ export default function LabelsSettingsPage() {
                           aria-hidden="true"
                           className="h-24 w-22 text-primary"
                         >
-                          <HugeiconsIcon
-                            icon={LabelIcon}
+                          <Tag
                             className="mx-auto mb-2 h-8 w-8 text-muted-foreground"
                           />
                         </IconStack>
@@ -235,8 +227,7 @@ export default function LabelsSettingsPage() {
                           disabled={deleteLabelMutation.isPending}
                           className="h-8 w-8"
                         >
-                          <HugeiconsIcon
-                            icon={Delete01Icon}
+                          <Trash2
                             className="h-4 w-4"
                           />
                         </Button>
@@ -381,8 +372,7 @@ export default function LabelsSettingsPage() {
                             createLabelMutation.isPending
                           }
                         >
-                          <HugeiconsIcon
-                            icon={PlusSignIcon}
+                          <Plus
                             className="mr-1.5 h-4 w-4"
                           />{" "}
                           Create Label

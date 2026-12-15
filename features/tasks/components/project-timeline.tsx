@@ -1,5 +1,13 @@
 "use client"
 
+import {
+  Calendar,
+  CheckSquare,
+  ChevronDown,
+  Search,
+  SlidersHorizontal,
+  User,
+} from "lucide-react"
 import { useTheme } from "@/components/theme-provider"
 import { Card } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -19,15 +27,6 @@ import {
 } from "@/features/tasks/hooks/use-tasks"
 import { axiosInstance } from "@/lib/axios"
 import { TaskDependency } from "@/types/models"
-import {
-  Search02Icon,
-  ChevronDownIcon,
-  CalendarIcon,
-  UserIcon,
-  CheckmarkSquare03Icon,
-  FilterHorizontalIcon,
-} from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 import {
   useMutation,
   useQueries,
@@ -439,8 +438,7 @@ export function ProjectTimeline({
         <div className="flex flex-col justify-between gap-4 rounded-xl border border-border bg-card p-3 shadow-xs md:flex-row md:items-center">
           <div className="flex min-w-0 flex-1 items-center gap-3">
             <div className="relative w-full max-w-xs shrink-0">
-              <HugeiconsIcon
-                icon={Search02Icon}
+              <Search
                 className="absolute top-2.5 left-2.5 h-4 w-4 text-muted-foreground"
               />
               <Input
@@ -462,8 +460,7 @@ export function ProjectTimeline({
                   size="sm"
                   className="h-9 gap-2 border-border text-xs font-medium hover:bg-muted hover:text-foreground"
                 >
-                  <HugeiconsIcon
-                    icon={FilterHorizontalIcon}
+                  <SlidersHorizontal
                     className="size-3.5 text-muted-foreground/80"
                   />
                   <span>Filter</span>
@@ -501,8 +498,7 @@ export function ProjectTimeline({
                   Layout:{" "}
                   {activeLayout.charAt(0).toUpperCase() + activeLayout.slice(1)}
                 </span>
-                <HugeiconsIcon
-                  icon={ChevronDownIcon}
+                <ChevronDown
                   className="h-3.5 w-3.5 opacity-60"
                 />
               </DropdownMenuTrigger>
@@ -514,39 +510,42 @@ export function ProjectTimeline({
                   {
                     value: "standard",
                     label: "Standard Hierarchy",
-                    icon: CheckmarkSquare03Icon,
+                    icon: CheckSquare,
                   },
-                  { value: "assignee", label: "Assignee View", icon: UserIcon },
-                  { value: "sprint", label: "Sprint View", icon: CalendarIcon },
+                  { value: "assignee", label: "Assignee View", icon: User },
+                  { value: "sprint", label: "Sprint View", icon: Calendar },
                   {
                     value: "milestone",
                     label: "Milestone View",
-                    icon: CalendarIcon,
+                    icon: Calendar,
                   },
                   {
                     value: "status",
                     label: "Status View",
-                    icon: CheckmarkSquare03Icon,
+                    icon: CheckSquare,
                   },
                   {
                     value: "priority",
                     label: "Priority View",
-                    icon: CheckmarkSquare03Icon,
+                    icon: CheckSquare,
                   },
-                ].map((item) => (
-                  <DropdownMenuItem
-                    key={item.value}
-                    onClick={() => handleLayoutChange(item.value)}
-                    className={`flex cursor-pointer items-center gap-2 text-xs ${
-                      activeLayout === item.value
-                        ? "bg-muted/50 font-bold text-foreground"
-                        : "text-muted-foreground hover:text-foreground"
-                    }`}
-                  >
-                    <HugeiconsIcon icon={item.icon} className="h-4 w-4" />
-                    <span>{item.label}</span>
-                  </DropdownMenuItem>
-                ))}
+                ].map((item) => {
+                  const ItemIcon = item.icon
+                  return (
+                    <DropdownMenuItem
+                      key={item.value}
+                      onClick={() => handleLayoutChange(item.value)}
+                      className={`flex cursor-pointer items-center gap-2 text-xs ${
+                        activeLayout === item.value
+                          ? "bg-muted/50 font-bold text-foreground"
+                          : "text-muted-foreground hover:text-foreground"
+                      }`}
+                    >
+                      <ItemIcon className="h-4 w-4" />
+                      <span>{item.label}</span>
+                    </DropdownMenuItem>
+                  )
+                })}
               </DropdownMenuContent>
             </DropdownMenu>
 

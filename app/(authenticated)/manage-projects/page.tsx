@@ -1,3 +1,13 @@
+import {
+  Play,
+  Plus,
+  RefreshCw,
+  Search,
+  SlidersHorizontal,
+  Trash2,
+  UserPlus,
+  X,
+} from "lucide-react"
 /* eslint-disable react-hooks/set-state-in-effect */
 "use client"
 
@@ -58,18 +68,6 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover"
 import { Skeleton } from "@/components/ui/skeleton"
-import {
-  Cancel01Icon,
-  Delete02Icon,
-  FilterHorizontalIcon,
-  PlayIcon,
-  PlusSignIcon,
-  Refresh04Icon,
-  Search02Icon,
-  UserAdd01Icon,
-} from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
-
 import { AssignMembersDialog } from "./components/assign-members-dialog"
 import { CreateProjectDialog } from "./components/create-project-dialog"
 import { DeleteProjectDialog } from "./components/delete-project-dialog"
@@ -572,7 +570,7 @@ export default function ManageProjectsPage() {
               onClick={() => setIsCreateOpen(true)}
               className="font-semibold shadow-xs"
             >
-              <HugeiconsIcon icon={PlusSignIcon} className="mr-2 h-4 w-4" />
+              <Plus className="mr-2 h-4 w-4" />
               New Project
             </Button>
           )}
@@ -593,8 +591,7 @@ export default function ManageProjectsPage() {
                   size="sm"
                   className="h-8 gap-1.5 bg-background text-xs"
                 >
-                  <HugeiconsIcon
-                    icon={FilterHorizontalIcon}
+                  <SlidersHorizontal
                     className="h-3.5 w-3.5 text-muted-foreground"
                   />
                   Filters
@@ -604,8 +601,7 @@ export default function ManageProjectsPage() {
           </div>
 
           <div className="relative w-full shrink-0 md:max-w-xs">
-            <HugeiconsIcon
-              icon={Search02Icon}
+            <Search
               className="absolute top-2.5 left-2.5 h-4 w-4 text-muted-foreground"
               strokeWidth={2}
             />
@@ -680,8 +676,7 @@ export default function ManageProjectsPage() {
             </DialogHeader>
 
             <div className="relative py-2">
-              <HugeiconsIcon
-                icon={Search02Icon}
+              <Search
                 className="absolute top-4 left-3.5 h-4 w-4 text-muted-foreground"
                 strokeWidth={2}
               />
@@ -781,8 +776,7 @@ export default function ManageProjectsPage() {
             <ActionBarSelection>
               {selectedProjectIds.length} selected
               <ActionBarClose>
-                <HugeiconsIcon
-                  icon={Cancel01Icon}
+                <X
                   strokeWidth={2}
                   className="ml-2 cursor-pointer transition-opacity hover:opacity-85"
                   onClick={() => setSelectedProjectIds([])}
@@ -798,7 +792,7 @@ export default function ManageProjectsPage() {
                 onSelect={() => setIsBulkStartOpen(true)}
                 disabled={bulkActionMutation.isPending}
               >
-                <HugeiconsIcon icon={PlayIcon} className="h-4 w-4" />
+                <Play className="h-4 w-4" />
                 Start
               </ActionBarItem>
             )}
@@ -809,8 +803,7 @@ export default function ManageProjectsPage() {
                 <DropdownMenuTrigger
                   render={
                     <ActionBarItem variant="outline">
-                      <HugeiconsIcon
-                        icon={Refresh04Icon}
+                      <RefreshCw
                         className="mr-2 h-4 w-4"
                       />
                       Status
@@ -842,7 +835,7 @@ export default function ManageProjectsPage() {
                 onSelect={() => setIsBulkMembersOpen(true)}
                 disabled={bulkActionMutation.isPending}
               >
-                <HugeiconsIcon icon={UserAdd01Icon} className="h-4 w-4" />
+                <UserPlus className="h-4 w-4" />
                 Assign Members
               </ActionBarItem>
             )}
@@ -854,7 +847,7 @@ export default function ManageProjectsPage() {
                 onSelect={() => setIsBulkDeleteOpen(true)}
                 disabled={bulkActionMutation.isPending}
               >
-                <HugeiconsIcon icon={Delete02Icon} className="h-4 w-4" />
+                <Trash2 className="h-4 w-4" />
                 Delete
               </ActionBarItem>
             )}
@@ -867,7 +860,7 @@ export default function ManageProjectsPage() {
                 onSelect={() => handleBulkAction("restore")}
                 disabled={bulkActionMutation.isPending}
               >
-                <HugeiconsIcon icon={Refresh04Icon} className="h-4 w-4" />
+                <RefreshCw className="h-4 w-4" />
                 Restore
               </ActionBarItem>
             )}
@@ -879,7 +872,7 @@ export default function ManageProjectsPage() {
                 onSelect={() => setIsBulkForceDeleteOpen(true)}
                 disabled={bulkActionMutation.isPending}
               >
-                <HugeiconsIcon icon={Delete02Icon} className="h-4 w-4" />
+                <Trash2 className="h-4 w-4" />
                 Force Delete
               </ActionBarItem>
             )}

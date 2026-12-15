@@ -1,15 +1,12 @@
+import { Loader2 } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { Loading03Icon } from "@hugeicons/core-free-icons"
-
 function Spinner({
   className,
   strokeWidth,
   ...props
 }: React.ComponentProps<"svg">) {
   return (
-    <HugeiconsIcon
-      icon={Loading03Icon}
+    <Loader2
       strokeWidth={Number(strokeWidth ?? 2)}
       role="status"
       aria-label="Loading"

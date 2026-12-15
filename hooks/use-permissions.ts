@@ -2,7 +2,7 @@ import { authClient } from "@/lib/auth-client"
 import { axiosInstance } from "@/lib/axios"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { useParams } from "next/navigation"
-import { useEffect, useState } from "react"
+import { useEffect, useSyncExternalStore } from "react"
 
 interface PermissionContext {
   organizationId?: string
@@ -10,15 +10,20 @@ interface PermissionContext {
   taskId?: string
 }
 
+const emptySubscribe = () => () => {}
+
 export function usePermissions(context?: PermissionContext) {
   const { data: session } = authClient.useSession()
   const params = useParams()
   const queryClient = useQueryClient()
 
-  const [mounted, setMounted] = useState(false)
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  )
 
   useEffect(() => {
-    setMounted(true)
     const handleVersionChange = () => {
       queryClient.invalidateQueries({ queryKey: ["permissions"] })
     }
@@ -77,7 +82,7 @@ export function usePermissions(context?: PermissionContext) {
         if (cached) {
           try {
             return JSON.parse(cached)
-          } catch (e) {
+          } catch {
             // ignore parse error
           }
         }
@@ -93,9 +98,17 @@ export function usePermissions(context?: PermissionContext) {
     return permissions.includes(permission)
   }
 
+  const hasAnyPermission = (requiredPermissions: string[]) =>
+    requiredPermissions.some((p) => hasPermission(p))
+
+  const hasAllPermissions = (requiredPermissions: string[]) =>
+    requiredPermissions.every((p) => hasPermission(p))
+
   return {
     permissions: permissions || [],
     hasPermission,
+    hasAnyPermission,
+    hasAllPermissions,
     isLoading,
   }
 }

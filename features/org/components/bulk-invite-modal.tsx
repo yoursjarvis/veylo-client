@@ -1,5 +1,6 @@
 "use client"
 
+import { CloudUpload } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -10,8 +11,6 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import { Label } from "@/components/ui/label"
-import { CloudUploadIcon } from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 import { useState } from "react"
 import { toast } from "sonner"
 import { useBulkInvite } from "../hooks/use-org"
@@ -70,8 +69,7 @@ export function BulkInviteModal({
               Invitation File
             </Label>
             <div className="flex flex-col items-center justify-center space-y-4 rounded-lg border-2 border-dashed border-border/50 py-8">
-              <HugeiconsIcon
-                icon={CloudUploadIcon}
+              <CloudUpload
                 className="h-10 w-10 text-muted-foreground"
               />
               <p className="px-4 text-center text-sm text-muted-foreground">

@@ -1,5 +1,11 @@
 "use client"
 
+import {
+  ArrowRight,
+  Clock,
+  Sparkles,
+  UserPlus,
+} from "lucide-react"
 import { Badge } from "@/components/reui/badge"
 import { Frame, FrameHeader, FramePanel } from "@/components/reui/frame"
 import {
@@ -20,13 +26,6 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { cn } from "@/lib/utils"
-import {
-  ArrowRightIcon,
-  Clock03Icon,
-  SparklesIcon,
-  UserAdd01Icon,
-} from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 import { format } from "date-fns"
 import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
@@ -94,13 +93,11 @@ function HistoryEventItem({
             "flex size-6 items-center justify-center border-none bg-muted text-muted-foreground group-data-completed/timeline-item:bg-primary group-data-completed/timeline-item:text-primary-foreground group-data-[orientation=vertical]/timeline:-left-7"
           )}
         >
-          <HugeiconsIcon
-            icon={
-              event.type === "initialization" ? SparklesIcon : UserAdd01Icon
-            }
-            strokeWidth={2}
-            className="size-3.5"
-          />
+          {event.type === "initialization" ? (
+            <Sparkles strokeWidth={2} className="size-3.5" />
+          ) : (
+            <UserPlus strokeWidth={2} className="size-3.5" />
+          )}
         </TimelineIndicator>
       </TimelineHeader>
       <TimelineContent className="mt-2">
@@ -131,8 +128,7 @@ function HistoryEventItem({
                     System Milestone
                   </span>
                 )}
-                <HugeiconsIcon
-                  icon={ArrowRightIcon}
+                <ArrowRight
                   strokeWidth={2}
                   className={cn(
                     "size-4 text-muted-foreground transition-transform duration-200",
@@ -205,8 +201,7 @@ export function ProjectHistory({
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-xs font-bold tracking-wider uppercase">
-          <HugeiconsIcon
-            icon={Clock03Icon}
+          <Clock
             className="h-4.5 w-4.5 text-primary"
           />{" "}
           Project History

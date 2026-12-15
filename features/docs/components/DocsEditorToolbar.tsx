@@ -1,5 +1,6 @@
 "use client"
 
+import { Table } from "lucide-react"
 import { Button as TiptapButton } from "@/components/tiptap-ui-primitive/button"
 
 // --- UI Primitives & Components ---
@@ -34,9 +35,6 @@ import { LinkIcon } from "@/components/tiptap-icons/link-icon"
 
 // --- Hooks ---
 import { useTiptapEditor } from "@/hooks/use-tiptap-editor"
-
-import { TableIcon } from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 
 interface MainToolbarContentProps {
   onHighlighterClick: () => void
@@ -120,8 +118,7 @@ export function MainToolbarContent({
           tooltip="Insert Table"
           variant="ghost"
         >
-          <HugeiconsIcon
-            icon={TableIcon}
+          <Table
             size={14}
             className="tiptap-button-icon"
           />

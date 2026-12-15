@@ -1,23 +1,22 @@
 "use client"
 
 import {
-  Add01Icon,
-  Alert02Icon,
-  ArrowLeftIcon,
-  Briefcase02Icon,
-  CalendarIcon,
-  Cancel01Icon,
-  ChartAverageIcon,
-  ChartBarLineIcon,
-  CheckmarkSquare02Icon,
-  Delete02Icon,
-  Edit02Icon,
-  Loading03Icon,
-  MoreHorizontalCircle01Icon,
-  SearchIcon,
-  Tick02Icon,
-} from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
+  Activity,
+  AlertTriangle,
+  ArrowLeft,
+  BarChart3,
+  Briefcase,
+  Calendar,
+  Check,
+  CheckSquare,
+  Loader2,
+  MoreHorizontal,
+  Pencil,
+  Plus,
+  Search,
+  Trash2,
+  X,
+} from "lucide-react"
 import { useQuery } from "@tanstack/react-query"
 import { format } from "date-fns"
 import { useParams, useRouter } from "next/navigation"
@@ -493,7 +492,7 @@ export function PortfolioDashboard({
                   handleBack()
                 }}
               >
-                <HugeiconsIcon icon={ArrowLeftIcon} className="h-4 w-4" />
+                <ArrowLeft className="h-4 w-4" />
               </Button>
               <div>
                 <div className="flex items-center gap-2">
@@ -525,7 +524,7 @@ export function PortfolioDashboard({
                           className="flex h-9 items-center gap-1.5"
                           {...triggerProps}
                         >
-                          <HugeiconsIcon icon={Add01Icon} className="h-4 w-4" />
+                          <Plus className="h-4 w-4" />
                           Add Project
                         </Button>
                       )}
@@ -583,8 +582,7 @@ export function PortfolioDashboard({
                       className="h-9 w-9 rounded-lg"
                       {...triggerProps}
                     >
-                      <HugeiconsIcon
-                        icon={MoreHorizontalCircle01Icon}
+                      <MoreHorizontal
                         className="h-4 w-4"
                       />
                     </Button>
@@ -603,8 +601,7 @@ export function PortfolioDashboard({
                             restorePortfolioMutation.mutate(portfolioDetails.id)
                           }}
                         >
-                          <HugeiconsIcon
-                            icon={Tick02Icon}
+                          <Check
                             className="h-4 w-4 text-emerald-500"
                           />
                           Restore Portfolio
@@ -628,8 +625,7 @@ export function PortfolioDashboard({
                               }
                             }}
                           >
-                            <HugeiconsIcon
-                              icon={Delete02Icon}
+                            <Trash2
                               className="h-4 w-4"
                             />
                             Delete Permanently
@@ -647,8 +643,7 @@ export function PortfolioDashboard({
                             setEditDialogOpen(true)
                           }}
                         >
-                          <HugeiconsIcon
-                            icon={Edit02Icon}
+                          <Pencil
                             className="h-4 w-4"
                           />
                           Edit Settings
@@ -670,8 +665,7 @@ export function PortfolioDashboard({
                             }
                           }}
                         >
-                          <HugeiconsIcon
-                            icon={Delete02Icon}
+                          <Trash2
                             className="h-4 w-4"
                           />
                           Delete Portfolio
@@ -691,8 +685,7 @@ export function PortfolioDashboard({
                 <CardTitle className="text-sm font-medium">
                   Projects Count
                 </CardTitle>
-                <HugeiconsIcon
-                  icon={Briefcase02Icon}
+                <Briefcase
                   className="h-4 w-4 text-muted-foreground"
                 />
               </CardHeader>
@@ -711,8 +704,7 @@ export function PortfolioDashboard({
                 <CardTitle className="text-sm font-medium">
                   Completed Tasks
                 </CardTitle>
-                <HugeiconsIcon
-                  icon={CheckmarkSquare02Icon}
+                <CheckSquare
                   className="h-4 w-4 text-muted-foreground"
                 />
               </CardHeader>
@@ -734,8 +726,7 @@ export function PortfolioDashboard({
                 <CardTitle className="text-sm font-medium">
                   At Risk / Delayed
                 </CardTitle>
-                <HugeiconsIcon
-                  icon={Alert02Icon}
+                <AlertTriangle
                   className="h-4 w-4 text-rose-500"
                 />
               </CardHeader>
@@ -757,8 +748,7 @@ export function PortfolioDashboard({
                 <CardTitle className="text-sm font-medium">
                   Average Progress
                 </CardTitle>
-                <HugeiconsIcon
-                  icon={ChartBarLineIcon}
+                <BarChart3
                   className="h-4 w-4 text-muted-foreground"
                 />
               </CardHeader>
@@ -784,8 +774,7 @@ export function PortfolioDashboard({
           {/* Filtering and search panel */}
           <div className="flex flex-col gap-3 border-b pb-4 md:flex-row md:items-center md:justify-between">
             <div className="relative max-w-sm flex-1">
-              <HugeiconsIcon
-                icon={SearchIcon}
+              <Search
                 className="absolute top-2.5 left-3 h-4 w-4 text-muted-foreground"
               />
               <Input
@@ -979,8 +968,7 @@ export function PortfolioDashboard({
                                   className="flex items-center gap-1.5 rounded border border-dashed border-border px-2 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted/30"
                                   {...triggerProps}
                                 >
-                                  <HugeiconsIcon
-                                    icon={CalendarIcon}
+                                  <Calendar
                                     className="h-3 w-3"
                                   />
                                   {proj.startDate || proj.endDate ? (
@@ -1145,8 +1133,7 @@ export function PortfolioDashboard({
                             }
                             title="Remove project from portfolio"
                           >
-                            <HugeiconsIcon
-                              icon={Cancel01Icon}
+                            <X
                               className="h-3.5 w-3.5"
                             />
                           </Button>
@@ -1344,7 +1331,7 @@ export function PortfolioDashboard({
                     onClick={() => setCreateDialogOpen(true)}
                     className="flex h-9 items-center gap-1.5 font-semibold"
                   >
-                    <HugeiconsIcon icon={Add01Icon} className="h-4 w-4" />
+                    <Plus className="h-4 w-4" />
                     New Portfolio
                   </Button>
                 )}
@@ -1354,8 +1341,7 @@ export function PortfolioDashboard({
 
           {/* Search bar */}
           <div className="relative max-w-sm">
-            <HugeiconsIcon
-              icon={SearchIcon}
+            <Search
               className="absolute top-2.5 left-3 h-4 w-4 text-muted-foreground"
             />
             <Input
@@ -1429,8 +1415,7 @@ export function PortfolioDashboard({
                       aria-hidden="true"
                       className="h-24 w-22 text-primary"
                     >
-                      <HugeiconsIcon
-                        icon={ChartAverageIcon}
+                      <Activity
                         className="mx-auto mb-2 h-8 w-8 text-muted-foreground"
                       />
                     </IconStack>
@@ -1449,8 +1434,7 @@ export function PortfolioDashboard({
                 {!showTrashed && hasPermission("portfolio:create") && (
                   <EmptyDescription>
                     <Button onClick={() => setCreateDialogOpen(true)}>
-                      <HugeiconsIcon
-                        icon={Add01Icon}
+                      <Plus
                         className="mr-2 h-4 w-4"
                       />
                       Create Your First Portfolio
@@ -1627,8 +1611,7 @@ export function PortfolioDashboard({
                                   className="h-7 w-7 shrink-0 rounded-md text-muted-foreground hover:bg-muted"
                                   {...triggerProps}
                                 >
-                                  <HugeiconsIcon
-                                    icon={MoreHorizontalCircle01Icon}
+                                  <MoreHorizontal
                                     className="h-4 w-4"
                                   />
                                 </Button>
@@ -1647,8 +1630,7 @@ export function PortfolioDashboard({
                                         restorePortfolioMutation.mutate(port.id)
                                       }
                                     >
-                                      <HugeiconsIcon
-                                        icon={Tick02Icon}
+                                      <Check
                                         className="h-4 w-4 text-emerald-500"
                                       />
                                       Restore Portfolio
@@ -1671,8 +1653,7 @@ export function PortfolioDashboard({
                                           }
                                         }}
                                       >
-                                        <HugeiconsIcon
-                                          icon={Delete02Icon}
+                                        <Trash2
                                           className="h-4 w-4"
                                         />
                                         Delete Permanently
@@ -1690,8 +1671,7 @@ export function PortfolioDashboard({
                                         setEditDialogOpen(true)
                                       }}
                                     >
-                                      <HugeiconsIcon
-                                        icon={Edit02Icon}
+                                      <Pencil
                                         className="h-4 w-4"
                                       />
                                       Edit Settings
@@ -1712,8 +1692,7 @@ export function PortfolioDashboard({
                                         }
                                       }}
                                     >
-                                      <HugeiconsIcon
-                                        icon={Delete02Icon}
+                                      <Trash2
                                         className="h-4 w-4"
                                       />
                                       Delete Portfolio
@@ -1837,8 +1816,7 @@ export function PortfolioDashboard({
                 className="h-9 font-semibold"
               >
                 {createPortfolioMutation.isPending && (
-                  <HugeiconsIcon
-                    icon={Loading03Icon}
+                  <Loader2
                     className="mr-1.5 h-4 w-4 animate-spin"
                   />
                 )}
@@ -1957,8 +1935,7 @@ export function PortfolioDashboard({
                 className="h-9 font-semibold"
               >
                 {updatePortfolioMutation.isPending && (
-                  <HugeiconsIcon
-                    icon={Loading03Icon}
+                  <Loader2
                     className="mr-1.5 h-4 w-4 animate-spin"
                   />
                 )}

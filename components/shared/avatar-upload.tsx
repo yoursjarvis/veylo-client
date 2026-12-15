@@ -1,9 +1,8 @@
 "use client"
 
+import { Camera } from "lucide-react"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { axiosInstance } from "@/lib/axios"
-import { Camera01Icon } from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 import { useEffect, useState } from "react"
 import { toast } from "sonner"
 
@@ -56,8 +55,7 @@ export function AvatarUpload({
         <Avatar className="h-24 w-24 border-2 border-border">
           <AvatarImage src={url || undefined} />
           <AvatarFallback>
-            <HugeiconsIcon
-              icon={Camera01Icon}
+            <Camera
               className="h-8 w-8 text-muted-foreground"
             />
           </AvatarFallback>
@@ -66,7 +64,7 @@ export function AvatarUpload({
           htmlFor="avatar-upload"
           className="absolute right-0 bottom-0 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-primary text-primary-foreground shadow-sm hover:bg-primary/90"
         >
-          <HugeiconsIcon icon={Camera01Icon} className="h-4 w-4" />
+          <Camera className="h-4 w-4" />
           <input
             id="avatar-upload"
             type="file"

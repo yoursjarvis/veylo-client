@@ -1,18 +1,12 @@
 "use client"
 
+import { ChevronDown, Minus, Plus } from "lucide-react"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 import { ItemInstance, TreeInstance } from "@headless-tree/core"
 import { createContext, useContext } from "react"
 
 import { cn } from "@/lib/utils"
-import {
-  ArrowDown01Icon,
-  MinusSignIcon,
-  PlusSignIcon,
-} from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
-
 type ToggleIconType = "chevron" | "plus-minus"
 
 interface TreeContextValue<T = unknown> {
@@ -204,23 +198,20 @@ function TreeItemLabel<T = unknown>({
         >
           {toggleIconType === "plus-minus" ? (
             item.isExpanded() ? (
-              <HugeiconsIcon
-                icon={MinusSignIcon}
+              <Minus
                 className="size-3"
                 stroke="currentColor"
                 strokeWidth={2}
               />
             ) : (
-              <HugeiconsIcon
-                icon={PlusSignIcon}
+              <Plus
                 className="size-3"
                 stroke="currentColor"
                 strokeWidth={2}
               />
             )
           ) : (
-            <HugeiconsIcon
-              icon={ArrowDown01Icon}
+            <ChevronDown
               strokeWidth={2}
               className="size-3.5 transition-transform in-aria-[expanded=false]:-rotate-90"
             />

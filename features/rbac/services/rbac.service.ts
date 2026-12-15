@@ -3,6 +3,7 @@ import type {
   CreateRoleRequest,
   UpdateRoleRequest,
   AssignRoleRequest,
+  UpsertUserOverridesRequest,
 } from "@/types/api-types"
 
 export interface Permission {
@@ -22,9 +23,11 @@ export interface RoleUser {
 export interface Role {
   id: string
   name: string
+  description?: string | null
   organizationId: string | null
   isSystemDefault: boolean
   bypassPermissions?: boolean
+  level?: number
   permissions: {
     roleId: string
     permissionId: string
@@ -32,6 +35,65 @@ export interface Role {
   }[]
   users: RoleUser[]
   userCount: number
+}
+
+export interface UserPermissionOverride {
+  id: string
+  userId: string
+  organizationId: string
+  permissionId: string
+  scopeType: string
+  scopeId: string
+  effect: "ALLOW" | "DENY"
+  permission: Permission
+}
+
+export interface EffectivePermissionEntry {
+  permissionId: string
+  code: string
+  module: string
+  resource: string
+  action: string
+  description: string | null
+  effective: boolean
+  sources: string[]
+  override: "ALLOW" | "DENY" | null
+}
+
+export interface EffectivePermissionsBreakdown {
+  isOwner: boolean
+  hasBypassRole: boolean
+  permissions: EffectivePermissionEntry[]
+}
+
+export interface UserModuleAccess {
+  hasPmAccess: boolean
+  hasHrmsAccess: boolean
+  hasHiringAccess: boolean
+  orgModules: {
+    isPmEnabled: boolean
+    isHrmsEnabled: boolean
+    isHiringEnabled: boolean
+  }
+}
+
+interface RawRoleAssignmentUser {
+  id: string
+  name: string
+  image?: string | null
+}
+
+interface RawRoleAssignment {
+  user?: RawRoleAssignmentUser | null
+}
+
+interface RawRoleResponse extends Omit<Role, "users" | "userCount"> {
+  assignments?: RawRoleAssignment[]
+  _count?: {
+    assignments?: number
+  }
+  users?: RoleUser[]
+  userCount?: number
 }
 
 export interface RoleAssignment {
@@ -49,30 +111,6 @@ export interface PaginatedRoles {
   totalCount: number
 }
 
-// Mock data generator for roles
-const generateMockRoles = (orgId: string): Role[] => {
-  return Array.from({ length: 45 }).map((_, i) => {
-    const userCount = Math.floor(Math.random() * 20)
-    const users: RoleUser[] = Array.from({ length: userCount }).map((_, j) => ({
-      id: `user-${i}-${j}`,
-      name: `User ${i}-${j}`,
-      avatarUrl: `https://i.pravatar.cc/150?u=${i}-${j}`,
-    }))
-
-    return {
-      id: `role-${i}`,
-      name: i === 0 ? "Owner" : i === 1 ? "Admin" : `Custom Role ${i}`,
-      organizationId: orgId,
-      isSystemDefault: i < 2,
-      permissions: [], // Mocked empty for simplicity, can be expanded
-      users,
-      userCount,
-    }
-  })
-}
-
-const mockRolesCache: Record<string, Role[]> = {}
-
 export const rbacService = {
   getPermissions: async (): Promise<Permission[]> => {
     const { data } = await axiosInstance.get("/rbac/permissions")
@@ -89,28 +127,21 @@ export const rbacService = {
         params: { search: params?.search || undefined },
       }
     )
-    const rawRoles: Role[] = axiosResponse.data || []
+    const rawRoles: RawRoleResponse[] = axiosResponse.data || []
 
-    let roles = rawRoles.map((r: any) => {
+    let roles: Role[] = rawRoles.map((r) => {
       let users: RoleUser[] = []
       let userCount = 0
 
       if (r.assignments) {
-        users = r.assignments.map((a: any) => ({
-          id: a.user.id,
-          name: a.user.name,
-          avatarUrl: a.user.image,
-        }))
-        userCount = r._count?.assignments ?? users.length
-      } else {
-        userCount = r.userCount ?? Math.floor(Math.random() * 20)
-        users =
-          r.users ??
-          Array.from({ length: userCount }).map((_, j) => ({
-            id: `user-${r.id}-${j}`,
-            name: `User ${r.id}-${j}`,
-            avatarUrl: `https://i.pravatar.cc/150?u=${r.id}-${j}`,
+        users = r.assignments
+          .filter((a): a is { user: RawRoleAssignmentUser } => Boolean(a.user))
+          .map((a) => ({
+            id: a.user.id,
+            name: a.user.name,
+            avatarUrl: a.user.image || undefined,
           }))
+        userCount = r._count?.assignments ?? users.length
       }
 
       return {
@@ -185,6 +216,102 @@ export const rbacService = {
     const { data } = await axiosInstance.get(`/rbac/assignments`, {
       params: { userId, scopeType, scopeId },
     })
+    return data.data
+  },
+
+  cloneRole: async (
+    roleId: string,
+    payload: { name: string; organizationId: string }
+  ): Promise<Role> => {
+    const { data } = await axiosInstance.post(
+      `/rbac/roles/${roleId}/clone`,
+      payload
+    )
+    return data.data
+  },
+
+  resetRoleToDefault: async (roleId: string): Promise<Role> => {
+    const { data } = await axiosInstance.post(`/rbac/roles/${roleId}/reset`)
+    return data.data
+  },
+
+  getUserOverrides: async (
+    userId: string,
+    organizationId: string,
+    scopeType?: string,
+    scopeId?: string
+  ): Promise<UserPermissionOverride[]> => {
+    const { data } = await axiosInstance.get("/rbac/overrides", {
+      params: { userId, organizationId, scopeType, scopeId },
+    })
+    return data.data
+  },
+
+  upsertUserOverrides: async (
+    payload: UpsertUserOverridesRequest
+  ): Promise<UserPermissionOverride[]> => {
+    const { data } = await axiosInstance.put("/rbac/overrides", payload)
+    return data.data
+  },
+
+  getEffectivePermissionsBreakdown: async (
+    userId: string,
+    organizationId: string,
+    projectId?: string
+  ): Promise<EffectivePermissionsBreakdown> => {
+    const { data } = await axiosInstance.get("/rbac/effective-permissions", {
+      params: { userId, organizationId, projectId },
+    })
+    return data.data
+  },
+
+  getOrgRbacPolicy: async (
+    orgId: string
+  ): Promise<{ allowAssigneeTaskUpdate: boolean }> => {
+    const { data } = await axiosInstance.get(
+      `/rbac/organizations/${orgId}/policy`
+    )
+    return data.data
+  },
+
+  updateOrgRbacPolicy: async (
+    orgId: string,
+    allowAssigneeTaskUpdate: boolean
+  ): Promise<{ allowAssigneeTaskUpdate: boolean }> => {
+    const { data } = await axiosInstance.put(
+      `/rbac/organizations/${orgId}/policy`,
+      { allowAssigneeTaskUpdate }
+    )
+    return data.data
+  },
+
+  getUserModuleAccess: async (
+    orgId: string,
+    userId: string
+  ): Promise<UserModuleAccess> => {
+    const { data } = await axiosInstance.get(
+      `/rbac/organizations/${orgId}/members/${userId}/access`
+    )
+    return data.data
+  },
+
+  updateUserModuleAccess: async (
+    orgId: string,
+    userId: string,
+    payload: {
+      hasPmAccess?: boolean
+      hasHrmsAccess?: boolean
+      hasHiringAccess?: boolean
+    }
+  ): Promise<{
+    hasPmAccess: boolean
+    hasHrmsAccess: boolean
+    hasHiringAccess: boolean
+  }> => {
+    const { data } = await axiosInstance.put(
+      `/rbac/organizations/${orgId}/members/${userId}/access`,
+      payload
+    )
     return data.data
   },
 }

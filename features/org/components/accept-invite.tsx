@@ -1,17 +1,12 @@
 "use client"
 
+import { Building2, CheckCircle2, User } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { authClient } from "@/lib/auth-client"
 import { useQueryClient, useQuery } from "@tanstack/react-query"
 import { useSearchParams } from "next/navigation"
 import { useState, useEffect } from "react"
 import { toast } from "sonner"
-import { HugeiconsIcon } from "@hugeicons/react"
-import {
-  CheckmarkCircle02Icon,
-  Building03Icon,
-  UserIcon,
-} from "@hugeicons/core-free-icons"
 import Link from "next/link"
 import { orgService } from "../services/org-service"
 
@@ -133,7 +128,7 @@ export function AcceptInvite() {
     <div className="flex animate-in flex-col space-y-8 text-center duration-500 fade-in slide-in-from-bottom-4">
       <div className="flex justify-center">
         <div className="flex size-16 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-          <HugeiconsIcon icon={Building03Icon} size={32} />
+          <Building2 size={32} />
         </div>
       </div>
 
@@ -153,8 +148,7 @@ export function AcceptInvite() {
       <div className="flex items-center justify-between rounded-lg bg-muted/50 p-4 text-left">
         <div className="flex items-center gap-3">
           <div className="rounded-md border bg-background p-2 shadow-sm">
-            <HugeiconsIcon
-              icon={UserIcon}
+            <User
               size={18}
               className="text-muted-foreground"
             />
@@ -211,8 +205,7 @@ export function AcceptInvite() {
               onClick={handleAccept}
               disabled={accepting}
             >
-              <HugeiconsIcon
-                icon={CheckmarkCircle02Icon}
+              <CheckCircle2
                 size={18}
                 className="mr-2"
               />

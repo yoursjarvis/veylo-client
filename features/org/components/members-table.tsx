@@ -1,6 +1,18 @@
 "use client"
 "use no memo"
 
+import {
+  KeyRound,
+  List,
+  MoreHorizontal,
+  MoreVertical,
+  Shield,
+  Square,
+  UserCog,
+  UserPlus,
+  UserX,
+  X,
+} from "lucide-react"
 import { IconStack } from "@/components/reui/icon-stack"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
@@ -44,20 +56,6 @@ import { RoleAssignmentModal } from "@/features/rbac/components/role-assignment-
 import { usePermissions } from "@/hooks/use-permissions"
 import { authClient } from "@/lib/auth-client"
 import { formatDateTime } from "@/lib/datetime-formatter"
-import {
-  AddTeamIcon,
-  Cancel01Icon,
-  Key01Icon,
-  LeftToRightListBulletIcon,
-  MoreHorizontalIcon,
-  MoreVerticalIcon,
-  Shield01Icon,
-  StopIcon,
-  UserAdd01Icon,
-  UserBlock01Icon,
-  UserEdit01Icon,
-} from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 import * as TanStackTable from "@tanstack/react-table"
 import {
   createColumnHelper,
@@ -261,8 +259,7 @@ export function MembersTable() {
                   })
                 }}
               >
-                <HugeiconsIcon
-                  icon={Shield01Icon}
+                <Shield
                   className="h-3.5 w-3.5 text-muted-foreground"
                 />
                 Manage Roles
@@ -311,7 +308,7 @@ export function MembersTable() {
               <DropdownMenuTrigger
                 render={<Button variant="ghost" className="h-8 w-8 p-0" />}
               >
-                <HugeiconsIcon icon={MoreHorizontalIcon} className="h-4 w-4" />
+                <MoreHorizontal className="h-4 w-4" />
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
                 <DropdownMenuGroup>
@@ -319,8 +316,7 @@ export function MembersTable() {
                   <DropdownMenuItem
                     onClick={() => setEditModal({ isOpen: true, member })}
                   >
-                    <HugeiconsIcon
-                      icon={UserEdit01Icon}
+                    <UserCog
                       className="mr-2 h-4 w-4"
                     />
                     Edit User
@@ -336,8 +332,7 @@ export function MembersTable() {
                         })
                       }}
                     >
-                      <HugeiconsIcon
-                        icon={Shield01Icon}
+                      <Shield
                         className="mr-2 h-4 w-4"
                       />{" "}
                       Unban
@@ -356,8 +351,7 @@ export function MembersTable() {
                         )
                       }}
                     >
-                      <HugeiconsIcon
-                        icon={UserBlock01Icon}
+                      <UserX
                         className="mr-2 h-4 w-4"
                       />{" "}
                       Ban
@@ -371,7 +365,7 @@ export function MembersTable() {
                       })
                     }}
                   >
-                    <HugeiconsIcon icon={StopIcon} className="mr-2 h-4 w-4" />{" "}
+                    <Square className="mr-2 h-4 w-4" />{" "}
                     Revoke Sessions
                   </DropdownMenuItem>
 
@@ -385,7 +379,7 @@ export function MembersTable() {
                       })
                     }}
                   >
-                    <HugeiconsIcon icon={Key01Icon} className="mr-2 h-4 w-4" />{" "}
+                    <KeyRound className="mr-2 h-4 w-4" />{" "}
                     Impersonate
                   </DropdownMenuItem>
                 </DropdownMenuGroup>
@@ -481,14 +475,13 @@ export function MembersTable() {
         {canInviteMembers && (
           <div className="flex items-center gap-2 pb-2 sm:pb-0">
             <Button variant="outline" onClick={() => setIsBulkInviteOpen(true)}>
-              <HugeiconsIcon
-                icon={LeftToRightListBulletIcon}
+              <List
                 className="mr-2 h-4 w-4"
               />
               Bulk Invite
             </Button>
             <Button onClick={() => setIsInviteOpen(true)}>
-              <HugeiconsIcon icon={UserAdd01Icon} className="mr-2 h-4 w-4" />
+              <UserPlus className="mr-2 h-4 w-4" />
               Invite Member
             </Button>
           </div>
@@ -550,8 +543,7 @@ export function MembersTable() {
                     onClick={handleReset}
                     className="h-10 px-3"
                   >
-                    <HugeiconsIcon
-                      icon={Cancel01Icon}
+                    <X
                       className="mr-2 h-4 w-4"
                     />
                     Reset
@@ -863,8 +855,7 @@ function PendingInvitationsList({
           <EmptyHeader>
             <EmptyMedia>
               <IconStack aria-hidden="true" className="h-24 w-22 text-primary">
-                <HugeiconsIcon
-                  icon={AddTeamIcon}
+                <UserPlus
                   className="mx-auto mb-2 h-8 w-8 text-muted-foreground"
                 />
               </IconStack>
@@ -962,8 +953,7 @@ function PendingInvitationsList({
                         <Button variant="ghost" className="h-8 w-8 p-0" />
                       }
                     >
-                      <HugeiconsIcon
-                        icon={MoreVerticalIcon}
+                      <MoreVertical
                         className="h-4 w-4"
                       />
                     </DropdownMenuTrigger>

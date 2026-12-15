@@ -1,12 +1,7 @@
 "use client"
+import { AlertOctagon, CheckSquare, Clock } from "lucide-react"
 import React, { useState } from "react"
 import { authClient } from "@/lib/auth-client"
-import {
-  AlertDiamondIcon,
-  Clock01Icon,
-  CheckmarkSquare02Icon,
-} from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { toast } from "sonner"
@@ -53,8 +48,7 @@ export default function TimesheetsPage() {
   if (!activeOrganizationId) {
     return (
       <div className="flex h-[calc(100vh-4rem)] w-full flex-col items-center justify-center bg-background p-6">
-        <HugeiconsIcon
-          icon={AlertDiamondIcon}
+        <AlertOctagon
           className="mb-4 h-12 w-12 text-muted-foreground"
         />
         <h2 className="text-xl font-bold tracking-tight text-foreground">
@@ -110,8 +104,7 @@ export default function TimesheetsPage() {
         <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="space-y-1.5">
             <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-foreground">
-              <HugeiconsIcon
-                icon={Clock01Icon}
+              <Clock
                 className="h-6 w-6 text-primary"
               />
               Time Tracking & Timesheets
@@ -168,8 +161,7 @@ export default function TimesheetsPage() {
                     {task.project}
                   </div>
                   <div className="flex items-center gap-2 truncate text-sm font-medium text-foreground">
-                    <HugeiconsIcon
-                      icon={CheckmarkSquare02Icon}
+                    <CheckSquare
                       className="h-4 w-4 shrink-0 text-muted-foreground"
                     />
                     <span className="truncate">{task.task}</span>

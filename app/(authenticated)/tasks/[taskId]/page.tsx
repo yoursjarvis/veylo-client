@@ -1,5 +1,11 @@
 "use client"
 
+import {
+  ArrowLeft,
+  CheckCircle2,
+  Copy,
+  MoreHorizontal,
+} from "lucide-react"
 import React, { useEffect } from "react"
 import { useParams, useRouter } from "next/navigation"
 import { useCurrentUser } from "@/features/auth/hooks/use-auth"
@@ -15,13 +21,6 @@ import {
 import { axiosInstance } from "@/lib/axios"
 import { useQuery } from "@tanstack/react-query"
 import { Button } from "@/components/ui/button"
-import { HugeiconsIcon } from "@hugeicons/react"
-import {
-  ArrowLeftIcon,
-  CircleCheckIcon,
-  CopyIcon,
-  MoreHorizontalIcon,
-} from "@hugeicons/core-free-icons"
 import { Project, ProjectMember, TaskStatus, User } from "@/types/models"
 import { toast } from "sonner"
 import { cn } from "@/lib/utils"
@@ -137,8 +136,7 @@ export default function TaskDetailPage() {
   if (!task) {
     return (
       <div className="flex min-h-[400px] flex-1 flex-col items-center justify-center space-y-4 bg-background text-foreground">
-        <HugeiconsIcon
-          icon={MoreHorizontalIcon}
+        <MoreHorizontal
           className="h-12 w-12 text-destructive"
         />
         <h3 className="text-lg font-bold">Task not found</h3>
@@ -166,7 +164,7 @@ export default function TaskDetailPage() {
               }
               title="Back to project"
             >
-              <HugeiconsIcon icon={ArrowLeftIcon} size={16} />
+              <ArrowLeft size={16} />
             </Button>
             <div className="min-w-0">
               <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
@@ -187,8 +185,7 @@ export default function TaskDetailPage() {
               className="flex h-8 items-center gap-1.5 text-xs font-medium"
               onClick={handleToggleCompletion}
             >
-              <HugeiconsIcon
-                icon={CircleCheckIcon}
+              <CheckCircle2
                 size={13}
                 className={cn(isCompleted && "fill-success/10 text-success")}
               />
@@ -205,14 +202,13 @@ export default function TaskDetailPage() {
                     size="icon"
                     className="h-8 w-8"
                   >
-                    <HugeiconsIcon icon={MoreHorizontalIcon} size={16} />
+                    <MoreHorizontal size={16} />
                   </Button>
                 )}
               />
               <DropdownMenuContent align="end" className="w-44">
                 <DropdownMenuItem onClick={copyTaskUrl} className="text-xs">
-                  <HugeiconsIcon
-                    icon={CopyIcon}
+                  <Copy
                     className="mr-2 h-3.5 w-3.5 text-muted-foreground"
                   />
                   Copy Link
@@ -223,8 +219,7 @@ export default function TaskDetailPage() {
                   }
                   className="text-xs"
                 >
-                  <HugeiconsIcon
-                    icon={ArrowLeftIcon}
+                  <ArrowLeft
                     className="mr-2 h-3.5 w-3.5 text-muted-foreground"
                   />
                   Back to Project

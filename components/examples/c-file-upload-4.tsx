@@ -1,5 +1,12 @@
 "use client"
 
+import {
+  AlertCircle,
+  Image,
+  Upload,
+  X,
+  ZoomIn,
+} from "lucide-react"
 import { Alert, AlertDescription, AlertTitle } from "@/components/reui/alert"
 import {
   formatBytes,
@@ -18,15 +25,6 @@ import {
 } from "@/components/ui/dialog"
 import { Spinner } from "@/components/ui/spinner"
 import { cn } from "@/lib/utils"
-import {
-  AlertCircleIcon,
-  ImageIcon,
-  MultiplicationSignIcon,
-  SearchAddIcon,
-  Upload01Icon,
-} from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
-
 interface GalleryUploadProps {
   maxFiles?: number
   maxSize?: number
@@ -125,8 +123,7 @@ export function Pattern({
               isDragging ? "bg-primary/10" : "bg-muted"
             )}
           >
-            <HugeiconsIcon
-              icon={ImageIcon}
+            <Image
               strokeWidth={2}
               className={cn(
                 "h-5 w-5",
@@ -147,8 +144,7 @@ export function Pattern({
           </div>
 
           <Button onClick={openFileDialog}>
-            <HugeiconsIcon
-              icon={Upload01Icon}
+            <Upload
               strokeWidth={2}
               className="h-4 w-4"
             />
@@ -211,8 +207,7 @@ export function Pattern({
                 </>
               ) : (
                 <div className="flex h-full w-full items-center justify-center rounded-lg border bg-muted">
-                  <HugeiconsIcon
-                    icon={ImageIcon}
+                  <Image
                     strokeWidth={2}
                     className="h-8 w-8 text-muted-foreground"
                   />
@@ -232,8 +227,7 @@ export function Pattern({
                     size="icon"
                     className="size-7"
                   >
-                    <HugeiconsIcon
-                      icon={SearchAddIcon}
+                    <ZoomIn
                       strokeWidth={2}
                       className="opacity-100/80"
                     />
@@ -247,8 +241,7 @@ export function Pattern({
                   size="icon"
                   className="size-7"
                 >
-                  <HugeiconsIcon
-                    icon={MultiplicationSignIcon}
+                  <X
                     strokeWidth={2}
                     className="opacity-100/8"
                   />
@@ -272,7 +265,7 @@ export function Pattern({
       {/* Error Messages */}
       {errors.length > 0 && (
         <Alert variant="destructive" className="mt-5">
-          <HugeiconsIcon icon={AlertCircleIcon} strokeWidth={2} />
+          <AlertCircle strokeWidth={2} />
           <AlertTitle>File upload error(s)</AlertTitle>
           <AlertDescription>
             {errors.map((error, index) => (

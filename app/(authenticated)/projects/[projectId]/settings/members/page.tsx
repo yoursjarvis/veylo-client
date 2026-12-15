@@ -32,14 +32,8 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { usePermissions } from "@/hooks/use-permissions"
 import { authClient } from "@/lib/auth-client"
 import { axiosInstance } from "@/lib/axios"
-import {
-  AddTeam02Icon,
-  Delete01Icon,
-  UserGroupIcon,
-} from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-import { UserPlus, Users } from "lucide-react"
+import { Trash2, UserPlus, Users } from "lucide-react"
 import { useEffect, useMemo, useState } from "react"
 import { toast } from "sonner"
 import { useProject } from "../../layout"
@@ -199,8 +193,7 @@ export default function ProjectMembersPage() {
                         aria-hidden="true"
                         className="h-24 w-22 text-primary"
                       >
-                        <HugeiconsIcon
-                          icon={UserGroupIcon}
+                        <Users
                           className="mx-auto mb-2 h-8 w-8 text-muted-foreground"
                         />
                       </IconStack>
@@ -217,8 +210,7 @@ export default function ProjectMembersPage() {
                         onClick={() => setIsManageMembersOpen(true)}
                         className="h-9 rounded-lg bg-primary text-xs font-semibold text-primary-foreground hover:bg-primary/90"
                       >
-                        <HugeiconsIcon
-                          icon={AddTeam02Icon}
+                        <UserPlus
                           className="mr-1.5 h-4 w-4"
                         />{" "}
                         Add Members
@@ -292,8 +284,7 @@ export default function ProjectMembersPage() {
                               }
                             }}
                           >
-                            <HugeiconsIcon
-                              icon={Delete01Icon}
+                            <Trash2
                               className="h-4 w-4"
                             />
                           </Button>

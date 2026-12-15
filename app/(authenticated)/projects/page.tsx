@@ -3,7 +3,19 @@ import { usePermissions } from "@/hooks/use-permissions"
 import { axiosInstance } from "@/lib/axios"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { motion } from "framer-motion"
-import { Loader2 } from "lucide-react"
+import {
+  AlertOctagon,
+  ClipboardList,
+  DollarSign,
+  FileCheck2,
+  Kanban,
+  Layers,
+  Loader2,
+  Map,
+  Megaphone,
+  Plus,
+  UserPlus,
+} from "lucide-react"
 import { useRouter } from "next/navigation"
 import React, { useState } from "react"
 import { toast } from "sonner"
@@ -26,20 +38,6 @@ import {
 import { Input } from "@/components/ui/input"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Textarea } from "@/components/ui/textarea"
-import {
-  AlertDiamondIcon,
-  ClipboardListIcon,
-  DocumentValidationIcon,
-  DollarSignIcon,
-  KanbanIcon,
-  Layers01Icon,
-  MapsIcon,
-  Megaphone01Icon,
-  PlusSignIcon,
-  UserAdd01Icon,
-} from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
-
 interface Project {
   id: string
   title: string
@@ -219,8 +217,7 @@ export default function ProjectsPage() {
               <DialogTrigger
                 render={
                   <Button className="font-semibold shadow-sm transition-all duration-200">
-                    <HugeiconsIcon
-                      icon={PlusSignIcon}
+                    <Plus
                       className="mr-2 h-4 w-4"
                     />{" "}
                     New Project
@@ -375,8 +372,7 @@ export default function ProjectsPage() {
 
         {projects && projects.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-24 text-center">
-            <HugeiconsIcon
-              icon={DocumentValidationIcon}
+            <FileCheck2
               className="mb-6 h-12 w-12 text-muted-foreground"
             />
             <h3 className="text-lg font-semibold text-foreground">
@@ -390,7 +386,7 @@ export default function ProjectsPage() {
                 className="mt-6 font-semibold"
                 onClick={() => setIsCreateOpen(true)}
               >
-                <HugeiconsIcon icon={PlusSignIcon} className="mr-2 h-4 w-4" />{" "}
+                <Plus className="mr-2 h-4 w-4" />{" "}
                 Create Project
               </Button>
             )}

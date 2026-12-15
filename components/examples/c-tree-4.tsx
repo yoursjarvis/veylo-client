@@ -1,15 +1,9 @@
 "use client"
 
+import { File, Folder, FolderOpen } from "lucide-react"
 import { Tree, TreeItem, TreeItemLabel } from "@/components/reui/tree"
 import { hotkeysCoreFeature, syncDataLoaderFeature } from "@headless-tree/core"
 import { useTree } from "@headless-tree/react"
-import { HugeiconsIcon } from "@hugeicons/react"
-import {
-  FolderOpenIcon,
-  FolderIcon,
-  FileEmpty02Icon,
-} from "@hugeicons/core-free-icons"
-
 interface Item {
   name: string
   children?: string[]
@@ -109,21 +103,18 @@ export function Pattern() {
                 <span className="ms-1 flex items-center gap-2">
                   {item.isFolder() ? (
                     item.isExpanded() ? (
-                      <HugeiconsIcon
-                        icon={FolderOpenIcon}
+                      <FolderOpen
                         strokeWidth={2}
                         className="pointer-events-none size-4 text-muted-foreground"
                       />
                     ) : (
-                      <HugeiconsIcon
-                        icon={FolderIcon}
+                      <Folder
                         strokeWidth={2}
                         className="pointer-events-none size-4 text-muted-foreground"
                       />
                     )
                   ) : (
-                    <HugeiconsIcon
-                      icon={FileEmpty02Icon}
+                    <File
                       strokeWidth={2}
                       className="pointer-events-none size-4 text-muted-foreground"
                     />

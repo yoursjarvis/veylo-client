@@ -1,9 +1,8 @@
 "use client"
 
+import { X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
-import { Cancel01Icon } from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 import Link from "next/link"
 import { useState } from "react"
 
@@ -51,8 +50,7 @@ export function LatestChange() {
         size="icon-sm"
         variant="ghost"
       >
-        <HugeiconsIcon
-          icon={Cancel01Icon}
+        <X
           strokeWidth={2}
           className="size-3.5 text-muted-foreground"
         />{" "}

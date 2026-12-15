@@ -48,12 +48,6 @@ import {
 } from "@dnd-kit/sortable"
 import { CSS } from "@dnd-kit/utilities"
 import {
-  Delete01Icon,
-  Edit02Icon,
-  PlusSignIcon,
-} from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
-import {
   ColumnDef,
   flexRender,
   getCoreRowModel,
@@ -64,18 +58,27 @@ import {
   AlertTriangle,
   GripVertical,
   MoreHorizontal,
+  Pencil,
+  Plus,
   Search,
   ShieldAlert,
+  Trash2,
 } from "lucide-react"
 import { useQueryState } from "nuqs"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { toast } from "sonner"
 
 import {
+  useCloneRole,
   useDeleteRole,
   useOrganizationRoles,
+  useOrgRbacPolicy,
+  useUpdateOrgRbacPolicy,
   useUpdateRoleHierarchy,
 } from "../hooks/use-rbac"
+import { Badge } from "@/components/ui/badge"
+import { Switch } from "@/components/ui/switch"
+import { Copy } from "lucide-react"
 import type { Role } from "../services/rbac.service"
 import { RoleModal } from "./role-modal/role-modal"
 import { RoleUsersAvatarStack } from "./role-users-avatar-stack"
@@ -196,6 +199,9 @@ export function RolesTable({ organizationId }: RolesTableProps) {
   const { data, isLoading, isFetchingNextPage, fetchNextPage, hasNextPage } =
     useOrganizationRoles(organizationId, searchQuery || undefined)
   const deleteRole = useDeleteRole(organizationId)
+  const cloneRole = useCloneRole(organizationId)
+  const { data: rbacPolicy } = useOrgRbacPolicy(organizationId)
+  const updateRbacPolicy = useUpdateOrgRbacPolicy(organizationId)
   const { hasPermission } = usePermissions()
 
   const canCreateRole = hasPermission("role:create")
@@ -266,6 +272,22 @@ export function RolesTable({ organizationId }: RolesTableProps) {
     }
   }
 
+  const handleClone = useCallback(
+    async (role: Role) => {
+      try {
+        await cloneRole.mutateAsync({
+          roleId: role.id,
+          name: `${role.name} (Copy)`,
+        })
+        toast.success(`Cloned "${role.name}"`)
+      } catch (err: unknown) {
+        const error = err as { response?: { data?: { message?: string } } }
+        toast.error(error.response?.data?.message || "Failed to clone role")
+      }
+    },
+    [cloneRole]
+  )
+
   const columns = useMemo<ColumnDef<Role>[]>(
     () => [
       {
@@ -276,14 +298,46 @@ export function RolesTable({ organizationId }: RolesTableProps) {
       {
         accessorKey: "name",
         header: "Role Name",
-        cell: ({ row }) => (
-          <span className="font-medium">{row.original.name}</span>
-        ),
+        cell: ({ row }) => {
+          const role = row.original
+          return (
+            <div className="space-y-0.5">
+              <div className="flex items-center gap-2">
+                <span className="font-medium">{role.name}</span>
+                {role.isSystemDefault && (
+                  <Badge variant="secondary" className="text-[10px]">
+                    Default
+                  </Badge>
+                )}
+                {role.bypassPermissions && (
+                  <Badge
+                    variant="outline"
+                    className="border-amber-500/40 text-[10px] text-amber-600"
+                  >
+                    Full Bypass
+                  </Badge>
+                )}
+              </div>
+              {role.description && (
+                <p className="line-clamp-1 text-xs text-muted-foreground">
+                  {role.description}
+                </p>
+              )}
+            </div>
+          )
+        },
       },
       {
         accessorKey: "permissions",
         header: "Permissions",
         cell: ({ row }) => {
+          if (row.original.bypassPermissions) {
+            return (
+              <span className="text-xs font-medium text-amber-600">
+                All permissions (Bypass)
+              </span>
+            )
+          }
           const count = row.original.permissions?.length || 0
           return (
             <span className="text-sm text-muted-foreground">
@@ -324,22 +378,29 @@ export function RolesTable({ organizationId }: RolesTableProps) {
                       }}
                       className="cursor-pointer"
                     >
-                      <HugeiconsIcon
-                        icon={Edit02Icon}
+                      <Pencil
                         className="mr-2 h-4 w-4"
                       />
                       {isOwner || !canUpdateRole ? "View" : "Edit"}
                     </DropdownMenuItem>
                   )}
-                  {!isOwner && canDeleteRole && (
+                  {canCreateRole && (
+                    <DropdownMenuItem
+                      onClick={() => handleClone(role)}
+                      className="cursor-pointer"
+                    >
+                      <Copy className="mr-2 h-4 w-4" />
+                      Clone
+                    </DropdownMenuItem>
+                  )}
+                  {!isOwner && !role.isSystemDefault && canDeleteRole && (
                     <DropdownMenuItem
                       className="cursor-pointer text-destructive focus:bg-destructive/10 focus:text-destructive"
                       onClick={() =>
                         setRoleToDelete({ id: role.id, name: role.name })
                       }
                     >
-                      <HugeiconsIcon
-                        icon={Delete01Icon}
+                      <Trash2
                         className="mr-2 h-4 w-4"
                       />
                       Delete
@@ -352,7 +413,7 @@ export function RolesTable({ organizationId }: RolesTableProps) {
         },
       },
     ],
-    [canUpdateRole, canDeleteRole]
+    [canCreateRole, canUpdateRole, canDeleteRole, handleClone]
   )
 
   const table = useReactTable({
@@ -390,6 +451,34 @@ export function RolesTable({ organizationId }: RolesTableProps) {
 
   return (
     <div className="space-y-4">
+      {canUpdateRole && (
+        <Card className="border bg-muted/20 p-4 shadow-none">
+          <div className="flex items-center justify-between gap-4">
+            <div className="space-y-0.5">
+              <p className="text-sm font-medium">
+                Auto-grant task edit access to assignees &amp; reporters
+              </p>
+              <p className="text-xs text-muted-foreground">
+                When enabled, task creators, assignees, and reporters can read,
+                update, and comment on their assigned tasks regardless of role.
+              </p>
+            </div>
+            <Switch
+              checked={rbacPolicy?.allowAssigneeTaskUpdate ?? true}
+              disabled={updateRbacPolicy.isPending}
+              onCheckedChange={async (checked) => {
+                try {
+                  await updateRbacPolicy.mutateAsync(checked)
+                  toast.success("Organization access policy updated")
+                } catch {
+                  toast.error("Failed to update access policy")
+                }
+              }}
+            />
+          </div>
+        </Card>
+      )}
+
       <div className="mb-4 flex items-center justify-between gap-4">
         <h2 className="text-lg font-semibold whitespace-nowrap">
           Organization Roles
@@ -413,7 +502,7 @@ export function RolesTable({ organizationId }: RolesTableProps) {
                 setIsModalOpen(true)
               }}
             >
-              <HugeiconsIcon icon={PlusSignIcon} className="h-4 w-4" />
+              <Plus className="h-4 w-4" />
               Create Role
             </Button>
           )}
@@ -439,7 +528,7 @@ export function RolesTable({ organizationId }: RolesTableProps) {
             action={
               !searchQuery && canCreateRole ? (
                 <Button onClick={() => setIsModalOpen(true)} className="mt-2">
-                  <HugeiconsIcon icon={PlusSignIcon} className="mr-2 h-4 w-4" />
+                  <Plus className="mr-2 h-4 w-4" />
                   Create Role
                 </Button>
               ) : undefined

@@ -1,4 +1,5 @@
 "use client"
+import { AlertOctagon, BadgeAlert, CheckCircle } from "lucide-react"
 /* eslint-disable react-hooks/set-state-in-effect */
 import {
   Card,
@@ -8,12 +9,6 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { ComboboxSelect } from "@/components/ui/combobox-select"
-import {
-  AlertDiamondIcon,
-  BadgeAlertIcon,
-  CheckmarkCircle01Icon,
-} from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 import { useEffect, useState } from "react"
 import { toast } from "sonner"
 
@@ -53,8 +48,7 @@ export function ProjectStatusPicker({ projectId }: ProjectStatusPickerProps) {
       case "at_risk":
         return {
           icon: (
-            <HugeiconsIcon
-              icon={AlertDiamondIcon}
+            <AlertOctagon
               className="h-5 w-5 text-warning"
             />
           ),
@@ -65,8 +59,7 @@ export function ProjectStatusPicker({ projectId }: ProjectStatusPickerProps) {
       case "off_track":
         return {
           icon: (
-            <HugeiconsIcon
-              icon={BadgeAlertIcon}
+            <BadgeAlert
               className="h-5 w-5 text-destructive"
             />
           ),
@@ -78,8 +71,7 @@ export function ProjectStatusPicker({ projectId }: ProjectStatusPickerProps) {
       default:
         return {
           icon: (
-            <HugeiconsIcon
-              icon={CheckmarkCircle01Icon}
+            <CheckCircle
               className="h-5 w-5 text-success"
             />
           ),
@@ -96,8 +88,7 @@ export function ProjectStatusPicker({ projectId }: ProjectStatusPickerProps) {
     <Card className="mt-2 border border-border bg-card shadow-sm">
       <CardHeader className="space-y-1.5 pb-4">
         <CardTitle className="flex items-center gap-2 text-xs font-bold tracking-wider text-muted-foreground uppercase">
-          <HugeiconsIcon
-            icon={CheckmarkCircle01Icon}
+          <CheckCircle
             className="h-4 w-4 text-primary"
           />{" "}
           What&apos;s the status?

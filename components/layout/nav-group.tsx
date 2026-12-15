@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react"
 import type {
   SidebarNavGroup,
   SidebarNavItem,
@@ -17,8 +18,6 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
 } from "@/components/ui/sidebar"
-import { ArrowRight01Icon } from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useState } from "react"
@@ -69,8 +68,7 @@ function NavGroupItem({
           >
             {item.icon}
             <span className="flex-1">{item.title}</span>
-            <HugeiconsIcon
-              icon={ArrowRight01Icon}
+            <ArrowRight
               strokeWidth={2}
               className="ml-auto h-4 w-4 transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90"
             />
